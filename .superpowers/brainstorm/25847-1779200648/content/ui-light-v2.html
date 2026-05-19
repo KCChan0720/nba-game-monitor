@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { background: #f0f2f5; font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; padding: 20px; }
+  h2 { color: #1a1a2e; text-align: center; margin-bottom: 4px; font-size: 18px; }
+  .subtitle { color: #888; text-align: center; font-size: 12px; margin-bottom: 20px; }
+  .layout { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+
+  .panel-wrap { background: #fff; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); overflow: hidden; width: 300px; }
+
+  .panel-header {
+    background: #fff; padding: 10px 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #eee;
+  }
+  .panel-title { color: #f47921; font-weight: 700; font-size: 13px; }
+  .toggle-wrap { display: flex; align-items: center; gap: 6px; }
+  .toggle-label { color: #555; font-size: 10px; }
+  .toggle { background: #34c759; border-radius: 10px; width: 30px; height: 17px; position: relative; }
+  .toggle-dot { background: #fff; border-radius: 50%; width: 13px; height: 13px; position: absolute; right: 2px; top: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+
+  .sort-bar { background:#fff8f0; padding:4px 14px; font-size:9px; color:#f47921; border-bottom:1px solid #ffe8cc; }
+
+  .game-row { border-bottom: 1px solid #f0f0f0; }
+  .game-row.followed { background: #fffbf0; }
+  .game-row-header { padding: 8px 14px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
+  .game-row-header:hover { background: rgba(0,0,0,0.02); }
+
+  .badge-live { background: #ff3b30; color: #fff; font-size: 8px; padding: 1px 5px; border-radius: 3px; font-weight: bold; }
+  .badge-time { background: #e8e8e8; color: #666; font-size: 8px; padding: 1px 5px; border-radius: 3px; }
+  .badge-done { background: #e8e8e8; color: #999; font-size: 8px; padding: 1px 5px; border-radius: 3px; }
+
+  .game-score { color: #1a1a2e; font-size: 12px; font-weight: 600; }
+  .game-score.muted { color: #aaa; font-weight: 400; }
+  .star-btn { font-size: 13px; cursor: pointer; }
+  .chevron { color: #bbb; font-size: 11px; }
+
+  /* Expanded: event feed only, no duplicate score */
+  .game-detail { padding: 6px 14px 10px; background: #fffdf8; border-top: 1px solid #f5eedc; }
+  .events-label { color: #f47921; font-size: 9px; font-weight: bold; margin-bottom: 5px; letter-spacing: 0.5px; }
+  .event-row { display:flex; gap:6px; align-items:center; margin-bottom:4px; }
+  .event-time { color: #bbb; font-size: 9px; min-width: 28px; }
+  .event-team-lal { background: #c9a227; color: #000; font-size: 8px; padding: 0 3px; border-radius: 2px; }
+  .event-team-gsw { background: #1d428a; color: #fff; font-size: 8px; padding: 0 3px; border-radius: 2px; }
+  .event-text { color: #333; font-size: 10px; }
+  .event-text.dim { color: #aaa; }
+
+  /* Finished game: inline highlights, no expand */
+  .highlights-row { padding: 6px 14px; display:flex; gap:6px; background: #f9f9f9; }
+  .hl-btn {
+    flex:1; display:flex; align-items:center; justify-content:center; gap:3px;
+    border:none; border-radius:5px; padding:5px 0; font-size:10px;
+    cursor:pointer; font-weight:600;
+  }
+  .hl-btn.nba { background:#f47921; color:#fff; }
+  .hl-btn.tencent { background:#0052d9; color:#fff; }
+
+  .panel-footer {
+    padding: 7px 14px; display:flex; justify-content:space-between; align-items:center;
+    background: #fafafa; border-top: 1px solid #eee;
+  }
+  .refresh-hint { color: #bbb; font-size: 9px; }
+  .quit-btn { background:none; border:none; cursor:pointer; color:#ccc; font-size:16px; padding:2px 4px; border-radius:4px; }
+  .quit-btn:hover { color:#f66; }
+
+  /* Notes */
+  .note-card { background:#fff; border-radius:10px; padding:12px 14px; box-shadow:0 2px 8px rgba(0,0,0,0.07); margin-bottom:12px; font-size:10px; color:#555; line-height:1.7; }
+  .note-title { font-size:11px; font-weight:bold; margin-bottom:5px; }
+</style>
+</head>
+<body>
+
+<h2>最终界面设计 v2</h2>
+<p class="subtitle">去除重复信息 · 三种状态各司其职</p>
+
+<div class="layout">
+
+  <div>
+    <div style="text-align:center;color:#888;font-size:10px;margin-bottom:6px;">比赛面板</div>
+    <div class="panel-wrap">
+
+      <div class="panel-header">
+        <span class="panel-title">🏀 NBA Today · 5月19日</span>
+        <div class="toggle-wrap">
+          <span class="toggle-label">赛事播报</span>
+          <div class="toggle"><div class="toggle-dot"></div></div>
+        </div>
+      </div>
+
+      <div class="sort-bar">↑ 直播中 · 关注球队 · 即将开始 · 已结束</div>
+
+      <!-- ① LIVE + FOLLOWED: 可展开，只展示事件流 -->
+      <div class="game-row followed">
+        <div class="game-row-header">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <span class="badge-live">● Q3 4:21</span>
+            <span class="game-score">LAL 98 — 102 GSW</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="star-btn">⭐</span>
+            <span class="chevron">▲</span>
+          </div>
+        </div>
+        <!-- 展开：只有事件流，无重复比分 -->
+        <div class="game-detail">
+          <div class="events-label">最新事件</div>
+          <div class="event-row">
+            <span class="event-time">3:21</span>
+            <span class="event-team-gsw">GSW</span>
+            <span class="event-text">库里 三分命中 🔥</span>
+          </div>
+          <div class="event-row">
+            <span class="event-time">3:45</span>
+            <span class="event-team-lal">LAL</span>
+            <span class="event-text">詹姆斯 两分跳投</span>
+          </div>
+          <div class="event-row">
+            <span class="event-time">4:02</span>
+            <span class="event-team-lal">LAL</span>
+            <span class="event-text dim">戴维斯 防守篮板</span>
+          </div>
+          <div class="event-row">
+            <span class="event-time">4:18</span>
+            <span class="event-team-gsw">GSW</span>
+            <span class="event-text dim">格林 助攻</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② UPCOMING: 可展开（暂无内容，收起即可） -->
+      <div class="game-row">
+        <div class="game-row-header">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <span class="badge-time">19:30</span>
+            <span class="game-score muted">BOS — MIA</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="star-btn" style="opacity:0.25;">☆</span>
+            <span class="chevron">▼</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ FINISHED: 不可展开，直接显示集锦按钮 -->
+      <div class="game-row">
+        <div class="game-row-header" style="cursor:default;">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <span class="badge-done">已结束</span>
+            <span class="game-score muted">DEN 112 — 105 PHX</span>
+          </div>
+          <span class="star-btn" style="opacity:0.25;">☆</span>
+        </div>
+        <div class="highlights-row">
+          <button class="hl-btn nba">🎬 NBA 集锦</button>
+          <button class="hl-btn tencent">🎬 腾讯 NBA</button>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <span class="refresh-hint">↺ 8秒后刷新</span>
+        <button class="quit-btn" title="退出应用">⏻</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 三种行为说明 -->
+  <div style="width:220px;">
+    <div class="note-card">
+      <div class="note-title" style="color:#ff3b30;">● 直播中</div>
+      点击展开 → 显示<b>事件流</b>（进球/篮板/助攻）<br/>
+      比分已在 header，展开区不重复<br/>
+      <span style="color:#aaa;">无集锦按钮</span>
+    </div>
+    <div class="note-card">
+      <div class="note-title" style="color:#888;">⏰ 即将开始</div>
+      点击展开 → 暂无额外信息（或显示场馆/预计上场球员）<br/>
+      <span style="color:#aaa;">无集锦按钮</span>
+    </div>
+    <div class="note-card">
+      <div class="note-title" style="color:#0a7;">✓ 已结束</div>
+      不可展开，直接在行内显示两个集锦按钮：<br/>
+      <b style="color:#f47921;">🎬 NBA 集锦</b> → nba.com 比赛页<br/>
+      <b style="color:#0052d9;">🎬 腾讯 NBA</b> → nba.qq.com 对应页<br/>
+      用默认浏览器打开
+    </div>
+    <div class="note-card">
+      <div class="note-title" style="color:#f47921;">⭐ 关注</div>
+      任意状态的比赛都可以点星标关注，关注的比赛背景淡橙色高亮，排序优先
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

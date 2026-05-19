@@ -1,0 +1,132 @@
+<h2>界面草图 · 三组件设计</h2>
+<p class="subtitle">菜单栏图标 · 比赛面板（含通知开关）· 系统通知</p>
+
+<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+
+  <!-- 1. 菜单栏 -->
+  <div class="mockup" style="flex:0 0 auto;width:220px;">
+    <div class="mockup-header">① 菜单栏图标</div>
+    <div class="mockup-body" style="background:#1a1a1a;padding:16px;display:flex;flex-direction:column;gap:10px;align-items:center;">
+      <div style="background:#2b2b2b;border-radius:8px;padding:6px 14px;display:flex;align-items:center;gap:6px;">
+        <span style="font-size:13px;">🏀</span>
+        <span style="color:#fff;font-size:12px;font-family:monospace;font-weight:600;">LAL 98–102 GSW</span>
+        <span style="background:#e63;color:#fff;font-size:8px;padding:1px 4px;border-radius:3px;">Q3</span>
+      </div>
+      <div style="background:#2b2b2b;border-radius:8px;padding:6px 14px;display:flex;align-items:center;gap:6px;">
+        <span style="font-size:13px;">🏀</span>
+        <span style="color:#aaa;font-size:12px;font-family:monospace;">今日 3 场比赛</span>
+      </div>
+      <p style="color:#666;font-size:10px;text-align:center;margin:0;">无直播时 ↑<br/>直播中时 ↑↑</p>
+    </div>
+  </div>
+
+  <!-- 2. 比赛面板 -->
+  <div class="mockup" style="flex:0 0 auto;width:300px;">
+    <div class="mockup-header">② 比赛面板（点击图标展开）</div>
+    <div class="mockup-body" style="background:#0d0d0d;padding:0;border-radius:8px;overflow:hidden;">
+
+      <!-- Top bar with notification toggle -->
+      <div style="background:#111;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222;">
+        <span style="color:#f90;font-weight:bold;font-size:12px;">🏀 NBA Today</span>
+        <!-- Notification toggle -->
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="color:#888;font-size:10px;">系统通知</span>
+          <div style="background:#0c0;border-radius:10px;width:28px;height:16px;position:relative;cursor:pointer;">
+            <div style="background:#fff;border-radius:50%;width:12px;height:12px;position:absolute;right:2px;top:2px;"></div>
+          </div>
+          <span style="color:#0c0;font-size:10px;">开</span>
+        </div>
+      </div>
+
+      <!-- Live game -->
+      <div style="padding:10px 12px;border-bottom:1px solid #1a1a1a;background:#1a0f00;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span style="background:#e63;color:#fff;font-size:8px;padding:2px 5px;border-radius:3px;font-weight:bold;">● LIVE Q3 4:21</span>
+          <span style="color:#f90;font-size:10px;">⭐ 关注</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+          <div style="text-align:center;flex:1;">
+            <div style="color:#c9a227;font-size:10px;font-weight:bold;">LAL</div>
+            <div style="color:#fff;font-size:22px;font-weight:bold;">98</div>
+          </div>
+          <div style="color:#444;font-size:12px;">—</div>
+          <div style="text-align:center;flex:1;">
+            <div style="color:#6baed6;font-size:10px;font-weight:bold;">GSW</div>
+            <div style="color:#fff;font-size:22px;font-weight:bold;">102</div>
+          </div>
+        </div>
+        <!-- Event feed -->
+        <div style="margin-top:8px;border-top:1px solid #2a1a00;padding-top:6px;">
+          <div style="color:#f90;font-size:9px;font-weight:bold;margin-bottom:5px;">最新事件</div>
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;">
+            <span style="color:#555;font-size:9px;min-width:30px;">3:21</span>
+            <span style="background:#1d428a;color:#fff;font-size:8px;padding:0 3px;border-radius:2px;">GSW</span>
+            <span style="color:#fff;font-size:10px;">库里 三分命中 🔥</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;">
+            <span style="color:#555;font-size:9px;min-width:30px;">3:45</span>
+            <span style="background:#c9a227;color:#000;font-size:8px;padding:0 3px;border-radius:2px;">LAL</span>
+            <span style="color:#fff;font-size:10px;">詹姆斯 两分跳投</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span style="color:#555;font-size:9px;min-width:30px;">4:02</span>
+            <span style="background:#c9a227;color:#000;font-size:8px;padding:0 3px;border-radius:2px;">LAL</span>
+            <span style="color:#aaa;font-size:10px;">戴维斯 防守篮板</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other games (compact) -->
+      <div style="padding:7px 12px;border-bottom:1px solid #1a1a1a;display:flex;justify-content:space-between;">
+        <span style="color:#888;font-size:11px;">BOS vs MIA</span>
+        <span style="color:#666;font-size:11px;">19:30 开始</span>
+      </div>
+      <div style="padding:7px 12px;border-bottom:1px solid #1a1a1a;display:flex;justify-content:space-between;">
+        <span style="color:#888;font-size:11px;">DEN vs PHX</span>
+        <span style="color:#666;font-size:11px;">22:00 开始</span>
+      </div>
+
+      <!-- Footer -->
+      <div style="padding:7px 12px;display:flex;justify-content:space-between;background:#111;">
+        <button style="background:#222;border:none;color:#aaa;padding:4px 9px;border-radius:5px;font-size:10px;">⚙ 设置</button>
+        <button style="background:#222;border:none;color:#aaa;padding:4px 9px;border-radius:5px;font-size:10px;">↺ 刷新</button>
+        <button style="background:#222;border:none;color:#e66;padding:4px 9px;border-radius:5px;font-size:10px;">✕ 退出</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 系统通知 -->
+  <div class="mockup" style="flex:0 0 auto;width:220px;">
+    <div class="mockup-header">③ 系统通知（无声音）</div>
+    <div class="mockup-body" style="background:#1a1a1a;padding:12px;display:flex;flex-direction:column;gap:10px;">
+      <div style="background:#2a2a2a;border-radius:8px;padding:8px 10px;display:flex;gap:8px;border-left:3px solid #f90;">
+        <span style="font-size:16px;">🏀</span>
+        <div>
+          <div style="color:#fff;font-size:10px;font-weight:bold;">NBA Monitor</div>
+          <div style="color:#ddd;font-size:10px;margin-top:2px;">库里 三分命中！<br/>GSW 领先 102–98</div>
+          <div style="color:#888;font-size:9px;margin-top:2px;">Q3 3:21</div>
+        </div>
+      </div>
+      <div style="background:#2a2a2a;border-radius:8px;padding:8px 10px;display:flex;gap:8px;border-left:3px solid #07f;">
+        <span style="font-size:16px;">🔔</span>
+        <div>
+          <div style="color:#fff;font-size:10px;font-weight:bold;">NBA Monitor</div>
+          <div style="color:#ddd;font-size:10px;margin-top:2px;">BOS vs MIA<br/>10 分钟后开始</div>
+        </div>
+      </div>
+      <div style="background:#2a2a2a;border-radius:8px;padding:8px 10px;display:flex;gap:8px;border-left:3px solid #0c0;">
+        <span style="font-size:16px;">🏆</span>
+        <div>
+          <div style="color:#fff;font-size:10px;font-weight:bold;">NBA Monitor</div>
+          <div style="color:#ddd;font-size:10px;margin-top:2px;">GSW 胜 LAL 118–112<br/>詹姆斯 32分 11篮板</div>
+        </div>
+      </div>
+      <p style="color:#666;font-size:10px;text-align:center;margin:0;">可在面板顶部随时关闭</p>
+    </div>
+  </div>
+
+</div>
+
+<p style="text-align:center;color:#888;font-size:12px;margin-top:16px;">
+  通知开关在面板右上角，绿色=开，灰色=关。整体设计看起来对吗？
+</p>

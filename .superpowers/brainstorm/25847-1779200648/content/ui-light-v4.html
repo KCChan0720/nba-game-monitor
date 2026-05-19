@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { background: #f0f2f5; font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; padding: 20px; }
+  h2 { color: #1a1a2e; text-align: center; margin-bottom: 4px; font-size: 18px; }
+  .subtitle { color: #888; text-align: center; font-size: 12px; margin-bottom: 20px; }
+  .layout { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+
+  .panel-wrap { background: #fff; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); overflow: hidden; width: 320px; }
+
+  .panel-header { background: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; }
+  .panel-title { color: #f47921; font-weight: 700; font-size: 13px; }
+  .toggle-wrap { display: flex; align-items: center; gap: 6px; }
+  .toggle-label { color: #555; font-size: 10px; }
+  .toggle { background: #34c759; border-radius: 10px; width: 30px; height: 17px; position: relative; flex-shrink:0; }
+  .toggle-dot { background: #fff; border-radius: 50%; width: 13px; height: 13px; position: absolute; right: 2px; top: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+
+  .sort-bar { background: #fff8f0; padding: 4px 14px; font-size: 9px; color: #f47921; border-bottom: 1px solid #ffe8cc; }
+
+  .game-row { border-bottom: 1px solid #f0f0f0; }
+  .game-row-header { padding: 9px 14px; display: flex; justify-content: space-between; align-items: center; }
+
+  .badge-live { background: #ff3b30; color: #fff; font-size: 8px; padding: 1px 5px; border-radius: 3px; font-weight: bold; flex-shrink:0; }
+  .badge-time { background: #e8e8e8; color: #666; font-size: 8px; padding: 1px 5px; border-radius: 3px; flex-shrink:0; }
+  .badge-done { background: #e8e8e8; color: #999; font-size: 8px; padding: 1px 5px; border-radius: 3px; flex-shrink:0; }
+
+  .game-score { color: #1a1a2e; font-size: 12px; font-weight: 600; }
+  .game-score.muted { color: #aaa; font-weight: 400; }
+  .chevron { color: #bbb; font-size: 11px; cursor: pointer; }
+
+  /* 集锦按钮：内联在 header 右侧，已结束专用 */
+  .inline-hl {
+    background: #0052d9; color: #fff; border: none; border-radius: 5px;
+    padding: 3px 8px; font-size: 9px; font-weight: 600; cursor: pointer;
+    white-space: nowrap; flex-shrink: 0;
+  }
+
+  .game-detail { padding: 6px 14px 10px; background: #fffdf8; border-top: 1px solid #f5eedc; }
+  .events-label { color: #f47921; font-size: 9px; font-weight: bold; margin-bottom: 5px; letter-spacing: 0.5px; }
+  .event-row { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+  .event-time { color: #bbb; font-size: 9px; min-width: 28px; }
+  .tag-gsw { background: #1d428a; color: #fff; font-size: 8px; padding: 0 3px; border-radius: 2px; }
+  .tag-lal { background: #c9a227; color: #000; font-size: 8px; padding: 0 3px; border-radius: 2px; }
+  .event-text { color: #333; font-size: 10px; }
+  .event-text.dim { color: #aaa; }
+
+  .panel-footer { padding: 7px 14px; display: flex; justify-content: space-between; align-items: center; background: #fafafa; border-top: 1px solid #eee; }
+  .refresh-hint { color: #bbb; font-size: 9px; }
+  .footer-right { display: flex; align-items: center; gap: 8px; }
+
+  /* 艾伦解说按钮 */
+  .alan-btn {
+    background: #7c3aed; color: #fff; border: none; border-radius: 5px;
+    padding: 3px 8px; font-size: 10px; font-weight: 600; cursor: pointer;
+  }
+
+  .quit-btn { background: none; border: none; cursor: pointer; color: #ccc; font-size: 15px; padding: 2px 3px; border-radius: 4px; }
+  .quit-btn:hover { color: #f66; }
+
+  .note-card { background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 12px; font-size: 10px; color: #555; line-height: 1.7; }
+  .note-title { font-size: 11px; font-weight: bold; margin-bottom: 5px; }
+</style>
+</head>
+<body>
+
+<h2>最终界面设计 v4</h2>
+<p class="subtitle">集锦按钮内联 · 无收藏 · 艾伦解说入口</p>
+
+<div class="layout">
+
+  <div>
+    <div style="text-align:center;color:#888;font-size:10px;margin-bottom:6px;">比赛面板</div>
+    <div class="panel-wrap">
+
+      <div class="panel-header">
+        <span class="panel-title">🏀 NBA Today · 5月19日</span>
+        <div class="toggle-wrap">
+          <span class="toggle-label">赛事播报</span>
+          <div class="toggle"><div class="toggle-dot"></div></div>
+        </div>
+      </div>
+
+      <div class="sort-bar">↑ 直播中 → 即将开始 → 已结束</div>
+
+      <!-- ① 直播中 + 展开 -->
+      <div class="game-row">
+        <div class="game-row-header" style="cursor:pointer;">
+          <div style="display:flex;align-items:center;gap:7px;flex:1;min-width:0;">
+            <span class="badge-live">● Q3 4:21</span>
+            <span class="game-score">LAL 98 — 102 GSW</span>
+          </div>
+          <span class="chevron">▲</span>
+        </div>
+        <div class="game-detail">
+          <div class="events-label">最新事件</div>
+          <div class="event-row">
+            <span class="event-time">3:21</span>
+            <span class="tag-gsw">GSW</span>
+            <span class="event-text">库里 三分命中 🔥</span>
+          </div>
+          <div class="event-row">
+            <span class="event-time">3:45</span>
+            <span class="tag-lal">LAL</span>
+            <span class="event-text">詹姆斯 两分跳投</span>
+          </div>
+          <div class="event-row">
+            <span class="event-time">4:02</span>
+            <span class="tag-lal">LAL</span>
+            <span class="event-text dim">戴维斯 防守篮板</span>
+          </div>
+          <div class="event-row">
+            <span class="event-time">4:18</span>
+            <span class="tag-gsw">GSW</span>
+            <span class="event-text dim">格林 助攻</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② 即将开始 -->
+      <div class="game-row">
+        <div class="game-row-header" style="cursor:pointer;">
+          <div style="display:flex;align-items:center;gap:7px;flex:1;">
+            <span class="badge-time">19:30</span>
+            <span class="game-score muted">BOS — MIA</span>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+
+      <!-- ③ 已结束：集锦按钮内联在标题右侧，不可展开 -->
+      <div class="game-row">
+        <div class="game-row-header" style="cursor:default;">
+          <div style="display:flex;align-items:center;gap:7px;flex:1;min-width:0;">
+            <span class="badge-done">已结束</span>
+            <span class="game-score muted">DEN 112 — 105 PHX</span>
+          </div>
+          <button class="inline-hl">🎬 集锦</button>
+        </div>
+      </div>
+
+      <!-- ④ 另一场已结束 -->
+      <div class="game-row">
+        <div class="game-row-header" style="cursor:default;">
+          <div style="display:flex;align-items:center;gap:7px;flex:1;min-width:0;">
+            <span class="badge-done">已结束</span>
+            <span class="game-score muted">BKN 98 — 110 MIL</span>
+          </div>
+          <button class="inline-hl">🎬 集锦</button>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <span class="refresh-hint">↺ 8秒后刷新</span>
+        <div class="footer-right">
+          <button class="alan-btn">🎙 艾伦解说</button>
+          <button class="quit-btn" title="退出">⏻</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 说明 -->
+  <div style="width:210px;">
+    <div class="note-card">
+      <div class="note-title" style="color:#ff3b30;">● 直播中</div>
+      点击行展开 → 显示事件流<br/>
+      比分已在 header，不重复<br/>
+      无集锦按钮
+    </div>
+    <div class="note-card">
+      <div class="note-title" style="color:#888;">⏰ 即将开始</div>
+      点击可展开<br/>（暂留空，后续可加赔率等）<br/>
+      无集锦按钮
+    </div>
+    <div class="note-card">
+      <div class="note-title" style="color:#0052d9;">✓ 已结束</div>
+      不可展开<br/>
+      右侧内联 <b>🎬 集锦</b> 按钮<br/>
+      → Google Chrome 打开腾讯 NBA 集锦
+    </div>
+    <div class="note-card">
+      <div class="note-title" style="color:#7c3aed;">🎙 艾伦解说</div>
+      底部与退出并排<br/>
+      → Google Chrome 打开<br/>
+      <span style="color:#aaa;font-size:9px;">178zb2.app/detail/114037</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

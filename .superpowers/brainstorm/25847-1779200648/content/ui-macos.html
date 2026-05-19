@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  /* macOS 系统色彩参考 */
+  :root {
+    --sys-bg:        #EBEBEB;   /* macOS 窗口底色 */
+    --panel-bg:      #F5F5F5;   /* 面板背景 */
+    --row-bg:        #FFFFFF;   /* 行背景 */
+    --row-hover:     #F0F0F0;
+    --row-expanded:  #FAFAFA;
+    --separator:     #D8D8D8;
+    --footer-bg:     #EBEBEB;
+
+    --text-primary:  #1C1C1E;   /* macOS 主文字 */
+    --text-secondary:#6C6C70;   /* 次要文字 */
+    --text-tertiary: #AEAEB2;   /* 更淡 */
+
+    --accent-orange: #F47921;   /* NBA 橙 */
+    --badge-live:    #FF3B30;   /* macOS red */
+    --badge-bg:      #E5E5EA;
+    --badge-text:    #6C6C70;
+
+    --blue:          #007AFF;   /* macOS 系统蓝 */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--sys-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    padding: 30px;
+    display: flex; justify-content: center; align-items: flex-start; gap: 24px; flex-wrap: wrap;
+  }
+
+  .label { color: var(--text-tertiary); font-size: 10px; text-align: center; margin-bottom: 6px; }
+
+  /* 面板容器 */
+  .panel {
+    width: 320px;
+    background: var(--panel-bg);
+    border-radius: 12px;
+    border: 1px solid var(--separator);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08), 0 0 0 0.5px rgba(0,0,0,0.06);
+  }
+
+  /* Header */
+  .panel-header {
+    padding: 10px 13px;
+    background: var(--panel-bg);
+    border-bottom: 0.5px solid var(--separator);
+    display: flex; align-items: center;
+  }
+  .panel-title {
+    font-size: 12px; font-weight: 600;
+    color: var(--text-primary);
+  }
+  .panel-title span { color: var(--accent-orange); }
+
+  /* 比赛行 */
+  .game-row { border-bottom: 0.5px solid var(--separator); background: var(--row-bg); }
+  .game-row:last-of-type { border-bottom: none; }
+  .game-row-header {
+    padding: 8px 13px;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer;
+  }
+  .game-row-header:hover { background: var(--row-hover); }
+
+  .row-left { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0; }
+
+  /* 标签 */
+  .badge {
+    font-size: 9px; padding: 1px 5px; border-radius: 4px;
+    flex-shrink: 0; font-weight: 500; letter-spacing: 0.1px;
+  }
+  .badge-live { background: var(--badge-live); color: #fff; font-weight: 600; }
+  .badge-time { background: var(--badge-bg); color: var(--badge-text); }
+  .badge-done { background: var(--badge-bg); color: var(--badge-text); }
+
+  .game-score { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+  .game-score.dim { color: var(--text-tertiary); font-weight: 400; }
+
+  /* 展开/收起箭头 */
+  .chevron { color: var(--text-tertiary); font-size: 10px; flex-shrink: 0; }
+
+  /* 集锦按钮：轻量 outline */
+  .hl-btn {
+    font-size: 9px; padding: 2px 7px; border-radius: 4px;
+    cursor: pointer; flex-shrink: 0; font-weight: 500;
+    background: transparent;
+  }
+  .hl-active { color: var(--blue); border: 1px solid var(--blue); }
+  .hl-active:hover { background: rgba(0,122,255,0.06); }
+  .hl-inactive { color: var(--text-tertiary); border: 1px solid var(--separator); cursor: not-allowed; }
+
+  /* 展开区：事件流 */
+  .game-detail {
+    padding: 6px 13px 10px;
+    background: var(--row-expanded);
+    border-top: 0.5px solid #EBEBEB;
+  }
+  .events-label {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.4px;
+    color: var(--text-tertiary); text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .event-row { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+  .event-time { color: var(--text-tertiary); font-size: 9px; min-width: 28px; font-variant-numeric: tabular-nums; }
+  .team-tag { font-size: 8px; padding: 0 3px; border-radius: 2px; font-weight: 600; flex-shrink: 0; }
+  .tag-gsw { background: #1D428A; color: #fff; }
+  .tag-lal { background: #C9A227; color: #000; }
+  .event-text { font-size: 10px; color: var(--text-primary); }
+  .event-text.dim { color: var(--text-tertiary); }
+
+  /* Footer */
+  .panel-footer {
+    padding: 7px 13px;
+    background: var(--footer-bg);
+    border-top: 0.5px solid var(--separator);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .refresh-hint { font-size: 9px; color: var(--text-tertiary); }
+  .footer-controls { display: flex; align-items: center; gap: 3px; }
+
+  /* 统一控件胶囊 */
+  .ctrl {
+    display: flex; align-items: center; gap: 4px;
+    background: rgba(0,0,0,0.06);
+    border: none; border-radius: 5px;
+    padding: 3px 7px; font-size: 10px;
+    color: var(--text-secondary);
+    cursor: pointer; white-space: nowrap;
+    font-family: inherit;
+  }
+  .ctrl:hover { background: rgba(0,0,0,0.1); }
+  .ctrl.danger:hover { background: rgba(255,59,48,0.1); color: #FF3B30; }
+
+  /* 赛事播报 mini toggle */
+  .mini-toggle {
+    width: 20px; height: 11px; border-radius: 6px;
+    background: #34C759; position: relative; flex-shrink: 0;
+  }
+  .mini-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #fff;
+    position: absolute; right: 1px; top: 1px;
+    box-shadow: 0 0.5px 2px rgba(0,0,0,0.25);
+  }
+
+  .ctrl-sep { width: 0.5px; height: 13px; background: var(--separator); margin: 0 1px; }
+
+  /* 旁边说明 */
+  .notes { width: 200px; }
+  .note { background: #fff; border-radius: 8px; border: 1px solid var(--separator); padding: 10px 12px; margin-bottom: 10px; font-size: 10px; color: var(--text-secondary); line-height: 1.7; }
+  .note-title { font-size: 10px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div>
+  <p class="label">比赛面板 · macOS 风格</p>
+  <div class="panel">
+
+    <div class="panel-header">
+      <span class="panel-title"><span>🏀</span> NBA Today &nbsp;·&nbsp; 5月19日</span>
+    </div>
+
+    <!-- 直播中，展开 -->
+    <div class="game-row">
+      <div class="game-row-header">
+        <div class="row-left">
+          <span class="badge badge-live">● Q3 4:21</span>
+          <span class="game-score">LAL 98 — 102 GSW</span>
+        </div>
+        <span class="chevron">▲</span>
+      </div>
+      <div class="game-detail">
+        <div class="events-label">最新事件</div>
+        <div class="event-row">
+          <span class="event-time">3:21</span>
+          <span class="team-tag tag-gsw">GSW</span>
+          <span class="event-text">库里 三分命中 🔥</span>
+        </div>
+        <div class="event-row">
+          <span class="event-time">3:45</span>
+          <span class="team-tag tag-lal">LAL</span>
+          <span class="event-text">詹姆斯 两分跳投</span>
+        </div>
+        <div class="event-row">
+          <span class="event-time">4:02</span>
+          <span class="team-tag tag-lal">LAL</span>
+          <span class="event-text dim">戴维斯 防守篮板</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 即将开始 -->
+    <div class="game-row">
+      <div class="game-row-header">
+        <div class="row-left">
+          <span class="badge badge-time">19:30</span>
+          <span class="game-score dim">BOS — MIA</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+
+    <!-- 已结束，集锦就绪 -->
+    <div class="game-row">
+      <div class="game-row-header" style="cursor:default;">
+        <div class="row-left">
+          <span class="badge badge-done">已结束</span>
+          <span class="game-score dim">DEN 112 — 105 PHX</span>
+        </div>
+        <button class="hl-btn hl-active">🎬 集锦</button>
+      </div>
+    </div>
+
+    <!-- 已结束，集锦未就绪 -->
+    <div class="game-row">
+      <div class="game-row-header" style="cursor:default;">
+        <div class="row-left">
+          <span class="badge badge-done">已结束</span>
+          <span class="game-score dim">BKN 98 — 110 MIL</span>
+        </div>
+        <button class="hl-btn hl-inactive">🎬 集锦</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="panel-footer">
+      <span class="refresh-hint">↺ 8秒后刷新</span>
+      <div class="footer-controls">
+        <div class="ctrl">
+          <span>赛事播报</span>
+          <div class="mini-toggle"><div class="mini-dot"></div></div>
+        </div>
+        <div class="ctrl-sep"></div>
+        <button class="ctrl">🎙 艾伦解说</button>
+        <div class="ctrl-sep"></div>
+        <button class="ctrl danger">⏻</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="notes">
+  <div class="note">
+    <div class="note-title">底色来源</div>
+    使用 macOS 系统色：<br/>
+    底色 <code style="background:#EBEBEB;padding:1px 3px;border-radius:2px;font-size:9px;">#EBEBEB</code> — 窗口灰<br/>
+    行背景 <code style="background:#fff;border:1px solid #eee;padding:1px 3px;border-radius:2px;font-size:9px;">#FFFFFF</code><br/>
+    分隔线 <code style="background:#D8D8D8;padding:1px 3px;border-radius:2px;font-size:9px;">#D8D8D8</code>
+  </div>
+  <div class="note">
+    <div class="note-title">字体</div>
+    SF Pro（-apple-system），与系统菜单栏字体完全一致
+  </div>
+  <div class="note">
+    <div class="note-title">控件</div>
+    底部三个控件用 <code style="font-size:9px;">rgba(0,0,0,0.06)</code> 半透明底，与 macOS 原生 toolbar 按钮风格一致
+  </div>
+</div>
+
+</body>
+</html>
