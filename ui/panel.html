@@ -7,9 +7,8 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html, body {
-    border-radius: 12px;
-    overflow: hidden;
+  html {
+    height: 100%;
   }
 
   body {
@@ -19,7 +18,10 @@
     font-size: 13px;
     overflow-x: hidden;
     user-select: none;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.12);
+    /* 填满 NSPopover 高度，消除底部空白 */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
   }
 
   a, button, .clickable { -webkit-app-region: no-drag; }
@@ -253,9 +255,10 @@
 
   /* ── Scrollable content ──────────────────────── */
   .scroll-area {
-    max-height: 460px;
+    flex: 1;          /* 填满剩余空间 */
     overflow-y: auto;
     overflow-x: hidden;
+    min-height: 0;    /* flexbox 子元素需要此属性才能正确滚动 */
   }
   .scroll-area::-webkit-scrollbar { width: 4px; }
   .scroll-area::-webkit-scrollbar-track { background: transparent; }
@@ -381,108 +384,73 @@ function startCountdown() {
   }, 1000);
 }
 
-// ── Render ────────────────────────────────────────
+// ── Render（数据变化时全量重建，展开/收起只用 CSS）──────────────────────────
 function render() {
-  const nb = document.getElementById('notif-btn');
-  nb.className = `ctrl-btn ${notificationsEnabled ? 'notif-on' : 'notif-off'}`;
-  // 保存滚动位置，避免展开时页面跳动
-  const sl = document.getElementById('game-list');
-  const savedScroll = sl ? sl.scrollTop : 0;
+  document.getElementById('notif-btn').className =
+    `ctrl-btn ${notificationsEnabled ? 'notif-on' : 'notif-off'}`;
 
-  const live = games.filter(g => g.status === 'LIVE');
+  const live     = games.filter(g => g.status === 'LIVE');
   const upcoming = games.filter(g => g.status === 'UPCOMING');
   const finished = games.filter(g => g.status === 'FINISHED');
+  const all      = [...live, ...upcoming, ...finished];
 
   let html = '';
-
-  if (expandedId) {
-    const game = games.find(g => g.game_id === expandedId);
-    if (game) {
-      html += renderGameCard(game, true);
-      const others = games.filter(g => g.game_id !== expandedId);
-      if (others.length) {
-        html += `<div class="card" style="margin:0 8px 6px">
-          <div class="game-row clickable" onclick="collapseAll()" style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="color:#6C6C70;font-size:12px;">其他 ${others.length} 场比赛</span>
-            <span style="color:#007AFF;font-size:11px;">查看全部 ▼</span>
-          </div></div>`;
-      }
-    }
+  if (!all.length) {
+    html = '<div class="empty-state">今日暂无赛事</div>';
   } else {
-    const allVisible = live.concat(upcoming).concat(finished);
-    const visible = showAll ? allVisible : allVisible.slice(0, VISIBLE_DEFAULT);
-    const hidden = allVisible.length - visible.length;
-
-    if (!allVisible.length) {
-      html = '<div class="empty-state">今日暂无赛事</div>';
-    }
-
-    if (live.length && visible.some(g => g.status === 'LIVE')) {
-      html += `<div class="section-label">直播中</div>`;
-    }
-    if (upcoming.length && visible.some(g => g.status === 'UPCOMING')) {
-      // section label added inline
-    }
-
+    const visible = showAll ? all : all.slice(0, VISIBLE_DEFAULT);
+    const hidden  = all.length - visible.length;
+    let prevStatus = null;
     visible.forEach(g => {
-      // Insert section labels
-      if (g.status === 'UPCOMING' && visible.indexOf(g) === live.filter(x => visible.includes(x)).length) {
-        html += `<div class="section-label">即将开始</div>`;
+      if (g.status !== prevStatus) {
+        const labels = { LIVE: '直播中', UPCOMING: '即将开始', FINISHED: '已结束' };
+        html += `<div class="section-label">${labels[g.status] || ''}</div>`;
+        prevStatus = g.status;
       }
-      if (g.status === 'FINISHED' && visible.indexOf(g) === live.filter(x => visible.includes(x)).length + upcoming.filter(x => visible.includes(x)).length) {
-        html += `<div class="section-label">已结束</div>`;
-      }
-      html += renderGameCard(g, false);
+      html += renderGameCard(g);
     });
-
     if (hidden > 0) {
       html += `<div class="card" style="margin:0 8px 6px">
-        <div class="game-row clickable" onclick="toggleShowAll()" style="display:flex;justify-content:center;align-items:center;gap:6px;">
+        <div class="game-row" onclick="toggleShowAll()" style="text-align:center;">
           <span style="color:#007AFF;font-size:12px;">▼ 查看更多（还有 ${hidden} 场）</span>
         </div></div>`;
     }
   }
 
-  const el = document.getElementById('game-list');
-  el.innerHTML = html;
-  el.scrollTop = savedScroll;  // 恢复滚动位置，展开不跳页
+  document.getElementById('game-list').innerHTML = html;
+  // 重建后恢复展开状态（纯 CSS，不再替换 DOM）
+  _applyExpanded();
 }
 
-function renderGameCard(game, isExpanded) {
-  if (game.status === 'LIVE') return renderLiveCard(game, isExpanded);
+function renderGameCard(game) {
+  if (game.status === 'LIVE')     return renderLiveCard(game);
   if (game.status === 'UPCOMING') return renderUpcomingCard(game);
   return renderFinishedCard(game);
 }
 
-function renderLiveCard(game, expanded) {
-  const totalScore = game.home_score + game.away_score;
-  const ratio = totalScore > 0 ? (game.away_score / totalScore * 100) : 50;
-  const chevronClass = expanded ? 'chevron open' : 'chevron';
+function renderLiveCard(game) {
+  const ratio = (game.home_score + game.away_score) > 0
+    ? (game.away_score / (game.home_score + game.away_score) * 100) : 50;
 
-  let eventsHtml = '';
-  if (expanded && game.events.length) {
-    eventsHtml = `<div class="events-panel visible">
-      <div class="events-label">最新事件</div>`;
-    game.events.forEach(e => {
-      const teamStyle = getTeamStyle(e.team);
-      eventsHtml += `<div class="event-item">
-        <span class="event-clock">${e.clock}</span>
-        <span class="event-team" style="${teamStyle}">${e.team}</span>
-        <span class="event-desc">${e.player}&nbsp;&nbsp;${e.action}</span>
-      </div>`;
-    });
-    eventsHtml += `</div>`;
-  } else if (expanded) {
-    eventsHtml = `<div class="events-panel visible"><div class="events-label">暂无事件数据</div></div>`;
-  }
+  // 事件面板：始终渲染在 DOM 里，靠 CSS class .visible 控制显示
+  let evHtml = game.events.length
+    ? `<div class="events-panel" id="ev-${game.game_id}">
+        <div class="events-label">最新事件</div>
+        ${game.events.map(e => `
+          <div class="event-item">
+            <span class="event-clock">${e.clock}</span>
+            <span class="event-team" style="${getTeamStyle(e.team)}">${e.team}</span>
+            <span class="event-desc">${e.player}&nbsp;&nbsp;${e.action}</span>
+          </div>`).join('')}
+      </div>`
+    : `<div class="events-panel" id="ev-${game.game_id}">
+        <div class="events-label">暂无事件数据</div></div>`;
 
   return `<div class="card">
-    <div class="game-row clickable" onclick="toggleExpand('${game.game_id}')">
+    <div class="game-row" onclick="toggleExpand('${game.game_id}')">
       <div class="game-header">
-        <div class="game-meta">
-          <span class="badge badge-live">● ${game.status_label}</span>
-        </div>
-        <span class="${chevronClass}">▾</span>
+        <span class="badge badge-live">● ${game.status_label}</span>
+        <span class="chevron" id="ch-${game.game_id}">▾</span>
       </div>
       <div class="score-row">
         <div class="team-block">
@@ -495,11 +463,9 @@ function renderLiveCard(game, expanded) {
           <div class="team-score">${game.home_score}</div>
         </div>
       </div>
-      <div class="score-bar">
-        <div class="score-bar-fill" style="width:${ratio}%"></div>
-      </div>
+      <div class="score-bar"><div class="score-bar-fill" style="width:${ratio}%"></div></div>
     </div>
-    ${eventsHtml}
+    ${evHtml}
   </div>`;
 }
 
@@ -551,9 +517,22 @@ function renderFinishedCard(game) {
 }
 
 // ── Interactions ──────────────────────────────────
+
+// 纯 CSS 展开/收起，不重建 DOM
+function _applyExpanded() {
+  document.querySelectorAll('.events-panel').forEach(el => el.classList.remove('visible'));
+  document.querySelectorAll('.chevron').forEach(el => el.classList.remove('open'));
+  if (expandedId) {
+    const ev = document.getElementById(`ev-${expandedId}`);
+    const ch = document.getElementById(`ch-${expandedId}`);
+    if (ev) ev.classList.add('visible');
+    if (ch) ch.classList.add('open');
+  }
+}
+
 function toggleExpand(gameId) {
   expandedId = (expandedId === gameId) ? null : gameId;
-  render();
+  _applyExpanded();   // 只改 CSS，不重建 DOM
 }
 
 function collapseAll() {
