@@ -33,7 +33,7 @@ def test_game_status_label_live():
     g = Game(game_id='001', home_tricode='LAL', away_tricode='GSW',
              home_score=98, away_score=102, status=GameStatus.LIVE,
              period=3, clock='PT04M21.00S', start_time_utc='')
-    assert g.status_label() == 'Q3 4:21'
+    assert g.status_label() == '第3节 4:21'
 
 
 def test_game_status_label_finished():
