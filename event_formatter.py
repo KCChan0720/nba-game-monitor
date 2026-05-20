@@ -6,72 +6,117 @@ from player_names_zh import get_player_name_zh
 
 # 动作类型 → 中文（需放在前面，优先匹配最长的）
 _ACTION_DETAIL = [
-    # 投篮类型
-    ('Alley Oop Dunk',          '空接扣篮'),
-    ('Alley Oop Layup',         '空接上篮'),
-    ('Reverse Slam Dunk',       '反身暴扣'),
-    ('Slam Dunk',               '暴力扣篮'),
-    ('Putback Slam Dunk',       '补篮扣篮'),
-    ('Driving Slam Dunk',       '持球扣篮'),
-    ('Dunk',                    '扣篮'),
-    ('Step Back Jump Shot',     '后撤步跳投'),
-    ('Fadeaway Jump Shot',      '后仰跳投'),
-    ('Turnaround Jump Shot',    '转身跳投'),
-    ('Pullup Jump Shot',        '急停跳投'),
-    ('Floating Jump Shot',      '抛投'),
-    ('Running Floating Jump Shot', '行进间抛投'),
-    ('Hook Shot',               '勾手投篮'),
-    ('Tip Layup',               '补篮'),
-    ('Reverse Layup',           '反手上篮'),
-    ('Driving Layup',           '持球突破上篮'),
-    ('Running Layup',           '行进间上篮'),
-    ('Finger Roll Layup',       '手指拨投'),
-    ('Layup',                   '上篮'),
-    ('3PT Jump Shot',           '三分跳投命中'),
-    ('3PT Running Jump Shot',   '行进间三分命中'),
-    ('2PT Jump Shot',           '两分跳投命中'),
-    ('Jump Shot',               '跳投命中'),
-    # 未命中
-    ('Missed 3PT',              '三分未中'),
-    ('Missed 2PT',              '两分未中'),
-    ('Missed',                  '投篮未中'),
-    # 篮板
-    ('Offensive Rebound',       '进攻篮板'),
-    ('Defensive Rebound',       '防守篮板'),
-    ('Rebound',                 '篮板'),
-    # 失误
-    ('Bad Pass Turnover',       '传球失误'),
-    ('Lost Ball Turnover',      '运球失误'),
-    ('Out of Bounds Lost Ball Turnover', '出界失误'),
-    ('Offensive Foul Turnover', '进攻犯规失误'),
-    ('Turnover',                '失误'),
-    # 助攻
-    ('Assist',                  '助攻'),
-    # 防守
-    ('Block',                   '盖帽'),
-    ('Steal',                   '抢断'),
-    # 犯规
-    ('Personal Foul',           '个人犯规'),
-    ('Loose Ball Foul',         '争球犯规'),
-    ('Shooting Foul',           '投篮犯规'),
-    ('Flagrant Foul',           '恶意犯规'),
-    ('Technical Foul',          '技术犯规'),
-    # 罚球
-    ('Free Throw 1 of 1',       '罚球（1投1中）'),
-    ('Free Throw 1 of 2',       '罚球第1球'),
-    ('Free Throw 2 of 2',       '罚球第2球'),
-    ('Free Throw 1 of 3',       '罚球第1球'),
-    ('Free Throw 2 of 3',       '罚球第2球'),
-    ('Free Throw 3 of 3',       '罚球第3球'),
-    ('Free Throw',              '罚球'),
-    # 其他
-    ('Jump Ball',               '争球'),
-    ('Violation',               '违例'),
-    ('Timeout',                 '暂停'),
-    ('Substitution',            '换人'),
-    ('Start of Period',         '节开始'),
-    ('End of Period',           '节结束'),
+    # ── 扣篮（从具体到通用）
+    ('Alley Oop Slam Dunk',             '空接暴扣'),
+    ('Alley Oop Dunk',                  '空接扣篮'),
+    ('Alley Oop Layup',                 '空接上篮'),
+    ('Reverse Slam Dunk',               '反身暴扣'),
+    ('Putback Slam Dunk',               '补篮扣篮'),
+    ('Driving Slam Dunk',               '持球强攻扣篮'),
+    ('Driving Dunk',                    '持球扣篮'),
+    ('Running Slam Dunk',               '行进间扣篮'),
+    ('Slam Dunk',                       '暴力扣篮'),
+    ('Running Dunk',                    '行进间扣篮'),
+    ('Dunk',                            '扣篮'),
+    # ── 跳投（从具体到通用）
+    ('Step Back 3PT Jump Shot',         '后撤步三分命中'),
+    ('Step Back Jump Shot',             '后撤步跳投'),
+    ('Fadeaway 3PT Jump Shot',          '后仰三分命中'),
+    ('Fadeaway Jump Shot',              '后仰跳投'),
+    ('Turnaround Fadeaway Jump Shot',   '转身后仰跳投'),
+    ('Turnaround Jump Shot',            '转身跳投'),
+    ('Turnaround Hook Shot',            '转身勾手'),
+    ('Turnaround Jumper',               '转身跳投'),
+    ('Pullup 3PT Jump Shot',            '急停三分命中'),
+    ('Pullup Jump Shot',                '急停跳投'),
+    ('3PT Floating Jump Shot',          '三分抛投命中'),
+    ('Floating Jump Shot',              '抛投'),
+    ('Running Floating Jump Shot',      '行进间抛投'),
+    ('Running Jump Shot',               '行进间跳投'),
+    ('Running 3PT Jump Shot',           '行进间三分命中'),
+    ('3PT Running Jump Shot',           '行进间三分命中'),
+    ('3PT Jump Shot',                   '三分跳投命中'),
+    ('2PT Jump Shot',                   '两分跳投命中'),
+    ('Jump Shot',                       '跳投命中'),
+    # ── 勾手
+    ('Running Hook Shot',               '行进间勾手'),
+    ('Hook Bank Shot',                  '擦板勾手'),
+    ('Hook Shot',                       '勾手投篮'),
+    # ── 上篮（从具体到通用）
+    ('Reverse Layup',                   '反手上篮'),
+    ('Driving Floating Jump Shot',      '持球浮投'),
+    ('Driving Floating Bank Jump Shot', '持球擦板浮投'),
+    ('Driving Layup',                   '持球突破上篮'),
+    ('Running Layup',                   '行进间上篮'),
+    ('Running Reverse Layup',           '行进间反手上篮'),
+    ('Finger Roll Layup',               '手指拨投'),
+    ('Tip Layup',                       '补篮'),
+    ('Putback Layup',                   '补篮'),
+    ('Layup',                           '上篮'),
+    # ── 篮板
+    ('Offensive Rebound',               '进攻篮板'),
+    ('Defensive Rebound',               '防守篮板'),
+    ('Rebound',                         '篮板'),
+    # ── 失误
+    ('Bad Pass Turnover',               '传球失误'),
+    ('Lost Ball Turnover',              '运球失误'),
+    ('Out of Bounds Lost Ball Turnover','出界失误'),
+    ('Out of Bounds Bad Pass Turnover', '出界传球失误'),
+    ('Offensive Foul Turnover',         '进攻犯规失误'),
+    ('Step Out of Bounds Turnover',     '出界失误'),
+    ('3 Second Violation Turnover',     '3秒违例'),
+    ('5 Second Violation',              '5秒违例'),
+    ('Turnover',                        '失误'),
+    # ── 助攻
+    ('Assist',                          '助攻'),
+    # ── 防守
+    ('Block',                           '盖帽'),
+    ('Steal',                           '抢断'),
+    # ── 犯规
+    ('Personal Take Foul',              '手犯规'),
+    ('Blocking Foul',                   '阻挡犯规'),
+    ('Personal Foul',                   '个人犯规'),
+    ('Shooting Foul',                   '投篮犯规'),
+    ('Loose Ball Foul',                 '争球犯规'),
+    ('Flagrant Foul Type 1',            '2级恶意犯规'),
+    ('Flagrant Foul Type 2',            '2级恶意犯规'),
+    ('Flagrant Foul',                   '恶意犯规'),
+    ('Technical Foul',                  '技术犯规'),
+    ('Away From Play Foul',             '远端犯规'),
+    # ── 罚球
+    ('Free Throw 1 of 1',               '罚球'),
+    ('Free Throw 1 of 2',               '第1罚'),
+    ('Free Throw 2 of 2',               '第2罚'),
+    ('Free Throw 1 of 3',               '第1罚'),
+    ('Free Throw 2 of 3',               '第2罚'),
+    ('Free Throw 3 of 3',               '第3罚'),
+    ('Free Throw',                      '罚球'),
+    # ── 其他
+    ('Jump Ball',                       '争球'),
+    ('Violation',                       '违例'),
+    ('Timeout',                         '暂停'),
+    ('Substitution',                    '换人'),
+    ('Start of Period',                 '节开始'),
+    ('End of Period',                   '节结束'),
 ]
+
+# 清理残留英文修饰词
+_RESIDUAL_WORDS = {
+    'Running': '行进间',
+    'Driving': '持球',
+    'Putback': '补篮',
+    'Reverse': '反身',
+    'Bank': '擦板',
+    'Floater': '浮投',
+    'Jumper': '跳投',
+    '3PT': '三分',
+    '2PT': '两分',
+    'PTS': '',
+    'AST': '',
+    'REB': '',
+    'BLK': '',
+    'STL': '',
+}
 
 _STAT_SUFFIXES = [
     (r'\((\d+) PTS\)',   lambda m: f'（全场{m.group(1)}分）'),
@@ -134,8 +179,21 @@ def format_event_zh(description: str) -> str:
     rest = _translate_action(rest)
     rest = _translate_stats(rest)
 
-    # 去除多余空格和剩余英文括号
-    rest = re.sub(r'\([A-Za-z0-9 .]+\)', '', rest).strip()
+    # 清理技术标记 (P3.T9) 等
+    rest = re.sub(r'\([A-Z]\d+\.[A-Z]\d+\)', '', rest)
+    # 清理残留英文括号
+    rest = re.sub(r'\([A-Za-z0-9 .]+\)', '', rest)
+    # 逐词替换残留英文
+    for en_word, zh_word in _RESIDUAL_WORDS.items():
+        rest = re.sub(r'\b' + en_word + r'\b', zh_word, rest)
+    # 清理多余空格
+    rest = re.sub(r'\s+', ' ', rest).strip()
+    # 删除剩余孤立大写英文单词（无法翻译的）
+    rest = re.sub(r'\b[A-Z][a-z]*(?:\s+[A-Z][a-z]*)*\b', '', rest)
     rest = re.sub(r'\s+', ' ', rest).strip()
 
-    return f'{player_zh} {rest}'.strip()
+    result = f'{player_zh} {rest}'.strip()
+    # 清理括号周围多余空格
+    result = re.sub(r'\s+（', '（', result)
+    result = re.sub(r'）\s+丨', '）丨', result)
+    return result
