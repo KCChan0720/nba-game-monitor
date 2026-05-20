@@ -5,6 +5,7 @@ from typing import List, Optional, Callable, Dict
 import rumps
 
 from data.models import Game, GameStatus
+from player_names_zh import get_player_name_zh
 
 VISIBLE_DEFAULT = 5
 
@@ -55,7 +56,7 @@ def build_menu_items(
                 for event in expanded.events:
                     clk = _fmt_event_clock(event.clock)
                     action_zh = _ACTION_ZH.get(event.action_type, event.action_type)
-                    name = _extract_player_name(event.description)
+                    name = get_player_name_zh(_full_player_name(event.description))
                     items.append(rumps.MenuItem(
                         f'  {clk}  [{event.team_tricode}] {name}  {action_zh}'
                     ))
@@ -128,11 +129,11 @@ def _game_row_title(game: Game) -> str:
         return f'✓ 已结束  {game.away_tricode} {game.away_score} — {game.home_score} {game.home_tricode}'
 
 
-def _extract_player_name(description: str) -> str:
-    """从 NBA API 描述里提取球员姓名，如 'Stephen Curry 3PT Jump Shot' → 'S.Curry'"""
+def _full_player_name(description: str) -> str:
+    """从 NBA API 描述里提取球员全名，如 'Stephen Curry 3PT Jump Shot' → 'Stephen Curry'"""
     parts = description.split()
     if len(parts) >= 2:
-        return f'{parts[0][0]}.{parts[1]}'
+        return f'{parts[0]} {parts[1]}'
     return parts[0] if parts else ''
 
 
