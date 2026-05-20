@@ -151,8 +151,25 @@
     height: 100%;
     border-radius: 2px;
     background: linear-gradient(90deg, #FF6B35, #F7931E);
-    transition: width 0.4s ease;
+    transition: width 0.6s ease;
   }
+  /* 分数更新时短暂高亮 */
+  @keyframes score-flash {
+    0%   { color: #F47921; transform: scale(1.08); }
+    100% { color: #1C1C1E; transform: scale(1); }
+  }
+  .score-flash { animation: score-flash 0.4s ease; }
+
+  /* 球员数据条 */
+  .player-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 3px 0; font-size: 10px;
+  }
+  .player-name { color: #1C1C1E; flex: 1; }
+  .player-stats { color: #8E8E93; font-variant-numeric: tabular-nums; font-size: 9px; }
+  .player-pts { color: #1C1C1E; font-weight: 700; margin-right: 4px; }
+  .players-section { border-top: 0.5px solid #F2F2F7; padding: 6px 12px 8px; }
+  .players-label { font-size: 9px; font-weight: 700; color: #AEAEB2; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
 
   /* chevron */
   .chevron {
@@ -382,11 +399,37 @@ function nbaAPIRespond(id, result) {
 
 // Python 主动推送今日数据（每次 popover 打开时）
 function updateFromPython(data) {
-  // 只在查看今天时应用推送数据，避免覆盖历史日期视图
-  if (dayOffset === 0) {
-    games = data.games || [];
-    notificationsEnabled = data.notifications_enabled;
-    updateDateNav();
+  if (dayOffset !== 0) return;
+  const prevGames = games;
+  games = data.games || [];
+  notificationsEnabled = data.notifications_enabled;
+  updateDateNav();
+
+  // 尝试原地更新分数（避免整个列表重建导致跳动）
+  if (prevGames.length === games.length && !expandedId) {
+    let allMatch = true;
+    games.forEach(g => {
+      const prev = prevGames.find(p => p.game_id === g.game_id);
+      if (!prev || prev.status !== g.status) { allMatch = false; return; }
+      // 只更新分数和状态标签，其他结构不动
+      const awayEl = document.getElementById(`sc-a-${g.game_id}`);
+      const homeEl = document.getElementById(`sc-h-${g.game_id}`);
+      if (awayEl && homeEl) {
+        if (prev.away_score !== g.away_score || prev.home_score !== g.home_score) {
+          awayEl.textContent = g.away_score;
+          homeEl.textContent = g.home_score;
+          awayEl.classList.remove('score-flash');
+          homeEl.classList.remove('score-flash');
+          void awayEl.offsetWidth; // 触发 reflow，重启动画
+          awayEl.classList.add('score-flash');
+          homeEl.classList.add('score-flash');
+        }
+      } else {
+        allMatch = false;
+      }
+    });
+    if (!allMatch) render();
+  } else {
     render();
   }
 }
@@ -483,7 +526,9 @@ function renderLiveCard(game) {
   const ratio = (game.home_score + game.away_score) > 0
     ? (game.away_score / (game.home_score + game.away_score) * 100) : 50;
 
-  // 事件面板：始终渲染在 DOM 里，靠 CSS class .visible 控制显示
+  const seriesHtml = game.series_text
+    ? `<span style="font-size:9px;color:#8E8E93;margin-left:6px;">${game.series_text}</span>` : '';
+
   let evHtml = game.events.length
     ? `<div class="events-panel" id="ev-${game.game_id}">
         <div class="events-label">最新事件</div>
@@ -495,24 +540,26 @@ function renderLiveCard(game) {
             ${e.score ? `<span style="color:#AEAEB2;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap;">${e.score}</span>` : ''}
           </div>`).join('')}
       </div>`
-    : `<div class="events-panel" id="ev-${game.game_id}">
-        <div class="events-label">暂无事件数据</div></div>`;
+    : `<div class="events-panel" id="ev-${game.game_id}"><div class="events-label">暂无事件数据</div></div>`;
 
   return `<div class="card">
     <div class="game-row" onclick="toggleExpand('${game.game_id}')">
       <div class="game-header">
-        <span class="badge badge-live">● ${game.status_label}</span>
+        <div style="display:flex;align-items:center;">
+          <span class="badge badge-live">● ${game.status_label}</span>
+          ${seriesHtml}
+        </div>
         <span class="chevron" id="ch-${game.game_id}">▾</span>
       </div>
       <div class="score-row">
         <div class="team-block">
           <div class="team-tricode">${game.away_name}<span class="venue-tag venue-away">客</span></div>
-          <div class="team-score">${game.away_score}</div>
+          <div class="team-score" id="sc-a-${game.game_id}">${game.away_score}</div>
         </div>
         <div class="score-sep">—</div>
         <div class="team-block">
           <div class="team-tricode">${game.home_name}<span class="venue-tag venue-home">主</span></div>
-          <div class="team-score">${game.home_score}</div>
+          <div class="team-score" id="sc-h-${game.game_id}">${game.home_score}</div>
         </div>
       </div>
       <div class="score-bar"><div class="score-bar-fill" style="width:${ratio}%"></div></div>
@@ -547,10 +594,28 @@ function renderFinishedCard(game) {
     ? `<button class="hl-btn active" onclick="openHighlights('${game.highlights_url}')">🎬 集锦</button>`
     : `<button class="hl-btn inactive">🎬 集锦</button>`;
 
+  const seriesHtml = game.series_text
+    ? `<span style="font-size:9px;color:#8E8E93;">${game.series_text}</span>` : '';
+
+  // 球员数据
+  const playersHtml = (game.top_players && game.top_players.length)
+    ? `<div class="players-section">
+        <div class="players-label">球员数据</div>
+        ${game.top_players.map(p => `
+          <div class="player-row">
+            <span class="event-team" style="${getTeamStyle(p.tricode)}">${p.tricode}</span>
+            <span class="player-name" style="margin-left:5px;">${p.name}</span>
+            <span class="player-stats"><span class="player-pts">${p.pts}分</span>${p.reb}板 ${p.ast}助</span>
+          </div>`).join('')}
+      </div>` : '';
+
   return `<div class="card">
     <div class="game-row" style="cursor:default;">
       <div class="game-header">
-        <span class="badge badge-done">已结束</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="badge badge-done">已结束</span>
+          ${seriesHtml}
+        </div>
         ${hlBtn}
       </div>
       <div class="score-row">
@@ -565,6 +630,7 @@ function renderFinishedCard(game) {
         </div>
       </div>
     </div>
+    ${playersHtml}
   </div>`;
 }
 

@@ -1,7 +1,7 @@
 from datetime import date as _date
 from typing import List
 import requests
-from .models import Game, PlayEvent, GameStatus
+from .models import Game, PlayEvent, PlayerStat, GameStatus
 
 _NBA_HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
@@ -12,7 +12,8 @@ _NBA_HEADERS = {
 _TIMEOUT = 10
 
 _SCOREBOARD_URL = 'https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json'
-_PLAYBYPLAY_URL = 'https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_{game_id}.json'
+_PLAYBYPLAY_URL  = 'https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_{game_id}.json'
+_BOXSCORE_URL    = 'https://cdn.nba.com/static/json/liveData/boxscore/boxscore_{game_id}.json'
 
 _NOTABLE_ACTION_TYPES = {'2pt', '3pt', 'freethrow', 'rebound', 'assist', 'turnover', 'block', 'steal'}
 
@@ -33,6 +34,7 @@ def fetch_today_games() -> List[Game]:
             period=g.get('period', 0),
             clock=parse_clock_from_game(g),
             start_time_utc=g.get('gameTimeUTC', ''),
+            series_text=g.get('seriesText', ''),
         ))
     return sort_games(games)
 
@@ -131,6 +133,36 @@ def fetch_games_for_date(beijing_date_str: str) -> List[Game]:
             start_time_utc=start_time,
         ))
     return sort_games(games)
+
+
+def fetch_player_stats(game_id: str) -> List[PlayerStat]:
+    """获取比赛双方得分榜前5球员（按得分降序）。"""
+    url = _BOXSCORE_URL.format(game_id=game_id)
+    try:
+        resp = requests.get(url, headers=_NBA_HEADERS, timeout=_TIMEOUT)
+        resp.raise_for_status()
+        data = resp.json()['game']
+        stats: List[PlayerStat] = []
+        for team in [data['homeTeam'], data['awayTeam']]:
+            tricode = team['teamTricode']
+            for p in team.get('players', []):
+                s = p.get('statistics', {})
+                pts = int(s.get('points', 0) or 0)
+                if pts == 0:
+                    continue
+                stats.append(PlayerStat(
+                    name=p.get('name', ''),
+                    tricode=tricode,
+                    points=pts,
+                    rebounds=int(s.get('reboundsTotal', 0) or 0),
+                    assists=int(s.get('assists', 0) or 0),
+                ))
+        # 按得分降序，每队取前2名共4人
+        home = sorted([s for s in stats if s.tricode == data['homeTeam']['teamTricode']], key=lambda x: -x.points)[:2]
+        away = sorted([s for s in stats if s.tricode == data['awayTeam']['teamTricode']], key=lambda x: -x.points)[:2]
+        return away + home
+    except Exception:
+        return []
 
 
 def sort_games(games: List[Game]) -> List[Game]:

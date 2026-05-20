@@ -14,7 +14,8 @@ from data.models import Game, GameStatus
 from highlights import check_highlights_available
 from notifier import notify_score_event, notify_game_starting, notify_game_final
 
-REFRESH_INTERVAL = 10
+REFRESH_LIVE = 10       # 有直播时每 10 秒刷新
+REFRESH_IDLE = 60       # 无比赛时每 60 秒刷新
 HIGHLIGHTS_CHECK_INTERVAL = 300
 _HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -42,6 +43,7 @@ class NBAMonitorApp(rumps.App):
         self._notified_starting: Set[str] = set()
         self._notified_final: Set[str] = set()
         self._highlights_timers: dict = {}
+        self._countdown = REFRESH_LIVE   # 倒计时，每秒 -1
 
         self._click_delegate = _ClickDelegate.alloc().init()
         self._click_delegate.app_ref = self
@@ -50,7 +52,7 @@ class NBAMonitorApp(rumps.App):
         rumps.Timer(self._setup, 0.05).start()
 
         self._refresh_data()
-        rumps.Timer(self._on_tick, REFRESH_INTERVAL).start()
+        rumps.Timer(self._on_tick, 1).start()  # 每秒 tick，智能决定何时刷新
 
     # ── 初始化（run loop 启动后） ───────────────────────────────────────────────
 
@@ -132,7 +134,11 @@ class NBAMonitorApp(rumps.App):
     # ── Timer ─────────────────────────────────────────────────────────────────
 
     def _on_tick(self, _):
-        threading.Thread(target=self._refresh_data, daemon=True).start()
+        self._countdown -= 1
+        if self._countdown <= 0:
+            has_live = any(g.status == GameStatus.LIVE for g in self._games)
+            self._countdown = REFRESH_LIVE if has_live else REFRESH_IDLE
+            threading.Thread(target=self._refresh_data, daemon=True).start()
 
     # ── Data ──────────────────────────────────────────────────────────────────
 

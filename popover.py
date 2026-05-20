@@ -16,7 +16,7 @@ from AppKit import NSPopover, NSSize, NSViewController
 from WebKit import WKWebView, WKWebViewConfiguration, WKUserContentController
 
 import config as cfg
-from data.fetcher import fetch_today_games, fetch_play_events, fetch_games_for_date, today_str
+from data.fetcher import fetch_today_games, fetch_play_events, fetch_player_stats, fetch_games_for_date, today_str
 from data.models import GameStatus
 from event_formatter import format_event_zh, fmt_clock
 from highlights import check_highlights_available
@@ -39,17 +39,19 @@ TEAM_NAMES_ZH = {
 # ── 数据构建 ─────────────────────────────────────────────────────────────────
 
 def _get_highlights_url(game_id: str, status, config: dict) -> str:
-    """先查缓存，缓存没有时对已结束比赛直接检测并写入缓存。"""
+    """先查缓存，缓存没有时对已结束比赛重试 3 次检测并写入缓存。"""
     cached = config['highlights_cache'].get(game_id, '')
     if cached:
         return cached
     if status != GameStatus.FINISHED:
         return ''
-    url = check_highlights_available(game_id)
-    if url:
-        config['highlights_cache'][game_id] = url
-        cfg.save_config(config)
-    return url or ''
+    for _ in range(3):
+        url = check_highlights_available(game_id)
+        if url:
+            config['highlights_cache'][game_id] = url
+            cfg.save_config(config)
+            return url
+    return ''
 
 
 def build_panel_data(date_str: str = '') -> dict:
@@ -74,6 +76,19 @@ def build_panel_data(date_str: str = '') -> dict:
                     'desc': format_event_zh(e.description),  # 完整中文描述
                     'score': score_str,
                 })
+        # 已结束比赛：获取主要球员数据
+        players = []
+        if g.status == GameStatus.FINISHED:
+            from player_names_zh import get_player_name_zh
+            for ps in fetch_player_stats(g.game_id):
+                players.append({
+                    'name': get_player_name_zh(ps.name),
+                    'tricode': ps.tricode,
+                    'pts': ps.points,
+                    'reb': ps.rebounds,
+                    'ast': ps.assists,
+                })
+
         games_json.append({
             'game_id': g.game_id,
             'home_tricode': g.home_tricode,
@@ -84,7 +99,9 @@ def build_panel_data(date_str: str = '') -> dict:
             'away_score': g.away_score,
             'status': g.status.name,
             'status_label': g.status_label(),
+            'series_text': g.series_text,
             'events': events,
+            'top_players': players,
             'highlights_url': _get_highlights_url(g.game_id, g.status, config),
         })
     return {

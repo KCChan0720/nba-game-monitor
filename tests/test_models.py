@@ -1,4 +1,4 @@
-from data.models import Game, PlayEvent, GameStatus
+from data.models import Game, PlayEvent, PlayerStat, GameStatus
 
 
 def test_game_clock_display_formats_correctly():
@@ -41,3 +41,26 @@ def test_game_status_label_finished():
              home_score=98, away_score=102, status=GameStatus.FINISHED,
              period=4, clock='', start_time_utc='')
     assert g.status_label() == '已结束'
+
+
+def test_period_label_regular():
+    g = Game('1', 'A', 'B', 0, 0, GameStatus.LIVE, 4, 'PT01M30.00S', '')
+    assert g.period_label() == '第4节'
+    assert g.status_label() == '第4节 1:30'
+
+
+def test_period_label_overtime_1():
+    g = Game('1', 'A', 'B', 0, 0, GameStatus.LIVE, 5, 'PT02M00.00S', '')
+    assert g.period_label() == '加时'
+    assert g.status_label() == '加时 2:00'
+
+
+def test_period_label_overtime_2():
+    g = Game('1', 'A', 'B', 0, 0, GameStatus.LIVE, 6, 'PT01M00.00S', '')
+    assert g.period_label() == '加时2'
+
+
+def test_player_stat_fields():
+    ps = PlayerStat(name='LeBron James', tricode='LAL', points=32, rebounds=11, assists=8)
+    assert ps.points == 32
+    assert ps.tricode == 'LAL'
