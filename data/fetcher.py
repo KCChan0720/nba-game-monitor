@@ -1,5 +1,5 @@
-from typing import List, Optional
-from nba_api.live.nba.endpoints import scoreboard, playbyplay
+from typing import List
+import requests
 from .models import Game, PlayEvent, GameStatus
 
 _NBA_HEADERS = {
@@ -8,14 +8,18 @@ _NBA_HEADERS = {
     'Referer': 'https://www.nba.com',
     'Origin': 'https://www.nba.com',
 }
+_TIMEOUT = 10
 
-_SCORE_ACTION_TYPES = {'2pt', '3pt', 'freethrow'}
+_SCOREBOARD_URL = 'https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json'
+_PLAYBYPLAY_URL = 'https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_{game_id}.json'
+
 _NOTABLE_ACTION_TYPES = {'2pt', '3pt', 'freethrow', 'rebound', 'assist', 'turnover', 'block', 'steal'}
 
 
 def fetch_today_games() -> List[Game]:
-    board = scoreboard.ScoreBoard()
-    data = board.get_dict()
+    resp = requests.get(_SCOREBOARD_URL, headers=_NBA_HEADERS, timeout=_TIMEOUT)
+    resp.raise_for_status()
+    data = resp.json()
     games = []
     for g in data['scoreboard']['games']:
         game = Game(
@@ -34,8 +38,10 @@ def fetch_today_games() -> List[Game]:
 
 
 def fetch_play_events(game_id: str) -> List[PlayEvent]:
-    pbp = playbyplay.PlayByPlay(game_id)
-    data = pbp.get_dict()
+    url = _PLAYBYPLAY_URL.format(game_id=game_id)
+    resp = requests.get(url, headers=_NBA_HEADERS, timeout=_TIMEOUT)
+    resp.raise_for_status()
+    data = resp.json()
     events = []
     for action in data['game']['actions']:
         action_type = action.get('actionType', '')
