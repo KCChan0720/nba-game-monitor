@@ -16,7 +16,7 @@ from AppKit import NSPopover, NSSize, NSViewController, NSRectEdgeMinY
 from WebKit import WKWebView, WKWebViewConfiguration, WKUserContentController
 
 import config as cfg
-from data.fetcher import fetch_today_games, fetch_play_events, MOCK_MODE
+from data.fetcher import fetch_today_games, fetch_play_events, fetch_games_for_date, today_str, MOCK_MODE
 from data.models import GameStatus
 from player_names_zh import get_player_name_zh
 from ui.menu_builder import _ACTION_ZH, _full_player_name, _fmt_event_clock
@@ -38,14 +38,18 @@ TEAM_NAMES_ZH = {
 
 # ── 数据构建 ─────────────────────────────────────────────────────────────────
 
-def build_panel_data() -> dict:
-    """获取比赛数据，返回可直接序列化为 JSON 的 dict。"""
+def build_panel_data(date_str: str = '') -> dict:
+    """获取比赛数据，返回可直接序列化为 JSON 的 dict。date_str 为空表示今天。"""
     config = cfg.load_config()
     if MOCK_MODE:
         config['highlights_cache'].setdefault(
             'mock_fin_1', 'https://nba.qq.com/search.html?query=CLE+MIL+highlights'
         )
-    games = fetch_today_games()
+    today = today_str()
+    if not date_str or date_str == today:
+        games = fetch_today_games()
+    else:
+        games = fetch_games_for_date(date_str)
     games_json = []
     for g in games:
         events = []
@@ -111,7 +115,8 @@ class _MessageHandler(NSObject):
     def _dispatch(self, action, body):
         if action == 'get_data':
             try:
-                return build_panel_data()
+                date_str = body.get('date', '')
+                return build_panel_data(date_str)
             except Exception as e:
                 return {'error': str(e), 'games': [], 'notifications_enabled': True}
 

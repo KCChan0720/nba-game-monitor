@@ -234,6 +234,15 @@
   .ctrl-btn.notif-off .notif-dot { background: #C7C7CC; }
   .notif-dot { width: 7px; height: 7px; border-radius: 50%; }
   .ctrl-sep { width: 0.5px; height: 14px; background: #D1D1D6; margin: 0 1px; }
+  .nav-arrow {
+    -webkit-app-region: no-drag;
+    background: none; border: none; cursor: pointer;
+    font-size: 16px; color: #007AFF; padding: 0 3px;
+    line-height: 1; border-radius: 4px;
+  }
+  .nav-arrow:hover { background: rgba(0,122,255,0.1); }
+  .nav-arrow:disabled { color: #C7C7CC; cursor: default; }
+  .nav-arrow:disabled:hover { background: none; }
 
   /* ── Loading / empty ─────────────────────────── */
   .empty-state {
@@ -270,7 +279,12 @@
 <!-- Header -->
 <div class="header">
   <span class="header-title">🏀 NBA直播</span>
-  <span class="header-date" id="today-date"></span>
+  <!-- 日期导航 -->
+  <div style="display:flex;align-items:center;gap:4px;">
+    <button class="nav-arrow" onclick="shiftDay(-1)">‹</button>
+    <span id="date-label" style="font-size:11px;color:#6C6C70;min-width:44px;text-align:center;"></span>
+    <button class="nav-arrow" id="next-btn" onclick="shiftDay(1)">›</button>
+  </div>
 </div>
 
 <!-- Scrollable game list -->
@@ -301,6 +315,23 @@ let expandedId = null;
 let notificationsEnabled = true;
 let countdown = 10;
 let timerInterval = null;
+let dayOffset = 0;  // 0=今天, -1=昨天, 1=明天
+
+function _dateWithOffset(offset) {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return d;
+}
+function _dateStr(d) {
+  return d.toISOString().slice(0, 10);  // YYYY-MM-DD
+}
+function _dateLabel(offset) {
+  if (offset === 0) return '今天';
+  if (offset === -1) return '昨天';
+  if (offset === 1) return '明天';
+  const d = _dateWithOffset(offset);
+  return `${d.getMonth()+1}月${d.getDate()}日`;
+}
 
 const ACTION_ZH = {
   '2pt': '两分', '3pt': '三分 🔥', 'freethrow': '罚球',
@@ -322,6 +353,7 @@ const nbaAPI = {
     });
   },
   getData()               { return this._call('get_data'); },
+  getDataForDate(date)    { return this._call('get_data', { date }); },
   toggleNotifications()   { return this._call('toggle_notifications'); },
   openUrl(url)            { return this._call('open_url', { url }); },
   openAlan()              { return this._call('open_alan'); },
@@ -335,29 +367,42 @@ function nbaAPIRespond(id, result) {
   if (nbaAPI._cbs[id]) { nbaAPI._cbs[id](result); delete nbaAPI._cbs[id]; }
 }
 
-// Python 主动推送数据（每次 popover 打开时）
+// Python 主动推送今日数据（每次 popover 打开时）
 function updateFromPython(data) {
-  games = data.games || [];
-  notificationsEnabled = data.notifications_enabled;
-  render();
+  // 只在查看今天时应用推送数据，避免覆盖历史日期视图
+  if (dayOffset === 0) {
+    games = data.games || [];
+    notificationsEnabled = data.notifications_enabled;
+    updateDateNav();
+    render();
+  }
 }
 
 // ── Init ─────────────────────────────────────────
-document.getElementById('today-date').textContent = formatDate(new Date());
-
-function formatDate(d) {
-  return `${d.getMonth()+1}月${d.getDate()}日`;
+function updateDateNav() {
+  document.getElementById('date-label').textContent = _dateLabel(dayOffset);
+  const nextBtn = document.getElementById('next-btn');
+  if (nextBtn) nextBtn.disabled = (dayOffset >= 1);
 }
 
-// 页面加载完成后显示加载中状态，等待 Python 推送数据
 document.addEventListener('DOMContentLoaded', function() {
+  updateDateNav();
   startCountdown();
 });
+
+function shiftDay(delta) {
+  if (delta > 0 && dayOffset >= 1) return;
+  dayOffset += delta;
+  expandedId = null;
+  updateDateNav();
+  loadData();
+}
 
 // ── Data loading ──────────────────────────────────
 async function loadData() {
   try {
-    const result = await nbaAPI.getData();
+    const dateStr = dayOffset === 0 ? '' : _dateStr(_dateWithOffset(dayOffset));
+    const result = await nbaAPI.getDataForDate(dateStr);
     if (result && result.error) { showError(result.error); return; }
     if (result) {
       games = result.games || [];

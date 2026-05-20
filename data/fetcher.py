@@ -1,4 +1,5 @@
 import os
+from datetime import date as _date
 from typing import List
 import requests
 from .models import Game, PlayEvent, GameStatus
@@ -111,3 +112,59 @@ def sort_games(games: List[Game]) -> List[Game]:
 
 def parse_clock_from_game(raw: dict) -> str:
     return raw.get('gameClock', '')
+
+
+def fetch_games_for_date(date_str: str) -> List[Game]:
+    """
+    通过 NBA stats API 获取指定日期的比赛（非今日）。
+    date_str 格式：'YYYY-MM-DD'
+    """
+    if MOCK_MODE:
+        return sort_games(list(_MOCK_GAMES))
+    try:
+        from datetime import datetime as _dt
+        dt = _dt.strptime(date_str, '%Y-%m-%d')
+        game_date = dt.strftime('%m/%d/%Y')
+        from nba_api.stats.endpoints import scoreboardv2
+        board = scoreboardv2.ScoreboardV2(game_date=game_date)
+        dfs = board.get_data_frames()
+        headers_df = dfs[0]   # GameHeader
+        line_df = dfs[1]      # LineScore
+    except Exception:
+        return []
+
+    games = []
+    for _, row in headers_df.iterrows():
+        game_id = str(row['GAME_ID'])
+        status_id = int(row['GAME_STATUS_ID'])
+        status = {1: GameStatus.UPCOMING, 2: GameStatus.LIVE, 3: GameStatus.FINISHED}.get(status_id, GameStatus.FINISHED)
+
+        # 从 LineScore 里找两支球队的得分
+        g_lines = line_df[line_df['GAME_ID'] == row['GAME_ID']]
+        away_tricode = home_tricode = ''
+        away_score = home_score = 0
+
+        for _, ls in g_lines.iterrows():
+            pts = int(ls['PTS'] or 0) if ls['PTS'] is not None else 0
+            abbr = str(ls['TEAM_ABBREVIATION'])
+            if ls['TEAM_ID'] == row['VISITOR_TEAM_ID']:
+                away_tricode, away_score = abbr, pts
+            else:
+                home_tricode, home_score = abbr, pts
+
+        games.append(Game(
+            game_id=game_id,
+            home_tricode=home_tricode,
+            away_tricode=away_tricode,
+            home_score=home_score,
+            away_score=away_score,
+            status=status,
+            period=0,
+            clock='',
+            start_time_utc='',
+        ))
+    return sort_games(games)
+
+
+def today_str() -> str:
+    return _date.today().isoformat()  # 'YYYY-MM-DD'
