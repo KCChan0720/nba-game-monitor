@@ -60,10 +60,13 @@ def fetch_play_events(game_id: str) -> List[PlayEvent]:
     return events[-10:]
 
 
-def fetch_games_for_date(date_str: str) -> List[Game]:
+def fetch_games_for_date(beijing_date_str: str) -> List[Game]:
     """
-    通过腾讯体育 API 获取指定日期的 NBA 比赛。
-    date_str 格式：'YYYY-MM-DD'
+    通过腾讯体育 API 获取指定北京日期的 NBA 比赛。
+    beijing_date_str 格式：'YYYY-MM-DD'（北京时间日期）
+
+    原理：NBA 比赛美东晚间开打，北京时间是第二天上午。
+    腾讯 startTime 用北京时间，indexID 用 NBA 赛历日期（比北京日期早一天）。
     """
     _TQ_HEADERS = {
         'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
@@ -81,10 +84,14 @@ def fetch_games_for_date(date_str: str) -> List[Game]:
         '开拓者': 'POR', '国王': 'SAC', '马刺': 'SAS', '猛龙': 'TOR',
         '爵士': 'UTA', '奇才': 'WAS',
     }
+    from datetime import datetime as _dt2, timedelta as _td
     try:
+        # NBA 赛历日期 = 北京日期 - 1天（NBA 比赛美东晚间，北京时间是第二天上午）
+        beijing_date = _dt2.strptime(beijing_date_str, '%Y-%m-%d').date()
+        nba_index_date = (beijing_date - _td(days=1)).isoformat()
         url = (
             f'https://matchweb.sports.qq.com/feeds/type/list'
-            f'?indexID={date_str}&preLimit=0&limit=30&type=1500&indexKey=100000&qimei=nbamonitor'
+            f'?indexID={nba_index_date}&preLimit=0&limit=30&type=1500&indexKey=100000&qimei=nbamonitor'
         )
         resp = requests.get(url, headers=_TQ_HEADERS, timeout=_TIMEOUT)
         resp.raise_for_status()
@@ -103,16 +110,9 @@ def fetch_games_for_date(date_str: str) -> List[Game]:
         if not left or not right:
             continue  # 过滤"待定"场次
         start_time = m.get('startTime', '')
-        # NBA 比赛日期（美东）对应北京时间是下一天上午
-        # 只保留 startTime 在 date_str 当天或后一天之内的比赛
-        from datetime import datetime as _dt2, timedelta as _td
-        try:
-            st = _dt2.strptime(start_time[:10], '%Y-%m-%d').date()
-            req = _dt2.strptime(date_str, '%Y-%m-%d').date()
-            if not (req <= st <= req + _td(days=1)):
-                continue
-        except Exception:
-            pass
+        # 严格按北京日期过滤：startTime 必须是用户选择的北京日期
+        if not start_time.startswith(beijing_date_str):
+            continue
         # 去重：同一组对决只保留一条
         matchup_key = tuple(sorted([left, right]))
         if matchup_key in seen_matchups:
