@@ -179,5 +179,20 @@ class NBAMonitorApp(rumps.App):
 
     def _on_alan(self, _):
         url = self._config.get('alan_url', '')
-        if url:
-            subprocess.Popen(['open', '-a', 'Google Chrome', url])
+        if not url:
+            window = rumps.Window(
+                message='请输入艾伦解说的直播链接：',
+                title='艾伦解说',
+                default_text='',
+                ok='保存并打开',
+                cancel='取消',
+                dimensions=(400, 24),
+            )
+            response = window.run()
+            if response.clicked and response.text.strip():
+                url = response.text.strip()
+                self._config['alan_url'] = url
+                cfg.save_config(self._config)
+            else:
+                return
+        subprocess.Popen(['open', '-a', 'Google Chrome', url])
