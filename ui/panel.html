@@ -475,7 +475,7 @@ function renderLiveCard(game) {
           <div class="event-item">
             <span class="event-clock">${e.clock}</span>
             <span class="event-team" style="${getTeamStyle(e.team)}">${e.team}</span>
-            <span class="event-desc">${e.player}&nbsp;${e.action}</span>
+            <span class="event-desc">${e.desc}</span>
             ${e.score ? `<span style="color:#AEAEB2;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap;">${e.score}</span>` : ''}
           </div>`).join('')}
       </div>`
