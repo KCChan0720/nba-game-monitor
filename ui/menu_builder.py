@@ -8,16 +8,22 @@ from data.models import Game, GameStatus
 
 VISIBLE_DEFAULT = 5
 
-# Sentinel used to signal a menu separator.
-# rumps accepts None as a separator when building menus, but we wrap it in a
-# MenuItem subclass so that code iterating over the returned list can safely
-# access .title without an AttributeError.
-class _SeparatorItem(rumps.MenuItem):
-    """Thin wrapper around rumps.MenuItem used as a separator placeholder."""
-    IS_SEPARATOR = True
+# action_type → Chinese label
+_ACTION_ZH = {
+    '2pt':       '两分',
+    '3pt':       '三分 🔥',
+    'freethrow': '罚球',
+    'rebound':   '篮板',
+    'assist':    '助攻',
+    'block':     '盖帽',
+    'steal':     '抢断',
+    'turnover':  '失误',
+}
 
+class _SeparatorItem(rumps.MenuItem):
+    IS_SEPARATOR = True
     def __init__(self):
-        super().__init__('')  # empty title — never displayed
+        super().__init__('')
 
 
 def _separator():
@@ -39,30 +45,43 @@ def build_menu_items(
     items: list = []
 
     if expanded_game_id:
-        # Show only the expanded game + a collapse summary
         expanded = next((g for g in games if g.game_id == expanded_game_id), None)
         if expanded:
-            items.append(_make_game_item(expanded, expanded=True, on_click=on_game_click))
+            # Game header — clicking collapses back
+            items.append(_make_game_header(expanded, on_click=on_game_click))
+            # Event items added flat into the main list (not as submenu)
+            if expanded.events:
+                items.append(rumps.MenuItem('  ── 最新事件 ──'))
+                for event in expanded.events:
+                    clk = _fmt_event_clock(event.clock)
+                    action_zh = _ACTION_ZH.get(event.action_type, event.action_type)
+                    name = _extract_player_name(event.description)
+                    items.append(rumps.MenuItem(
+                        f'  {clk}  [{event.team_tricode}] {name}  {action_zh}'
+                    ))
         others = [g for g in games if g.game_id != expanded_game_id]
         if others:
-            label = f'其他 {len(others)} 场比赛 / 查看全部 ▼'
-            items.append(rumps.MenuItem(label, callback=on_show_all))
+            items.append(rumps.MenuItem(
+                f'其他 {len(others)} 场比赛 / 查看全部 ▼',
+                callback=on_show_all,
+            ))
     else:
         visible = games if show_all else games[:VISIBLE_DEFAULT]
         for game in visible:
-            items.append(_make_game_item(
-                game, expanded=False,
+            items.append(_make_game_header(
+                game,
                 highlights_cache=highlights_cache,
                 on_click=on_game_click,
             ))
         hidden = len(games) - len(visible)
         if hidden > 0:
-            label = f'▼ 查看更多（还有 {hidden} 场）'
-            items.append(rumps.MenuItem(label, callback=on_show_all))
+            items.append(rumps.MenuItem(
+                f'▼ 查看更多（还有 {hidden} 场）',
+                callback=on_show_all,
+            ))
 
     items.append(_separator())
 
-    # Bottom toolbar
     notif_icon = '🔔' if notifications_enabled else '🔕'
     items.append(rumps.MenuItem(f'{notif_icon} 赛事播报', callback=on_toggle_notifications))
     items.append(rumps.MenuItem('🎙 艾伦解说', callback=on_alan))
@@ -73,9 +92,8 @@ def build_menu_items(
     return items
 
 
-def _make_game_item(
+def _make_game_header(
     game: Game,
-    expanded: bool,
     highlights_cache: Dict[str, str] = None,
     on_click: Callable = None,
 ) -> rumps.MenuItem:
@@ -83,31 +101,21 @@ def _make_game_item(
     highlights_cache = highlights_cache or {}
 
     if game.status == GameStatus.FINISHED:
-        # Finished games: clicking opens highlights if available
         hl_url = highlights_cache.get(game.game_id)
         if hl_url:
-            callback = lambda _, url=hl_url: subprocess.Popen(
-                ['open', '-a', 'Google Chrome', url]
+            return rumps.MenuItem(
+                title + '   🎬',
+                callback=lambda _, url=hl_url: subprocess.Popen(
+                    ['open', '-a', 'Google Chrome', url]
+                ),
             )
-            label = title + '   🎬'
-        else:
-            callback = None  # disabled (grayed out) when no highlights
-            label = title
-        return rumps.MenuItem(label, callback=callback)
+        return rumps.MenuItem(title)  # no callback = grayed out
 
-    # Live / Upcoming: clickable to expand/collapse
-    item = rumps.MenuItem(
+    # Live / Upcoming: clicking expands/collapses (no sub-items, so callback fires)
+    return rumps.MenuItem(
         title,
         callback=(lambda _, gid=game.game_id: on_click(gid)) if on_click else None,
     )
-
-    if expanded and game.events:
-        item.add(rumps.MenuItem('── 最新事件 ──'))
-        for event in game.events:
-            clk = _fmt_event_clock(event.clock)
-            item.add(rumps.MenuItem(f'  {clk}  {event.team_tricode}  {event.description}'))
-
-    return item
 
 
 def _game_row_title(game: Game) -> str:
@@ -118,6 +126,14 @@ def _game_row_title(game: Game) -> str:
         return f'○ {s}  {game.away_tricode} — {game.home_tricode}'
     else:
         return f'✓ 已结束  {game.away_tricode} {game.away_score} — {game.home_score} {game.home_tricode}'
+
+
+def _extract_player_name(description: str) -> str:
+    """从 NBA API 描述里提取球员姓名，如 'Stephen Curry 3PT Jump Shot' → 'S.Curry'"""
+    parts = description.split()
+    if len(parts) >= 2:
+        return f'{parts[0][0]}.{parts[1]}'
+    return parts[0] if parts else ''
 
 
 def _fmt_event_clock(clock: str) -> str:
