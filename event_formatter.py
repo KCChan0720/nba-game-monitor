@@ -1,8 +1,16 @@
 """
-event_formatter.py — 将 NBA 官方 play-by-play 描述翻译为中文
+event_formatter.py — NBA 事件格式化工具
 """
 import re
 from player_names_zh import get_player_name_zh
+
+
+def fmt_clock(clock: str) -> str:
+    """'PT04M21.00S' → '4:21'"""
+    m = re.match(r'PT(\d+)M([\d.]+)S', clock)
+    if m:
+        return f'{int(m.group(1))}:{int(float(m.group(2))):02d}'
+    return '--:--'
 
 # 动作类型 → 中文（需放在前面，优先匹配最长的）
 _ACTION_DETAIL = [

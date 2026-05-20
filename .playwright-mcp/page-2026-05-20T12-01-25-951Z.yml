@@ -1,0 +1,86 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Logo" [ref=e7] [cursor=pointer]:
+          - /url: https://sports.qq.com/
+          - img "Logo" [ref=e8]
+        - link "圈子" [ref=e9] [cursor=pointer]:
+          - /url: https://fans.sports.qq.com/#/
+        - link "商城" [ref=e10] [cursor=pointer]:
+          - /url: https://mall.jd.com/index-602755.html
+        - link "Logo下载客户端" [ref=e11] [cursor=pointer]:
+          - /url: https://sports.qq.com/kbsweb/kbsdown/
+          - img "Logo" [ref=e12]
+          - text: 下载客户端
+        - generic [ref=e15] [cursor=pointer]:
+          - img [ref=e16]
+          - generic [ref=e22]: 快捷访问
+      - generic [ref=e23]:
+        - generic [ref=e24] [cursor=pointer]:
+          - img "Logo" [ref=e25]
+          - generic [ref=e26]: 会员
+        - generic [ref=e28] [cursor=pointer]: 登录
+        - button "投稿" [ref=e30] [cursor=pointer]: 投稿
+    - list [ref=e33]:
+      - listitem [ref=e34] [cursor=pointer]: 首页
+      - listitem [ref=e35] [cursor=pointer]: 赛程
+      - listitem [ref=e36] [cursor=pointer]: NBA
+      - listitem [ref=e37] [cursor=pointer]: CBA
+      - listitem [ref=e38] [cursor=pointer]: 欧冠
+      - listitem [ref=e39] [cursor=pointer]: 中超
+      - listitem [ref=e40] [cursor=pointer]: 德甲
+      - listitem [ref=e41] [cursor=pointer]: 英超
+      - listitem [ref=e42] [cursor=pointer]: 西甲
+      - listitem [ref=e43] [cursor=pointer]: 意甲
+  - generic [ref=e45]:
+    - generic [ref=e46]:
+      - generic [ref=e48]: 热门比赛
+      - generic [ref=e101]: 热点资讯
+      - generic [ref=e125]: 精彩视频
+      - generic [ref=e153]: 重磅节目
+    - generic [ref=e189]:
+      - generic [ref=e190]:
+        - link "关于腾讯" [ref=e191] [cursor=pointer]:
+          - /url: http://www.tencent.com/
+        - text: "|"
+        - link "服务协议" [ref=e192] [cursor=pointer]:
+          - /url: http://www.qq.com/contract.shtml
+        - text: "|"
+        - link "隐私权保护" [ref=e193] [cursor=pointer]:
+          - /url: https://www.qq.com/privacy.htm
+        - text: "|"
+        - link "腾讯体育用户服务协议" [ref=e194] [cursor=pointer]:
+          - /url: https://rule.tencent.com/rule/preview/878a0ecb-6f4a-473c-a168-c1f0420b958f
+        - text: "|"
+        - link "腾讯体育隐私保护指引" [ref=e195] [cursor=pointer]:
+          - /url: https://privacy.qq.com/document/priview/adba5cb338074e70a0d54cbf777ce2b7
+      - generic [ref=e196]:
+        - link "开放平台" [ref=e197] [cursor=pointer]:
+          - /url: http://open.qq.com/
+        - text: "|"
+        - link "广告服务" [ref=e198] [cursor=pointer]:
+          - /url: http://www.tencentmind.com/
+        - text: "|"
+        - link "腾讯招聘" [ref=e199] [cursor=pointer]:
+          - /url: http://hr.tencent.com/
+        - text: "|"
+        - link "腾讯公益" [ref=e200] [cursor=pointer]:
+          - /url: http://gongyi.qq.com/
+        - text: "|"
+        - link "客服中心" [ref=e201] [cursor=pointer]:
+          - /url: http://service.qq.com/
+        - text: "|"
+        - link "网站导航" [ref=e202] [cursor=pointer]:
+          - /url: http://www.qq.com/map/
+      - generic [ref=e204]: Copyright © 1998 - 2026 Tencent. All Rights Reserved
+      - generic [ref=e205]:
+        - link "腾讯公司" [ref=e206] [cursor=pointer]:
+          - /url: http://www.tencent.com/
+        - text: "|"
+        - link "版权所有" [ref=e207] [cursor=pointer]:
+          - /url: http://www.tencent.com/zh-cn/le/copyrightstatement.shtml
+        - text: "|"
+        - link "腾讯网络文化经营许可证" [ref=e208] [cursor=pointer]:
+          - /url: https://www.tencent.com/zh-cn/statement.html?/law/copyright.htm
+  - iframe

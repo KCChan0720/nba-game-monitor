@@ -1,0 +1,1225 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Logo" [ref=e7] [cursor=pointer]:
+          - /url: https://sports.qq.com/
+          - img "Logo" [ref=e8]
+        - link "圈子" [ref=e9] [cursor=pointer]:
+          - /url: https://fans.sports.qq.com/#/
+        - link "商城" [ref=e10] [cursor=pointer]:
+          - /url: https://mall.jd.com/index-602755.html
+        - link "Logo下载客户端" [ref=e11] [cursor=pointer]:
+          - /url: https://sports.qq.com/kbsweb/kbsdown/
+          - img "Logo" [ref=e12]
+          - text: 下载客户端
+        - generic [ref=e15] [cursor=pointer]:
+          - img [ref=e16]
+          - generic [ref=e22]: 快捷访问
+      - generic [ref=e23]:
+        - generic [ref=e24] [cursor=pointer]:
+          - img "Logo" [ref=e25]
+          - generic [ref=e26]: 会员
+        - generic [ref=e28] [cursor=pointer]: 登录
+        - button "投稿" [ref=e30] [cursor=pointer]: 投稿
+    - list [ref=e33]:
+      - listitem [ref=e34] [cursor=pointer]: 首页
+      - listitem [ref=e35] [cursor=pointer]: 赛程
+      - listitem [ref=e36] [cursor=pointer]: NBA
+      - listitem [ref=e37] [cursor=pointer]: CBA
+      - listitem [ref=e38] [cursor=pointer]: 欧冠
+      - listitem [ref=e39] [cursor=pointer]: 中超
+      - listitem [ref=e40] [cursor=pointer]: 德甲
+      - listitem [ref=e41] [cursor=pointer]: 英超
+      - listitem [ref=e42] [cursor=pointer]: 西甲
+      - listitem [ref=e43] [cursor=pointer]: 意甲
+    - generic [ref=e44]:
+      - listitem [ref=e45]: 赛程
+      - listitem [ref=e46]: 排行
+      - listitem [ref=e47]: 季后赛
+      - listitem [ref=e48]: 数据
+      - listitem [ref=e49]: 球员
+      - listitem [ref=e50]: 球队
+  - generic [ref=e52]:
+    - generic [ref=e53]:
+      - generic [ref=e54]:
+        - generic [ref=e55]: 热门比赛
+        - generic [ref=e56]: 今日共6场
+      - generic [ref=e57]:
+        - generic [ref=e61]:
+          - link "NBA季后赛 集锦,回放 5月16日07:00 彭磊 殳海 炼炼 活塞 活塞 115 94 骑士 骑士" [ref=e63] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100000:10042500206
+            - generic [ref=e64]:
+              - generic [ref=e65]:
+                - generic [ref=e66]: NBA季后赛
+                - img [ref=e67]
+                - generic [ref=e68]: 集锦,回放
+              - generic [ref=e69]:
+                - generic [ref=e70]: 5月16日07:00
+                - generic [ref=e71]: 彭磊 殳海 炼炼
+            - generic [ref=e72]:
+              - generic [ref=e73]:
+                - img [ref=e74]
+                - generic [ref=e76]:
+                  - generic [ref=e77]: 活塞
+                  - text: 活塞
+              - generic [ref=e78]:
+                - generic [ref=e80]: "115"
+                - generic [ref=e83]: "94"
+              - generic [ref=e84]:
+                - img [ref=e85]
+                - generic [ref=e87]:
+                  - generic [ref=e88]: 骑士
+                  - text: 骑士
+          - link "篮球直播节目 集锦,回放 5月16日09:00 段冉 王仕鹏 婧雯 《早安Tip-Off》第193期：从终结者到发动机，文班实现角色进化" [ref=e90] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259010
+            - generic [ref=e91]:
+              - generic [ref=e92]:
+                - generic [ref=e93]: 篮球直播节目
+                - img [ref=e94]
+                - generic [ref=e95]: 集锦,回放
+              - generic [ref=e96]:
+                - generic [ref=e97]: 5月16日09:00
+                - generic [ref=e98]: 段冉 王仕鹏 婧雯
+            - generic [ref=e100]: 《早安Tip-Off》第193期：从终结者到发动机，文班实现角色进化
+          - link "用券 NBA季后赛 集锦,回放 5月16日09:30 段冉 王仕鹏 婧雯 马刺 马刺 139 109 森林狼 森林狼" [ref=e102] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100000:10042500236
+            - generic [ref=e103]:
+              - generic [ref=e104]:
+                - generic [ref=e105]: 用券
+                - generic [ref=e106]: NBA季后赛
+                - img [ref=e107]
+                - generic [ref=e108]: 集锦,回放
+              - generic [ref=e109]:
+                - generic [ref=e110]: 5月16日09:30
+                - generic [ref=e111]: 段冉 王仕鹏 婧雯
+            - generic [ref=e112]:
+              - generic [ref=e113]:
+                - img [ref=e114]
+                - generic [ref=e116]:
+                  - generic [ref=e117]: 马刺
+                  - text: 马刺
+              - generic [ref=e118]:
+                - generic [ref=e120]: "139"
+                - generic [ref=e123]: "109"
+              - generic [ref=e124]:
+                - img [ref=e125]
+                - generic [ref=e127]:
+                  - generic [ref=e128]: 森林狼
+                  - text: 森林狼
+          - link "VIP NBA发布会 回放 5月16日09:50 活塞vs骑士赛后新闻发布会" [ref=e130] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259011
+            - generic [ref=e131]:
+              - generic [ref=e132]:
+                - generic [ref=e133]: VIP
+                - generic [ref=e134]: NBA发布会
+                - img [ref=e135]
+                - generic [ref=e136]: 回放
+              - generic [ref=e138]: 5月16日09:50
+            - generic [ref=e140]: 活塞vs骑士赛后新闻发布会
+          - link "VIP NBA发布会 回放 5月16日12:20 马刺vs森林狼赛后新闻发布会" [ref=e142] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259012
+            - generic [ref=e143]:
+              - generic [ref=e144]:
+                - generic [ref=e145]: VIP
+                - generic [ref=e146]: NBA发布会
+                - img [ref=e147]
+                - generic [ref=e148]: 回放
+              - generic [ref=e150]: 5月16日12:20
+            - generic [ref=e152]: 马刺vs森林狼赛后新闻发布会
+          - link "篮球直播节目 集锦,回放 5月18日07:30 王子星 杨鸣 泱泱 《早安Tip-Off》第194期：常规赛MVP揭晓 骑士活塞抢七迎生死" [ref=e154] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259142
+            - generic [ref=e155]:
+              - generic [ref=e156]:
+                - generic [ref=e157]: 篮球直播节目
+                - img [ref=e158]
+                - generic [ref=e159]: 集锦,回放
+              - generic [ref=e160]:
+                - generic [ref=e161]: 5月18日07:30
+                - generic [ref=e162]: 王子星 杨鸣 泱泱
+            - generic [ref=e164]: 《早安Tip-Off》第194期：常规赛MVP揭晓 骑士活塞抢七迎生死
+          - link "用券 NBA季后赛 集锦,回放 5月18日08:00 王子星 杨鸣 泱泱 骑士 骑士 125 94 活塞 活塞" [ref=e166] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100000:10042500207
+            - generic [ref=e167]:
+              - generic [ref=e168]:
+                - generic [ref=e169]: 用券
+                - generic [ref=e170]: NBA季后赛
+                - img [ref=e171]
+                - generic [ref=e172]: 集锦,回放
+              - generic [ref=e173]:
+                - generic [ref=e174]: 5月18日08:00
+                - generic [ref=e175]: 王子星 杨鸣 泱泱
+            - generic [ref=e176]:
+              - generic [ref=e177]:
+                - img [ref=e178]
+                - generic [ref=e180]:
+                  - generic [ref=e181]: 骑士
+                  - text: 骑士
+              - generic [ref=e182]:
+                - generic [ref=e184]: "125"
+                - generic [ref=e187]: "94"
+              - generic [ref=e188]:
+                - img [ref=e189]
+                - generic [ref=e191]:
+                  - generic [ref=e192]: 活塞
+                  - text: 活塞
+          - link "VIP NBA发布会 回放 5月18日10:50 骑士vs活塞赛后新闻发布会" [ref=e194] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259151
+            - generic [ref=e195]:
+              - generic [ref=e196]:
+                - generic [ref=e197]: VIP
+                - generic [ref=e198]: NBA发布会
+                - img [ref=e199]
+                - generic [ref=e200]: 回放
+              - generic [ref=e202]: 5月18日10:50
+            - generic [ref=e204]: 骑士vs活塞赛后新闻发布会
+          - 'link "篮球直播节目 集锦,回放 昨天08:00 孔祥宇 管维佳 炼炼 《早安Tip-Off》第195期: 新生代的宿命对决，今日打响！" [ref=e206] [cursor=pointer]':
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259143
+            - generic [ref=e207]:
+              - generic [ref=e208]:
+                - generic [ref=e209]: 篮球直播节目
+                - img [ref=e210]
+                - generic [ref=e211]: 集锦,回放
+              - generic [ref=e212]:
+                - generic [ref=e213]: 昨天08:00
+                - generic [ref=e214]: 孔祥宇 管维佳 炼炼
+            - generic [ref=e216]: "《早安Tip-Off》第195期: 新生代的宿命对决，今日打响！"
+          - link "用券 NBA季后赛 集锦,回放 昨天08:30 孔祥宇 管维佳 炼炼 马刺 马刺 122 115 雷霆 雷霆" [ref=e218] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100000:10042500311
+            - generic [ref=e219]:
+              - generic [ref=e220]:
+                - generic [ref=e221]: 用券
+                - generic [ref=e222]: NBA季后赛
+                - img [ref=e223]
+                - generic [ref=e224]: 集锦,回放
+              - generic [ref=e225]:
+                - generic [ref=e226]: 昨天08:30
+                - generic [ref=e227]: 孔祥宇 管维佳 炼炼
+            - generic [ref=e228]:
+              - generic [ref=e229]:
+                - img [ref=e230]
+                - generic [ref=e232]:
+                  - generic [ref=e233]: 马刺
+                  - text: 马刺
+              - generic [ref=e234]:
+                - generic [ref=e236]: "122"
+                - generic [ref=e239]: "115"
+              - generic [ref=e240]:
+                - img [ref=e241]
+                - generic [ref=e243]:
+                  - generic [ref=e244]: 雷霆
+                  - text: 雷霆
+          - link "VIP NBA发布会 回放 昨天11:50 马刺vs雷霆赛后新闻发布会" [ref=e246] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259152
+            - generic [ref=e247]:
+              - generic [ref=e248]:
+                - generic [ref=e249]: VIP
+                - generic [ref=e250]: NBA发布会
+                - img [ref=e251]
+                - generic [ref=e252]: 回放
+              - generic [ref=e254]: 昨天11:50
+            - generic [ref=e256]: 马刺vs雷霆赛后新闻发布会
+          - link "篮球直播节目 集锦,回放 今天07:30 王嘉琦 孙悦 泱泱 《早安Tip-Off》第196期：八年之后——哈登、骑士均再进分区决赛" [ref=e258] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259144
+            - generic [ref=e259]:
+              - generic [ref=e260]:
+                - generic [ref=e261]: 篮球直播节目
+                - img [ref=e262]
+                - generic [ref=e263]: 集锦,回放
+              - generic [ref=e264]:
+                - generic [ref=e265]: 今天07:30
+                - generic [ref=e266]: 王嘉琦 孙悦 泱泱
+            - generic [ref=e268]: 《早安Tip-Off》第196期：八年之后——哈登、骑士均再进分区决赛
+          - link "用券 NBA季后赛 集锦,回放 今天08:00 王嘉琦 孙悦 泱泱 骑士 骑士 104 115 尼克斯 尼克斯" [ref=e270] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100000:10042500301
+            - generic [ref=e271]:
+              - generic [ref=e272]:
+                - generic [ref=e273]: 用券
+                - generic [ref=e274]: NBA季后赛
+                - img [ref=e275]
+                - generic [ref=e276]: 集锦,回放
+              - generic [ref=e277]:
+                - generic [ref=e278]: 今天08:00
+                - generic [ref=e279]: 王嘉琦 孙悦 泱泱
+            - generic [ref=e280]:
+              - generic [ref=e281]:
+                - img [ref=e282]
+                - generic [ref=e284]:
+                  - generic [ref=e285]: 骑士
+                  - text: 骑士
+              - generic [ref=e286]:
+                - generic [ref=e288]: "104"
+                - generic [ref=e291]: "115"
+              - generic [ref=e292]:
+                - img [ref=e293]
+                - generic [ref=e295]:
+                  - generic [ref=e296]: 尼克斯
+                  - text: 尼克斯
+          - link "VIP NBA发布会 回放 今天10:50 骑士vs尼克斯赛后新闻发布会" [ref=e298] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259162
+            - generic [ref=e299]:
+              - generic [ref=e300]:
+                - generic [ref=e301]: VIP
+                - generic [ref=e302]: NBA发布会
+                - img [ref=e303]
+                - generic [ref=e304]: 回放
+              - generic [ref=e306]: 今天10:50
+            - generic [ref=e308]: 骑士vs尼克斯赛后新闻发布会
+          - link "VIP NBA经典赛 已结束 今天16:00 NBA季后赛精彩回顾：骑士vs尼克斯" [ref=e310] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259180
+            - generic [ref=e311]:
+              - generic [ref=e312]:
+                - generic [ref=e313]: VIP
+                - generic [ref=e314]: NBA经典赛
+                - generic [ref=e315]: 已结束
+              - generic [ref=e317]: 今天16:00
+            - generic [ref=e319]: NBA季后赛精彩回顾：骑士vs尼克斯
+          - link "VIP NBA经典赛 进行中 今天18:00 NBA季后赛精彩回顾：马刺vs雷霆" [ref=e321] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259179
+            - generic [ref=e322]:
+              - generic [ref=e323]:
+                - generic [ref=e324]: VIP
+                - generic [ref=e325]: NBA经典赛
+                - img [ref=e326]
+                - generic [ref=e327]: 进行中
+              - generic [ref=e329]: 今天18:00
+            - generic [ref=e331]: NBA季后赛精彩回顾：马刺vs雷霆
+          - link "VIP NBA经典赛 视频直播 今天20:00 NBA季后赛精彩回顾：骑士vs尼克斯 预约" [ref=e333] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259181
+            - generic [ref=e334]:
+              - generic [ref=e335]:
+                - generic [ref=e336]: VIP
+                - generic [ref=e337]: NBA经典赛
+                - generic [ref=e338]: 视频直播
+              - generic [ref=e340]: 今天20:00
+            - generic [ref=e341]:
+              - generic [ref=e342]: NBA季后赛精彩回顾：骑士vs尼克斯
+              - generic [ref=e343]: 预约
+          - link "篮球直播节目 视频直播 明天08:00 王兆丰 杨毅 果果 《早安Tip-Off》第197期：文班亚马用一场41+24，把西决变成“时代交接现场” 预约" [ref=e345] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259145
+            - generic [ref=e346]:
+              - generic [ref=e347]:
+                - generic [ref=e348]: 篮球直播节目
+                - generic [ref=e349]: 视频直播
+              - generic [ref=e350]:
+                - generic [ref=e351]: 明天08:00
+                - generic [ref=e352]: 王兆丰 杨毅 果果
+            - generic [ref=e353]:
+              - generic [ref=e354]: 《早安Tip-Off》第197期：文班亚马用一场41+24，把西决变成“时代交接现场”
+              - generic [ref=e355]: 预约
+          - link "NBA季后赛 视频直播 明天08:30 王兆丰 杨毅 果果 马刺 马刺 预约 雷霆 雷霆" [ref=e357] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100000:10042500312
+            - generic [ref=e358]:
+              - generic [ref=e359]:
+                - generic [ref=e360]: NBA季后赛
+                - generic [ref=e361]: 视频直播
+              - generic [ref=e362]:
+                - generic [ref=e363]: 明天08:30
+                - generic [ref=e364]: 王兆丰 杨毅 果果
+            - generic [ref=e365]:
+              - generic [ref=e366]:
+                - img [ref=e367]
+                - generic [ref=e369]:
+                  - generic [ref=e370]: 马刺
+                  - text: 马刺
+              - generic [ref=e371]: 预约
+              - generic [ref=e372]:
+                - img [ref=e373]
+                - generic [ref=e375]:
+                  - generic [ref=e376]: 雷霆
+                  - text: 雷霆
+          - link "VIP NBA发布会 视频直播 明天11:20 马刺vs雷霆赛后新闻发布会 预约" [ref=e378] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259153
+            - generic [ref=e379]:
+              - generic [ref=e380]:
+                - generic [ref=e381]: VIP
+                - generic [ref=e382]: NBA发布会
+                - generic [ref=e383]: 视频直播
+              - generic [ref=e385]: 明天11:20
+            - generic [ref=e386]:
+              - generic [ref=e387]: 马刺vs雷霆赛后新闻发布会
+              - generic [ref=e388]: 预约
+          - link "篮球直播节目 视频直播 明天12:00 有球必应：NBA球员天赋GOAT是文班亚马吗？ 预约" [ref=e390] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20258785
+            - generic [ref=e391]:
+              - generic [ref=e392]:
+                - generic [ref=e393]: 篮球直播节目
+                - generic [ref=e394]: 视频直播
+              - generic [ref=e396]: 明天12:00
+            - generic [ref=e397]:
+              - generic [ref=e398]: 有球必应：NBA球员天赋GOAT是文班亚马吗？
+              - generic [ref=e399]: 预约
+          - link "NBA经典赛 视频直播 明天14:00 NBA常规赛精彩回顾：马刺vs雷霆 预约" [ref=e401] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259281
+            - generic [ref=e402]:
+              - generic [ref=e403]:
+                - generic [ref=e404]: NBA经典赛
+                - generic [ref=e405]: 视频直播
+              - generic [ref=e407]: 明天14:00
+            - generic [ref=e408]:
+              - generic [ref=e409]: NBA常规赛精彩回顾：马刺vs雷霆
+              - generic [ref=e410]: 预约
+          - link "VIP NBA经典赛 视频直播 明天16:00 NBA季后赛精彩回顾：马刺vs雷霆 预约" [ref=e412] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259283
+            - generic [ref=e413]:
+              - generic [ref=e414]:
+                - generic [ref=e415]: VIP
+                - generic [ref=e416]: NBA经典赛
+                - generic [ref=e417]: 视频直播
+              - generic [ref=e419]: 明天16:00
+            - generic [ref=e420]:
+              - generic [ref=e421]: NBA季后赛精彩回顾：马刺vs雷霆
+              - generic [ref=e422]: 预约
+          - link "VIP NBA经典赛 视频直播 明天18:00 NBA季后赛精彩回顾：骑士vs尼克斯 预约" [ref=e424] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259282
+            - generic [ref=e425]:
+              - generic [ref=e426]:
+                - generic [ref=e427]: VIP
+                - generic [ref=e428]: NBA经典赛
+                - generic [ref=e429]: 视频直播
+              - generic [ref=e431]: 明天18:00
+            - generic [ref=e432]:
+              - generic [ref=e433]: NBA季后赛精彩回顾：骑士vs尼克斯
+              - generic [ref=e434]: 预约
+          - link "篮球直播节目 视频直播 明天19:00 有球必应精彩回顾： 预约" [ref=e436] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259285
+            - generic [ref=e437]:
+              - generic [ref=e438]:
+                - generic [ref=e439]: 篮球直播节目
+                - generic [ref=e440]: 视频直播
+              - generic [ref=e442]: 明天19:00
+            - generic [ref=e443]:
+              - generic [ref=e444]: 有球必应精彩回顾：
+              - generic [ref=e445]: 预约
+          - link "VIP NBA经典赛 视频直播 明天20:00 NBA季后赛精彩回顾：马刺vs雷霆 预约" [ref=e447] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259284
+            - generic [ref=e448]:
+              - generic [ref=e449]:
+                - generic [ref=e450]: VIP
+                - generic [ref=e451]: NBA经典赛
+                - generic [ref=e452]: 视频直播
+              - generic [ref=e454]: 明天20:00
+            - generic [ref=e455]:
+              - generic [ref=e456]: NBA季后赛精彩回顾：马刺vs雷霆
+              - generic [ref=e457]: 预约
+        - generic [ref=e459]: 全部
+    - generic [ref=e461]:
+      - generic [ref=e463]:
+        - generic [ref=e464]:
+          - generic [ref=e467] [cursor=pointer]:
+            - generic [ref=e468]: NBA季后赛
+            - generic [ref=e469]: 骑士 vs 活塞
+          - img [ref=e470]
+          - generic [ref=e472]: NBA季后赛 骑士 vs 活塞
+        - generic [ref=e474]:
+          - generic [ref=e477] [cursor=pointer]:
+            - generic [ref=e478]: NBA季后赛
+            - generic [ref=e479]: 马刺 vs 雷霆
+          - img [ref=e480]
+        - generic [ref=e481]:
+          - generic [ref=e484] [cursor=pointer]:
+            - generic [ref=e485]: NBA季后赛
+            - generic [ref=e486]: 骑士 vs 尼克斯
+          - img [ref=e487]
+          - generic [ref=e489]: NBA季后赛 骑士 vs 尼克斯
+        - generic [ref=e491]:
+          - generic [ref=e494] [cursor=pointer]: 《早安Tip-Off》第197期：文班亚马用一场41+24，把西决变成“时代交接现场”
+          - img [ref=e495]
+        - generic [ref=e496]:
+          - generic [ref=e499] [cursor=pointer]: 《早安Tip-Off》第196期：八年之后——哈登、骑士均再进分区决赛
+          - img [ref=e500]
+          - generic [ref=e502]: 《早安Tip-Off》第196期：八年之后——哈登、骑士均再进分区决赛
+        - generic [ref=e504]:
+          - generic [ref=e507] [cursor=pointer]: 有球必应：NBA球员天赋GOAT是文班亚马吗？
+          - img [ref=e508]
+          - generic [ref=e510]: 有球必应：NBA球员天赋GOAT是文班亚马吗？
+          - generic [ref=e512]: 明天 12:00 开赛
+        - generic [ref=e513]:
+          - generic [ref=e516] [cursor=pointer]:
+            - generic [ref=e517]: NBA季后赛
+            - generic [ref=e518]: 马刺 vs 雷霆
+          - img [ref=e519]
+          - generic [ref=e521]: NBA季后赛 马刺 vs 雷霆
+        - generic [ref=e523]:
+          - generic [ref=e526] [cursor=pointer]: "《早安Tip-Off》第195期: 新生代的宿命对决，今日打响！"
+          - img [ref=e527]
+          - generic [ref=e529]: "《早安Tip-Off》第195期: 新生代的宿命对决，今日打响！"
+        - generic [ref=e531]:
+          - generic [ref=e534] [cursor=pointer]: 《早安Tip-Off》第198期
+          - img [ref=e535]
+          - generic [ref=e537]: 《早安Tip-Off》第198期
+          - generic [ref=e539]: 5月22日 开赛
+        - generic [ref=e540]:
+          - generic [ref=e543] [cursor=pointer]:
+            - generic [ref=e544]: NBA季后赛
+            - generic [ref=e545]: 骑士 vs 尼克斯
+          - img [ref=e546]
+          - generic [ref=e548]: NBA季后赛 骑士 vs 尼克斯
+          - generic [ref=e550]: 5月22日 开赛
+      - generic [ref=e553]:
+        - generic [ref=e554]:
+          - generic [ref=e559]:
+            - generic [ref=e560]:
+              - generic "暂停/播放" [ref=e561] [cursor=pointer]:
+                - img [ref=e562]
+              - generic [ref=e564]:
+                - generic [ref=e565]: 00:00
+                - generic [ref=e566]: /
+                - generic [ref=e567]: 01:12
+            - generic [ref=e569]:
+              - generic "音量" [ref=e571] [cursor=pointer]:
+                - img [ref=e572]
+              - generic "画中画" [ref=e574] [cursor=pointer]:
+                - img [ref=e575]
+          - text: ": : : : : : : : : : : : : : : : :"
+          - img [ref=e578]
+          - generic: "?"
+        - text: ": : : : : : : : : : : : : : : : :"
+        - generic [ref=e580]: NBA季后赛 骑士 vs 尼克斯
+    - generic [ref=e582]:
+      - generic [ref=e583]:
+        - generic [ref=e584]:
+          - generic [ref=e585]: 热点资讯
+          - generic [ref=e586]: 换一换
+        - generic [ref=e587]:
+          - generic [ref=e588]:
+            - generic [ref=e589] [cursor=pointer]:
+              - img [ref=e590]
+              - generic [ref=e592]: 骑士惊天大崩盘该怪谁？美媒列出五大责任人：哈登第三阿特金森第四
+            - generic [ref=e593] [cursor=pointer]:
+              - img [ref=e594]
+              - generic [ref=e596]: 数据帝：16中5+6失误！哈登创最差纪录 4胜747负！尼克斯演神奇逆转
+            - generic [ref=e597] [cursor=pointer]:
+              - img [ref=e598]
+              - generic [ref=e600]: 21日西决前瞻：文班亚马力争总分2-0 亚历山大欲触底反弹扳回一城
+          - generic [ref=e601]:
+            - generic [ref=e602]:
+              - generic [ref=e604] [cursor=pointer]: 哈登：球队虽失利也从中得到了积极东西 我们会弄清楚哪些地方可以改进
+              - generic [ref=e605]: 今天 14:02
+            - generic [ref=e606]:
+              - generic [ref=e608] [cursor=pointer]: 【5.20NBA红黑榜评选】布伦森38分率队完成22分大逆转 哈登6失误拖累骑士进攻
+              - generic [ref=e609]: 今天 14:02
+            - generic [ref=e610]:
+              - generic [ref=e612] [cursor=pointer]: 马刺vs雷霆西决G2前瞻：文班能否助队2-0回到圣城 亚历山大欲扳平总比分
+              - generic [ref=e613]: 今天 13:21
+            - generic [ref=e614]:
+              - generic [ref=e616] [cursor=pointer]: 尴尬！哈登末节和加时赛被挡拆点名21次 9次被迫换防每回合丢1.9分
+              - generic [ref=e617]: 今天 12:43
+            - generic [ref=e618]:
+              - generic [ref=e620] [cursor=pointer]: 米切尔：我在更衣室直言胜利是我们亲手葬送 失利绝非哈登一人问题在于全队
+              - generic [ref=e621]: 今天 12:39
+            - generic [ref=e622]:
+              - generic [ref=e624] [cursor=pointer]: 骑士老板：末节领先22分被逆转令人难受 相信球队能重整旗鼓强势反弹
+              - generic [ref=e625]: 今天 12:31
+            - generic [ref=e626]:
+              - generic [ref=e628] [cursor=pointer]: 布伦森38分打爆哈登！激情训话尽显领袖风采 赛后称赢球是全队功劳
+              - generic [ref=e629]: 今天 12:26
+            - generic [ref=e630]:
+              - generic [ref=e632] [cursor=pointer]: WNBA：赛克斯31分7板6助节奏逆转水星 梅布里30分5板3助
+              - generic [ref=e633]: 今天 12:12
+            - generic [ref=e634]:
+              - generic [ref=e636] [cursor=pointer]: 阿特金森：哈登是队内最靠谱防守球员之一 从未想过要换下他
+              - generic [ref=e637]: 今天 12:11
+            - generic [ref=e638]:
+              - generic [ref=e640] [cursor=pointer]: 森林狼休赛期或迎巨变！爱德华兹强烈要求联手欧文 密切关注字母哥动向
+              - generic [ref=e641]: 今天 12:10
+            - generic [ref=e642]:
+              - generic [ref=e644] [cursor=pointer]: 布朗：布伦森是赢球的核心支柱 大比分落后时我相信局势会有转机
+              - generic [ref=e645]: 今天 11:56
+            - generic [ref=e646]:
+              - generic [ref=e648] [cursor=pointer]: 骑士主帅言论引争议！回应拒用暂停：我就是喜欢保留暂停并尽量晚用
+              - generic [ref=e649]: 今天 11:56
+      - generic [ref=e650]:
+        - generic [ref=e651]:
+          - generic [ref=e652] [cursor=pointer]: 西部联盟
+          - generic [ref=e653]: 东部联盟
+        - table [ref=e656]:
+          - row "球队 胜 负 胜率" [ref=e663]:
+            - columnheader "球队" [ref=e664]:
+              - generic [ref=e665]: 球队
+            - columnheader [ref=e666]
+            - columnheader "胜" [ref=e667]:
+              - generic [ref=e668]: 胜
+            - columnheader "负" [ref=e669]:
+              - generic [ref=e670]: 负
+            - columnheader "胜率" [ref=e671]:
+              - generic [ref=e672]: 胜率
+          - row "1 雷霆 64 18 78.0" [ref=e673]:
+            - cell "1" [ref=e674]:
+              - generic [ref=e676]: "1"
+            - cell "雷霆" [ref=e677]:
+              - generic [ref=e679]: 雷霆
+            - cell "64" [ref=e680]:
+              - generic [ref=e682]: "64"
+            - cell "18" [ref=e683]:
+              - generic [ref=e685]: "18"
+            - cell "78.0" [ref=e686]:
+              - generic [ref=e688]: "78.0"
+          - row "2 马刺 62 20 75.6" [ref=e689]:
+            - cell "2" [ref=e690]:
+              - generic [ref=e692]: "2"
+            - cell "马刺" [ref=e693]:
+              - generic [ref=e695]: 马刺
+            - cell "62" [ref=e696]:
+              - generic [ref=e698]: "62"
+            - cell "20" [ref=e699]:
+              - generic [ref=e701]: "20"
+            - cell "75.6" [ref=e702]:
+              - generic [ref=e704]: "75.6"
+          - row "3 掘金 54 28 65.9" [ref=e705]:
+            - cell "3" [ref=e706]:
+              - generic [ref=e708]: "3"
+            - cell "掘金" [ref=e709]:
+              - generic [ref=e711]: 掘金
+            - cell "54" [ref=e712]:
+              - generic [ref=e714]: "54"
+            - cell "28" [ref=e715]:
+              - generic [ref=e717]: "28"
+            - cell "65.9" [ref=e718]:
+              - generic [ref=e720]: "65.9"
+          - row "4 湖人 53 29 64.6" [ref=e721]:
+            - cell "4" [ref=e722]:
+              - generic [ref=e724]: "4"
+            - cell "湖人" [ref=e725]:
+              - generic [ref=e727]: 湖人
+            - cell "53" [ref=e728]:
+              - generic [ref=e730]: "53"
+            - cell "29" [ref=e731]:
+              - generic [ref=e733]: "29"
+            - cell "64.6" [ref=e734]:
+              - generic [ref=e736]: "64.6"
+          - row "5 火箭 52 30 63.4" [ref=e737]:
+            - cell "5" [ref=e738]:
+              - generic [ref=e740]: "5"
+            - cell "火箭" [ref=e741]:
+              - generic [ref=e743]: 火箭
+            - cell "52" [ref=e744]:
+              - generic [ref=e746]: "52"
+            - cell "30" [ref=e747]:
+              - generic [ref=e749]: "30"
+            - cell "63.4" [ref=e750]:
+              - generic [ref=e752]: "63.4"
+          - row "6 森林狼 49 33 59.8" [ref=e753]:
+            - cell "6" [ref=e754]:
+              - generic [ref=e756]: "6"
+            - cell "森林狼" [ref=e757]:
+              - generic [ref=e759]: 森林狼
+            - cell "49" [ref=e760]:
+              - generic [ref=e762]: "49"
+            - cell "33" [ref=e763]:
+              - generic [ref=e765]: "33"
+            - cell "59.8" [ref=e766]:
+              - generic [ref=e768]: "59.8"
+          - row "7 太阳 45 37 54.9" [ref=e769]:
+            - cell "7" [ref=e770]:
+              - generic [ref=e772]: "7"
+            - cell "太阳" [ref=e773]:
+              - generic [ref=e775]: 太阳
+            - cell "45" [ref=e776]:
+              - generic [ref=e778]: "45"
+            - cell "37" [ref=e779]:
+              - generic [ref=e781]: "37"
+            - cell "54.9" [ref=e782]:
+              - generic [ref=e784]: "54.9"
+          - row "8 开拓者 42 40 51.2" [ref=e785]:
+            - cell "8" [ref=e786]:
+              - generic [ref=e788]: "8"
+            - cell "开拓者" [ref=e789]:
+              - generic [ref=e791]: 开拓者
+            - cell "42" [ref=e792]:
+              - generic [ref=e794]: "42"
+            - cell "40" [ref=e795]:
+              - generic [ref=e797]: "40"
+            - cell "51.2" [ref=e798]:
+              - generic [ref=e800]: "51.2"
+        - link "查看完整排行" [ref=e801]:
+          - /url: javascript:;
+          - generic [ref=e802] [cursor=pointer]: 查看完整排行
+    - generic [ref=e803]:
+      - generic [ref=e804]: 比赛集锦
+      - generic [ref=e806]:
+        - generic [ref=e808] [cursor=pointer]: 热门
+        - generic [ref=e810]: 湖人
+        - generic [ref=e812]: 勇士
+        - generic [ref=e814]: 火箭
+        - generic [ref=e816]: 开拓者
+        - generic [ref=e818]: 更多球队
+      - generic [ref=e820]: 换一换
+    - generic [ref=e821]:
+      - generic [ref=e822]:
+        - img [ref=e823]
+        - generic [ref=e825]:
+          - generic [ref=e826]: 00:17
+          - generic [ref=e827]: 138.5万
+        - generic [ref=e828]: 诺维斯基职业生涯最后一球，波波维奇一直在场边叫队友不要去协
+        - generic [ref=e829]:
+          - img [ref=e830]
+          - generic [ref=e831]: 米ml兰足球小将
+      - generic [ref=e832]:
+        - img [ref=e833]
+        - generic [ref=e835]:
+          - generic [ref=e836]: 01:10
+          - generic [ref=e837]: 66.5万
+        - generic [ref=e838]: 落后方能彰显本色 文班亚马刚过半场就出手超远三分一发入魂强势绝平
+        - generic [ref=e839]:
+          - img [ref=e840]
+          - generic [ref=e841]: NBA雷霆视频
+          - generic [ref=e843]: 马刺 VS 雷霆
+      - generic [ref=e844]:
+        - img [ref=e845]
+        - generic [ref=e847]:
+          - generic [ref=e848]: 00:09
+          - generic [ref=e849]: 89.9万
+        - generic [ref=e850]: 马刺真冤枉
+        - generic [ref=e851]:
+          - img [ref=e852]
+          - generic [ref=e853]: 勒布朗詹姆斯
+      - generic [ref=e854]:
+        - img [ref=e855]
+        - generic [ref=e857]:
+          - generic [ref=e858]: 00:12
+          - generic [ref=e859]: 75.5万
+        - generic [ref=e860]: 裁判被手挡住视线啦？😳😳
+        - generic [ref=e861]:
+          - img [ref=e862]
+          - generic [ref=e863]: 小李看nba
+      - generic [ref=e864]:
+        - img [ref=e865]
+        - generic [ref=e867]:
+          - generic [ref=e868]: 00:59
+          - generic [ref=e869]: 115.2万
+        - generic [ref=e870]: 卡斯尔街球杂耍动作引爆全网，敢问各位教练这招该如何防守#篮球
+        - generic [ref=e871]:
+          - img [ref=e872]
+          - generic [ref=e873]: 腾讯网友
+      - generic [ref=e874]:
+        - img [ref=e875]
+        - generic [ref=e877]:
+          - generic [ref=e878]: 00:16
+          - generic [ref=e879]: 73.4万
+        - generic [ref=e880]: 科比和保罗教你如何抢篮板#篮球
+        - generic [ref=e881]:
+          - img [ref=e882]
+          - generic [ref=e883]: 米ml兰足球小将
+      - generic [ref=e884]:
+        - img [ref=e885]
+        - generic [ref=e887]:
+          - generic [ref=e888]: 00:24
+          - generic [ref=e889]: 72.0万
+        - generic [ref=e890]: 為什麼NBA球員都需要增高座墊？
+        - generic [ref=e891]:
+          - img [ref=e892]
+          - generic [ref=e893]: 蓝球新世界
+      - generic [ref=e894]:
+        - img [ref=e895]
+        - generic [ref=e897]:
+          - generic [ref=e898]: 00:09
+          - generic [ref=e899]: 72.6万
+        - generic [ref=e900]: 其实亚历山大现在还挺低薪高能
+        - generic [ref=e901]:
+          - img [ref=e902]
+          - generic [ref=e903]: 篮球迷们
+      - generic [ref=e904]:
+        - img [ref=e905]
+        - generic [ref=e907]:
+          - generic [ref=e908]: 00:32
+          - generic [ref=e909]: 78.6万
+        - generic [ref=e910]: 有人问文班亚马跟詹姆斯同一年选秀谁会是状元？
+        - generic [ref=e911]:
+          - img [ref=e912]
+          - generic [ref=e913]: 詹皇小迷弟
+      - generic [ref=e914]:
+        - img [ref=e915]
+        - generic [ref=e917]:
+          - generic [ref=e918]: 00:36
+          - generic [ref=e919]: 138.7万
+        - generic [ref=e920]: 登哥真的是太细节了，顶级球商！
+        - generic [ref=e921]:
+          - img [ref=e922]
+          - generic [ref=e923]: Basketball
+    - generic [ref=e924]:
+      - generic [ref=e925]: 热播节目
+      - generic [ref=e926] [cursor=pointer]: 1/3
+    - generic [ref=e927]:
+      - generic [ref=e928] [cursor=pointer]:
+        - img [ref=e929]
+        - generic [ref=e931]:
+          - generic [ref=e932]: 36:11
+          - generic [ref=e933]: 8.8万
+        - generic [ref=e934]:
+          - img [ref=e935]
+          - generic [ref=e936]:
+            - paragraph [ref=e937]: 【回放】《早安Tip-Off》第196期全场回放
+            - generic [ref=e938]:
+              - generic [ref=e939]: 早安NBA
+              - generic [ref=e940]: 今日更新
+      - generic [ref=e941] [cursor=pointer]:
+        - img [ref=e942]
+        - generic [ref=e944]:
+          - generic [ref=e945]: 1:36:31
+          - generic [ref=e946]: 13.6万
+        - generic [ref=e947]:
+          - img [ref=e948]
+          - generic [ref=e949]:
+            - paragraph [ref=e950]: 【回放】有球必应：如果你是字母，湖人勇士今夏你选谁？ 全场回放
+            - generic [ref=e951]:
+              - generic [ref=e952]: 有球必应
+              - generic [ref=e953]: 5.14更新
+      - generic [ref=e954] [cursor=pointer]:
+        - img [ref=e955]
+        - generic [ref=e957]:
+          - generic [ref=e958]: 01:55
+          - generic [ref=e959]: "7942"
+        - generic [ref=e960]:
+          - img [ref=e961]
+          - generic [ref=e962]:
+            - paragraph [ref=e963]: 2日NBA五佳球 巴恩斯双手隔扣艾伦巴雷特强投三分准绝杀拖进抢七
+            - generic [ref=e965]: TOP时刻
+      - generic [ref=e966] [cursor=pointer]:
+        - img [ref=e967]
+        - generic [ref=e969]:
+          - generic [ref=e970]: 01:30
+          - generic [ref=e971]: 7.6万
+        - generic [ref=e972]:
+          - img [ref=e973]
+          - generic [ref=e974]:
+            - paragraph [ref=e975]: 《这就是篮球》一周五大囧：卡鲁索“鞋防“名场面 戈贝尔罚球连续三不沾
+            - generic [ref=e977]: 这就是篮球
+    - generic [ref=e978]:
+      - generic [ref=e979]: 球员榜
+      - generic [ref=e980]: 查看全部
+    - generic [ref=e981]:
+      - generic [ref=e982]:
+        - img [ref=e983]
+        - generic [ref=e984]:
+          - generic [ref=e985]: "1"
+          - img [ref=e986]
+          - generic [ref=e987]:
+            - generic [ref=e988]:
+              - generic [ref=e989]: 东契奇
+              - generic [ref=e990]: 湖人
+            - generic [ref=e991]: "33.5"
+        - generic [ref=e993]:
+          - generic [ref=e994]: "2"
+          - img [ref=e995]
+          - generic [ref=e996]:
+            - generic [ref=e997]: 亚历山大
+            - generic [ref=e998]: 雷霆
+          - generic [ref=e999]: "31.1"
+        - generic [ref=e1000]:
+          - generic [ref=e1001]: "3"
+          - img [ref=e1002]
+          - generic [ref=e1003]:
+            - generic [ref=e1004]: 爱德华兹
+            - generic [ref=e1005]: 森林狼
+          - generic [ref=e1006]: "28.8"
+      - generic [ref=e1007]:
+        - img [ref=e1008]
+        - generic [ref=e1009]:
+          - generic [ref=e1010]: "1"
+          - img [ref=e1011]
+          - generic [ref=e1012]:
+            - generic [ref=e1013]:
+              - generic [ref=e1014]: 约基奇
+              - generic [ref=e1015]: 掘金
+            - generic [ref=e1016]: "12.9"
+        - generic [ref=e1018]:
+          - generic [ref=e1019]: "2"
+          - img [ref=e1020]
+          - generic [ref=e1021]:
+            - generic [ref=e1022]: 唐斯
+            - generic [ref=e1023]: 尼克斯
+          - generic [ref=e1024]: "11.9"
+        - generic [ref=e1025]:
+          - generic [ref=e1026]: "3"
+          - img [ref=e1027]
+          - generic [ref=e1028]:
+            - generic [ref=e1029]: 克林根
+            - generic [ref=e1030]: 开拓者
+          - generic [ref=e1031]: "11.6"
+      - generic [ref=e1032]:
+        - img [ref=e1033]
+        - generic [ref=e1034]:
+          - generic [ref=e1035]: "1"
+          - img [ref=e1036]
+          - generic [ref=e1037]:
+            - generic [ref=e1038]:
+              - generic [ref=e1039]: 约基奇
+              - generic [ref=e1040]: 掘金
+            - generic [ref=e1041]: "10.7"
+        - generic [ref=e1043]:
+          - generic [ref=e1044]: "2"
+          - img [ref=e1045]
+          - generic [ref=e1046]:
+            - generic [ref=e1047]: 坎宁安
+            - generic [ref=e1048]: 活塞
+          - generic [ref=e1049]: "9.9"
+        - generic [ref=e1050]:
+          - generic [ref=e1051]: "3"
+          - img [ref=e1052]
+          - generic [ref=e1053]:
+            - generic [ref=e1054]: 东契奇
+            - generic [ref=e1055]: 湖人
+          - generic [ref=e1056]: "8.3"
+      - generic [ref=e1057]:
+        - img [ref=e1058]
+        - generic [ref=e1059]:
+          - generic [ref=e1060]: "1"
+          - img [ref=e1061]
+          - generic [ref=e1062]:
+            - generic [ref=e1063]:
+              - generic [ref=e1064]: 文班亚马
+              - generic [ref=e1065]: 马刺
+            - generic [ref=e1066]: "3.1"
+        - generic [ref=e1068]:
+          - generic [ref=e1069]: "2"
+          - img [ref=e1070]
+          - generic [ref=e1071]:
+            - generic [ref=e1072]: 霍姆格伦
+            - generic [ref=e1073]: 雷霆
+          - generic [ref=e1074]: "1.9"
+        - generic [ref=e1075]:
+          - generic [ref=e1076]: "3"
+          - img [ref=e1077]
+          - generic [ref=e1078]:
+            - generic [ref=e1079]: 杰-赫夫
+            - generic [ref=e1080]: 步行者
+          - generic [ref=e1081]: "1.9"
+    - generic [ref=e1082]:
+      - generic [ref=e1084]:
+        - generic [ref=e1085]:
+          - generic [ref=e1086]:
+            - generic [ref=e1087]: 马刺雷霆明日G2伤病出炉！马刺迎三条好消息！中锋脱离伤病，核心有望复出
+            - text: 马刺雷霆明日G2伤病出炉！马刺迎三条好消息！中锋脱离伤病，核心有望复出
+          - generic [ref=e1088]:
+            - generic [ref=e1089]: 马刺雷霆明日G2伤病出炉！马刺迎三条好消息！中锋脱离伤病，核心有望复出！ 马刺这边——福克斯（脚踝扭伤）明日继续出战成疑！科内特（左脚酸痛）目前已脱离伤病名单！ 雷霆这边——索伯（ACL撕裂）赛季报销，杰伦威廉姆斯（腿筋拉伤）目前已脱离伤病名单！ 马刺这边明日迎三条好消息，首先是明日伤病名单只有福克斯一人，他明日的出战状态将继续在赛前决定！其二就是科内特目前脱离了伤病，太好了！在g1赛前科内特就因为左脚酸痛出战成疑，不过后面还是选择带伤出战替补登场9分钟，贡献了3个篮板1助攻，虽然效率平平，但作为文班的替补中锋，他可是马刺的法宝阿，当对手以为文班下去后没有高度，没想到替补还有个216cm的大尺寸球员，季后赛至今他场均能交出5.6分5篮板1.2盖帽的数据，他在场上的那种作用就是马刺需要的，能
+            - generic [ref=e1090]:
+              - generic [ref=e1091]: ... 全部
+              - text: 马刺雷霆明日G2伤病出炉！马刺迎三条好消息！中锋脱离伤病，核心有望复出！ 马刺这边——福克斯（脚踝扭伤）明日继续出战成疑！科内特（左脚酸痛）目前已脱离伤病名单！ 雷霆这边——索伯（ACL撕裂）赛季报销，杰伦威廉姆斯（腿筋拉伤）目前已脱离伤病名单！ 马刺这边明日迎三条好消息，首先是明日伤病名单只有福克斯一人，他明日的出战状态将继续在赛前决定！其二就是科内特目前脱离了伤病，太好了！在g1赛前科内特就因为左脚酸痛出战成疑，不过后面还是选择带伤出战替补登场9分钟，贡献了3个篮板1助攻，虽然效率平平，但作为文班的替补中锋，他可是马刺的法宝阿，当对手以为文班下去后没有高度，没想到替补还有个216cm的大尺寸球员，季后赛至今他场均能交出5.6分5篮板1.2盖帽的数据，他在场上的那种作用就是马刺需要的，能
+          - generic [ref=e1092]:
+            - img [ref=e1094]
+            - img [ref=e1096]
+            - img [ref=e1098]
+          - generic [ref=e1099]:
+            - link "梨花香" [ref=e1100] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1712463906522267873
+              - generic [ref=e1101]:
+                - img [ref=e1102]
+                - img [ref=e1103]
+              - generic [ref=e1104]: 梨花香
+            - generic [ref=e1105]:
+              - generic [ref=e1107]: "70"
+              - generic [ref=e1108]: "65"
+              - generic [ref=e1109]: "264"
+        - generic [ref=e1110]:
+          - generic [ref=e1111]:
+            - generic [ref=e1112]: 湖人正在成为阿隆·戈登的主要领跑者 他为什么适合： 🔸 30岁，拿过NBA冠军 🔸 本赛季场均16.2分、4.8篮板 🔸 今年三分命中率38.9%（去年43.6%） 🔸 顶级3D侧翼 🔸 合同还剩2年，总额1.33亿美元 🔸 太阳和凯尔特人也在争 围绕东契奇建队。佩林卡必须把他搞来。 （来源：Bleacher Report 的 Zach Buckley 和 Brett Siegel）。
+            - generic [ref=e1113]:
+              - generic [ref=e1114]: ... 全部
+              - text: 湖人正在成为阿隆·戈登的主要领跑者 他为什么适合： 🔸 30岁，拿过NBA冠军 🔸 本赛季场均16.2分、4.8篮板 🔸 今年三分命中率38.9%（去年43.6%） 🔸 顶级3D侧翼 🔸 合同还剩2年，总额1.33亿美元 🔸 太阳和凯尔特人也在争 围绕东契奇建队。佩林卡必须把他搞来。 （来源：Bleacher Report 的 Zach Buckley 和 Brett Siegel）。
+          - img [ref=e1117]
+          - generic [ref=e1118]:
+            - link "扬帆起航" [ref=e1119] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1518594833185243141
+              - img [ref=e1121]
+              - generic [ref=e1122]: 扬帆起航
+            - generic [ref=e1123]:
+              - generic [ref=e1125]: "99"
+              - generic [ref=e1126]: "241"
+              - generic [ref=e1127]: "582"
+        - generic [ref=e1128]:
+          - generic [ref=e1129]:
+            - generic [ref=e1130]: 罗德曼毁了21世纪最伟大的合影#篮球
+            - text: 罗德曼毁了21世纪最伟大的合影#篮球
+          - generic [ref=e1131]:
+            - img [ref=e1132]
+            - generic [ref=e1133]: 00:21
+          - generic [ref=e1134]:
+            - link "米ml兰足球小将" [ref=e1135] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1798822902684975230
+              - img [ref=e1137]
+              - generic [ref=e1138]: 米ml兰足球小将
+            - generic [ref=e1139]:
+              - generic [ref=e1141]: "15"
+              - generic [ref=e1142]: "200"
+              - generic [ref=e1143]: "440"
+        - generic [ref=e1144]:
+          - generic [ref=e1145]:
+            - generic [ref=e1146]: 米切尔：我在更衣室直言胜利是我们亲手葬送 失利绝非哈登一人问题在于全队
+            - text: 米切尔：我在更衣室直言胜利是我们亲手葬送 失利绝非哈登一人问题在于全队
+          - generic [ref=e1147]:
+            - generic [ref=e1148]: 北京时间5月20日，NBA东部决赛G1，骑士通过加时赛以104-115不敌尼克斯，赛后骑士球员米切尔接受了媒体的采访。 谈及球队一度领先22分却最终输球，问题出在哪，米切尔表示：“影响因素有很多，这次没能稳住局面，我们后续会回看录像好好总结。这仅仅只是一场失利，虽然输得很可惜，但眼下能做的就是复盘问题及时改正。说到底只是一场比赛而已，就算惨败四十分，也依旧只是一场。球队前大半程三节多的发挥都还算稳健，做好调整重新备战就好。” 谈及末节以及加时赛为何没能限制住布伦森，米切尔表示：“对手打得太过顺手，我们团队防守也存在疏漏，这是全队都要承担的责任。事已至此多说无益，只能抓紧回看录像，在第二场做出针对性调整。我们也创造出不少好机会可惜没能把握住，对手也接连打进运气进球，这种局面实在不该出现。下场
+            - generic [ref=e1149]:
+              - generic [ref=e1150]: ... 全部
+              - text: 北京时间5月20日，NBA东部决赛G1，骑士通过加时赛以104-115不敌尼克斯，赛后骑士球员米切尔接受了媒体的采访。 谈及球队一度领先22分却最终输球，问题出在哪，米切尔表示：“影响因素有很多，这次没能稳住局面，我们后续会回看录像好好总结。这仅仅只是一场失利，虽然输得很可惜，但眼下能做的就是复盘问题及时改正。说到底只是一场比赛而已，就算惨败四十分，也依旧只是一场。球队前大半程三节多的发挥都还算稳健，做好调整重新备战就好。” 谈及末节以及加时赛为何没能限制住布伦森，米切尔表示：“对手打得太过顺手，我们团队防守也存在疏漏，这是全队都要承担的责任。事已至此多说无益，只能抓紧回看录像，在第二场做出针对性调整。我们也创造出不少好机会可惜没能把握住，对手也接连打进运气进球，这种局面实在不该出现。下场
+          - generic [ref=e1151]:
+            - img [ref=e1153]
+            - img [ref=e1155]
+            - img [ref=e1157]
+            - img [ref=e1159]
+          - generic [ref=e1160]:
+            - link "腾讯体育篮球资讯" [ref=e1161] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1777250619082408156
+              - generic [ref=e1162]:
+                - img [ref=e1163]
+                - img [ref=e1164]
+              - generic [ref=e1165]: 腾讯体育篮球资讯
+            - generic [ref=e1166]:
+              - generic [ref=e1168]: "249"
+              - generic [ref=e1169]: "298"
+              - generic [ref=e1170]: "838"
+        - generic [ref=e1171]:
+          - generic [ref=e1172]:
+            - generic [ref=e1173]: 这位湖人队的新援，会不会统治整个联盟？🏀🍿
+            - text: 这位湖人队的新援，会不会统治整个联盟？🏀🍿
+          - generic [ref=e1174]:
+            - img [ref=e1175]
+            - generic [ref=e1176]: 00:08
+          - generic [ref=e1177]:
+            - link "King VS Air" [ref=e1178] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1854937657833947250
+              - img [ref=e1180]
+              - generic [ref=e1181]: King VS Air
+            - generic [ref=e1182]:
+              - generic [ref=e1184]: "176"
+              - generic [ref=e1185]: "319"
+              - generic [ref=e1186]: "1600"
+        - generic [ref=e1187]:
+          - generic [ref=e1188]:
+            - generic [ref=e1189]: 骑士队重用施罗德，弃用埃利斯是有原因的 1、施罗德——32岁，本赛季薪水1411万美元，还剩2年3032万美元合同 季后赛场均5.8分2.4助攻，投篮命中率37.2%，场均上场时间16.2分钟，15场比赛只有2场得分上双，效率不高，而且防守也一般，但每场比赛都能获得稳定的上场时间，只能说骑士就是想让施罗德打好一点，那样可以趁早交易，毕竟骑士不缺持球进攻的后卫 2、埃利斯——26岁，本赛季薪水230万美元，赛季结束合同到期 季后赛场均1.4分1.2篮板，投篮命中率33.3%，场均上场时间只有7.2分钟，15场比赛有5场被弃用，上场时间最多的一场只有15分钟，不擅长进攻，但防守很好，也不占球权，骑士想把他留下来，但薪水又不能太高，所以不让他多打，就是在压价
+            - generic [ref=e1190]:
+              - generic [ref=e1191]: ... 全部
+              - text: 骑士队重用施罗德，弃用埃利斯是有原因的 1、施罗德——32岁，本赛季薪水1411万美元，还剩2年3032万美元合同 季后赛场均5.8分2.4助攻，投篮命中率37.2%，场均上场时间16.2分钟，15场比赛只有2场得分上双，效率不高，而且防守也一般，但每场比赛都能获得稳定的上场时间，只能说骑士就是想让施罗德打好一点，那样可以趁早交易，毕竟骑士不缺持球进攻的后卫 2、埃利斯——26岁，本赛季薪水230万美元，赛季结束合同到期 季后赛场均1.4分1.2篮板，投篮命中率33.3%，场均上场时间只有7.2分钟，15场比赛有5场被弃用，上场时间最多的一场只有15分钟，不擅长进攻，但防守很好，也不占球权，骑士想把他留下来，但薪水又不能太高，所以不让他多打，就是在压价
+          - img [ref=e1194]
+          - generic [ref=e1195]:
+            - link "篮球大数据" [ref=e1196] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1816477345412808747
+              - img [ref=e1198]
+              - generic [ref=e1199]: 篮球大数据
+            - generic [ref=e1200]:
+              - generic [ref=e1202]: "4"
+              - generic [ref=e1203]: "4"
+              - generic [ref=e1204]: "5"
+        - generic [ref=e1205]:
+          - generic [ref=e1206]:
+            - generic [ref=e1207]: 2019年NBA西部半决赛勇士对阵火箭G3加时赛最后一分钟
+            - text: 2019年NBA西部半决赛勇士对阵火箭G3加时赛最后一分钟
+          - generic [ref=e1208]:
+            - img [ref=e1209]
+            - generic [ref=e1210]: 01:38
+          - generic [ref=e1211]:
+            - link "蛛蛛" [ref=e1212] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1517431142553223182
+              - img [ref=e1214]
+              - generic [ref=e1215]: 蛛蛛
+            - generic [ref=e1216]:
+              - generic [ref=e1218]: "121"
+              - generic [ref=e1219]: "379"
+              - generic [ref=e1220]: "2173"
+        - generic [ref=e1221]:
+          - generic [ref=e1222]:
+            - generic [ref=e1223]: 带走天赋！赛季结束后大概率离队的五大球星！
+            - text: 带走天赋！赛季结束后大概率离队的五大球星！
+          - generic [ref=e1224]:
+            - generic [ref=e1225]: 第五位：保罗-乔治 新赛季，35岁的乔治状态不佳，不仅出勤率偏低，而且场均15.9分，更是让其一度从一位双一阵球星，沦为一名蓝领球员。如此下去，即便赛季中期无法将其交易，赛季结束后，在确立马克西、恩比德为双核，埃奇库姆、乌布雷等球员逐渐打出不俗的表现后，也让乔治极可能渐行渐远，即便溢价合同无法被球队交易，将这位没能打出与薪资相匹配的球星，成为利拉德、比尔之后，下一位被球队裁掉的球星，也将是无可厚非的事实。 第四位：达柳斯-加兰 新赛季，加兰状态不佳，频繁的缺席，以及不佳的状态，一度成为球队战绩急转直下的关键因素。即便随着比赛的深入，加兰状态略有回暖。但对于这位昔日的未来之星而言，频繁的伤病困扰，以及米切尔领袖的事实，双后卫防守端巨大的缺陷，都令加兰在直言球队应该围绕我建队的言辞发酵
+            - generic [ref=e1226]:
+              - generic [ref=e1227]: ... 全部
+              - text: 第五位：保罗-乔治 新赛季，35岁的乔治状态不佳，不仅出勤率偏低，而且场均15.9分，更是让其一度从一位双一阵球星，沦为一名蓝领球员。如此下去，即便赛季中期无法将其交易，赛季结束后，在确立马克西、恩比德为双核，埃奇库姆、乌布雷等球员逐渐打出不俗的表现后，也让乔治极可能渐行渐远，即便溢价合同无法被球队交易，将这位没能打出与薪资相匹配的球星，成为利拉德、比尔之后，下一位被球队裁掉的球星，也将是无可厚非的事实。 第四位：达柳斯-加兰 新赛季，加兰状态不佳，频繁的缺席，以及不佳的状态，一度成为球队战绩急转直下的关键因素。即便随着比赛的深入，加兰状态略有回暖。但对于这位昔日的未来之星而言，频繁的伤病困扰，以及米切尔领袖的事实，双后卫防守端巨大的缺陷，都令加兰在直言球队应该围绕我建队的言辞发酵
+          - generic [ref=e1228]:
+            - img [ref=e1230]
+            - img [ref=e1232]
+            - img [ref=e1234]
+            - img [ref=e1236]
+          - generic [ref=e1237]:
+            - link "体坛聊球" [ref=e1238] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1574391433154002983
+              - img [ref=e1240]
+              - generic [ref=e1241]: 体坛聊球
+            - generic [ref=e1242]:
+              - generic [ref=e1244]: "61900"
+              - generic [ref=e1245]: "588"
+              - generic [ref=e1246]: "3190"
+        - generic [ref=e1247]:
+          - generic [ref=e1248]:
+            - generic [ref=e1249]: 无解立棍！雨哥硬吃沁纯，篮下强怼单打，对方完全顶不住！
+            - text: 无解立棍！雨哥硬吃沁纯，篮下强怼单打，对方完全顶不住！
+          - generic [ref=e1250]:
+            - img [ref=e1251]
+            - generic [ref=e1252]: 00:38
+          - generic [ref=e1253]:
+            - link "蛛蛛" [ref=e1254] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1517431142553223182
+              - img [ref=e1256]
+              - generic [ref=e1257]: 蛛蛛
+            - generic [ref=e1258]:
+              - generic [ref=e1260]: "581"
+              - generic [ref=e1261]: "872"
+              - generic [ref=e1262]: "2356"
+        - generic [ref=e1263]:
+          - generic [ref=e1264]:
+            - generic [ref=e1265]: 在24岁前取得的成就，现役球星谁的最震撼： 1、爱德华兹——24岁前打了5个赛季，4次进入季后赛，其中2次走到分区决赛；入选3次全明星、2次最佳阵容。 2、詹姆斯——24岁前打了5个赛季，3次进入季后赛，其中1次打进总决赛，可惜未能夺冠；入选4次全明星、4次最佳阵容；拿到1届得分王。 3、杜兰特——24岁前打了5个赛季，3次进入季后赛，其中1次进入分区决赛、1次总决赛，可惜未能夺冠；入选3次全明星、2次最佳阵容；拿到3届得分王。 4、库里——24岁前打了不到3个赛季，并且皆无缘季后赛，没有入选全明星或最佳阵容。 5、哈登——24岁前打了4个赛季，4次进入季后赛，其中1次进入分区决赛、1次总决赛；入选1次全明星、1次最佳阵容。 6、小卡——24岁前打了4个赛季，4次进入季后赛，其
+            - generic [ref=e1266]:
+              - generic [ref=e1267]: ... 全部
+              - text: 在24岁前取得的成就，现役球星谁的最震撼： 1、爱德华兹——24岁前打了5个赛季，4次进入季后赛，其中2次走到分区决赛；入选3次全明星、2次最佳阵容。 2、詹姆斯——24岁前打了5个赛季，3次进入季后赛，其中1次打进总决赛，可惜未能夺冠；入选4次全明星、4次最佳阵容；拿到1届得分王。 3、杜兰特——24岁前打了5个赛季，3次进入季后赛，其中1次进入分区决赛、1次总决赛，可惜未能夺冠；入选3次全明星、2次最佳阵容；拿到3届得分王。 4、库里——24岁前打了不到3个赛季，并且皆无缘季后赛，没有入选全明星或最佳阵容。 5、哈登——24岁前打了4个赛季，4次进入季后赛，其中1次进入分区决赛、1次总决赛；入选1次全明星、1次最佳阵容。 6、小卡——24岁前打了4个赛季，4次进入季后赛，其
+          - img [ref=e1270]
+          - generic [ref=e1271]:
+            - link "篮球大数据" [ref=e1272] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1816477345412808747
+              - img [ref=e1274]
+              - generic [ref=e1275]: 篮球大数据
+            - generic [ref=e1276]:
+              - generic [ref=e1278]: "38304"
+              - generic [ref=e1279]: "284"
+              - generic [ref=e1280]: "1544"
+      - generic [ref=e1289]:
+        - generic [ref=e1290]:
+          - generic [ref=e1291]:
+            - generic [ref=e1292] [cursor=pointer]: 西部联盟
+            - generic [ref=e1293]: 东部联盟
+          - table [ref=e1296]:
+            - row "球队 胜 负 胜率" [ref=e1303]:
+              - columnheader "球队" [ref=e1304]:
+                - generic [ref=e1305]: 球队
+              - columnheader [ref=e1306]
+              - columnheader "胜" [ref=e1307]:
+                - generic [ref=e1308]: 胜
+              - columnheader "负" [ref=e1309]:
+                - generic [ref=e1310]: 负
+              - columnheader "胜率" [ref=e1311]:
+                - generic [ref=e1312]: 胜率
+            - row "1 雷霆 64 18 78.0" [ref=e1313]:
+              - cell "1" [ref=e1314]:
+                - generic [ref=e1316]: "1"
+              - cell "雷霆" [ref=e1317]:
+                - generic [ref=e1319]: 雷霆
+              - cell "64" [ref=e1320]:
+                - generic [ref=e1322]: "64"
+              - cell "18" [ref=e1323]:
+                - generic [ref=e1325]: "18"
+              - cell "78.0" [ref=e1326]:
+                - generic [ref=e1328]: "78.0"
+            - row "2 马刺 62 20 75.6" [ref=e1329]:
+              - cell "2" [ref=e1330]:
+                - generic [ref=e1332]: "2"
+              - cell "马刺" [ref=e1333]:
+                - generic [ref=e1335]: 马刺
+              - cell "62" [ref=e1336]:
+                - generic [ref=e1338]: "62"
+              - cell "20" [ref=e1339]:
+                - generic [ref=e1341]: "20"
+              - cell "75.6" [ref=e1342]:
+                - generic [ref=e1344]: "75.6"
+            - row "3 掘金 54 28 65.9" [ref=e1345]:
+              - cell "3" [ref=e1346]:
+                - generic [ref=e1348]: "3"
+              - cell "掘金" [ref=e1349]:
+                - generic [ref=e1351]: 掘金
+              - cell "54" [ref=e1352]:
+                - generic [ref=e1354]: "54"
+              - cell "28" [ref=e1355]:
+                - generic [ref=e1357]: "28"
+              - cell "65.9" [ref=e1358]:
+                - generic [ref=e1360]: "65.9"
+            - row "4 湖人 53 29 64.6" [ref=e1361]:
+              - cell "4" [ref=e1362]:
+                - generic [ref=e1364]: "4"
+              - cell "湖人" [ref=e1365]:
+                - generic [ref=e1367]: 湖人
+              - cell "53" [ref=e1368]:
+                - generic [ref=e1370]: "53"
+              - cell "29" [ref=e1371]:
+                - generic [ref=e1373]: "29"
+              - cell "64.6" [ref=e1374]:
+                - generic [ref=e1376]: "64.6"
+            - row "5 火箭 52 30 63.4" [ref=e1377]:
+              - cell "5" [ref=e1378]:
+                - generic [ref=e1380]: "5"
+              - cell "火箭" [ref=e1381]:
+                - generic [ref=e1383]: 火箭
+              - cell "52" [ref=e1384]:
+                - generic [ref=e1386]: "52"
+              - cell "30" [ref=e1387]:
+                - generic [ref=e1389]: "30"
+              - cell "63.4" [ref=e1390]:
+                - generic [ref=e1392]: "63.4"
+            - row "6 森林狼 49 33 59.8" [ref=e1393]:
+              - cell "6" [ref=e1394]:
+                - generic [ref=e1396]: "6"
+              - cell "森林狼" [ref=e1397]:
+                - generic [ref=e1399]: 森林狼
+              - cell "49" [ref=e1400]:
+                - generic [ref=e1402]: "49"
+              - cell "33" [ref=e1403]:
+                - generic [ref=e1405]: "33"
+              - cell "59.8" [ref=e1406]:
+                - generic [ref=e1408]: "59.8"
+            - row "7 太阳 45 37 54.9" [ref=e1409]:
+              - cell "7" [ref=e1410]:
+                - generic [ref=e1412]: "7"
+              - cell "太阳" [ref=e1413]:
+                - generic [ref=e1415]: 太阳
+              - cell "45" [ref=e1416]:
+                - generic [ref=e1418]: "45"
+              - cell "37" [ref=e1419]:
+                - generic [ref=e1421]: "37"
+              - cell "54.9" [ref=e1422]:
+                - generic [ref=e1424]: "54.9"
+            - row "8 开拓者 42 40 51.2" [ref=e1425]:
+              - cell "8" [ref=e1426]:
+                - generic [ref=e1428]: "8"
+              - cell "开拓者" [ref=e1429]:
+                - generic [ref=e1431]: 开拓者
+              - cell "42" [ref=e1432]:
+                - generic [ref=e1434]: "42"
+              - cell "40" [ref=e1435]:
+                - generic [ref=e1437]: "40"
+              - cell "51.2" [ref=e1438]:
+                - generic [ref=e1440]: "51.2"
+          - link "查看完整排行" [ref=e1441]:
+            - /url: javascript:;
+            - generic [ref=e1442] [cursor=pointer]: 查看完整排行
+        - generic [ref=e1444]:
+          - generic [ref=e1445]:
+            - link "关于腾讯" [ref=e1446] [cursor=pointer]:
+              - /url: http://www.tencent.com/
+            - text: "|"
+            - link "服务协议" [ref=e1447] [cursor=pointer]:
+              - /url: http://www.qq.com/contract.shtml
+            - text: "|"
+            - link "隐私权保护" [ref=e1448] [cursor=pointer]:
+              - /url: https://www.qq.com/privacy.htm
+            - text: "|"
+            - link "腾讯体育用户服务协议" [ref=e1449] [cursor=pointer]:
+              - /url: https://rule.tencent.com/rule/preview/878a0ecb-6f4a-473c-a168-c1f0420b958f
+            - text: "|"
+            - link "腾讯体育隐私保护指引" [ref=e1450] [cursor=pointer]:
+              - /url: https://privacy.qq.com/document/priview/adba5cb338074e70a0d54cbf777ce2b7
+          - generic [ref=e1451]:
+            - link "开放平台" [ref=e1452] [cursor=pointer]:
+              - /url: http://open.qq.com/
+            - text: "|"
+            - link "广告服务" [ref=e1453] [cursor=pointer]:
+              - /url: http://www.tencentmind.com/
+            - text: "|"
+            - link "腾讯招聘" [ref=e1454] [cursor=pointer]:
+              - /url: http://hr.tencent.com/
+            - text: "|"
+            - link "腾讯公益" [ref=e1455] [cursor=pointer]:
+              - /url: http://gongyi.qq.com/
+            - text: "|"
+            - link "客服中心" [ref=e1456] [cursor=pointer]:
+              - /url: http://service.qq.com/
+            - text: "|"
+            - link "网站导航" [ref=e1457] [cursor=pointer]:
+              - /url: http://www.qq.com/map/
+          - generic [ref=e1459]: Copyright © 1998 - 2026 Tencent. All Rights Reserved
+          - generic [ref=e1460]:
+            - link "腾讯公司" [ref=e1461] [cursor=pointer]:
+              - /url: http://www.tencent.com/
+            - text: "|"
+            - link "版权所有" [ref=e1462] [cursor=pointer]:
+              - /url: http://www.tencent.com/zh-cn/le/copyrightstatement.shtml
+            - text: "|"
+            - link "腾讯网络文化经营许可证" [ref=e1463] [cursor=pointer]:
+              - /url: https://www.tencent.com/zh-cn/statement.html?/law/copyright.htm
+  - iframe

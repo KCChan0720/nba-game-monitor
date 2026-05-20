@@ -1,0 +1,2021 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Logo" [ref=e7] [cursor=pointer]:
+          - /url: https://sports.qq.com/
+          - img "Logo" [ref=e8]
+        - link "圈子" [ref=e9] [cursor=pointer]:
+          - /url: https://fans.sports.qq.com/#/
+        - link "商城" [ref=e10] [cursor=pointer]:
+          - /url: https://mall.jd.com/index-602755.html
+        - link "Logo下载客户端" [ref=e11] [cursor=pointer]:
+          - /url: https://sports.qq.com/kbsweb/kbsdown/
+          - img "Logo" [ref=e12]
+          - text: 下载客户端
+        - generic [ref=e15] [cursor=pointer]:
+          - img [ref=e16]
+          - generic [ref=e22]: 快捷访问
+      - generic [ref=e23]:
+        - generic [ref=e24] [cursor=pointer]:
+          - img "Logo" [ref=e25]
+          - generic [ref=e26]: 会员
+        - generic [ref=e28] [cursor=pointer]: 登录
+        - button "投稿" [ref=e30] [cursor=pointer]: 投稿
+    - list [ref=e33]:
+      - listitem [ref=e34] [cursor=pointer]: 首页
+      - listitem [ref=e35] [cursor=pointer]: 赛程
+      - listitem [ref=e36] [cursor=pointer]: NBA
+      - listitem [ref=e37] [cursor=pointer]: CBA
+      - listitem [ref=e38] [cursor=pointer]: 欧冠
+      - listitem [ref=e39] [cursor=pointer]: 中超
+      - listitem [ref=e40] [cursor=pointer]: 德甲
+      - listitem [ref=e41] [cursor=pointer]: 英超
+      - listitem [ref=e42] [cursor=pointer]: 西甲
+      - listitem [ref=e43] [cursor=pointer]: 意甲
+  - generic [ref=e45]:
+    - generic [ref=e46]:
+      - generic [ref=e47]:
+        - generic [ref=e48]: 热门比赛
+        - generic [ref=e49]: 今日共54场
+      - generic [ref=e50]:
+        - generic [ref=e54]:
+          - link "法网女单资格赛第一轮 集锦,回放 今天00:15 维德曼诺娃 维德曼诺娃 0 2 高馨妤 高馨妤" [ref=e56] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100308:106910
+            - generic [ref=e57]:
+              - generic [ref=e58]:
+                - generic [ref=e59]: 法网女单资格赛第一轮
+                - img [ref=e60]
+                - generic [ref=e61]: 集锦,回放
+              - generic [ref=e63]: 今天00:15
+            - generic [ref=e64]:
+              - generic [ref=e65]:
+                - img [ref=e66]
+                - generic [ref=e68]:
+                  - generic [ref=e69]: 维德曼诺娃
+                  - text: 维德曼诺娃
+              - generic [ref=e70]:
+                - generic [ref=e72]: "0"
+                - generic [ref=e75]: "2"
+              - generic [ref=e76]:
+                - img [ref=e77]
+                - generic [ref=e79]:
+                  - generic [ref=e80]: 高馨妤
+                  - text: 高馨妤
+          - link "SVIP 法网男单资格赛第一轮 集锦,回放 今天00:30 刘钟鸣 纳瓦 纳瓦 2 0 布云朝克特 布云朝克特" [ref=e82] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100309:107024
+            - generic [ref=e83]:
+              - generic [ref=e84]:
+                - generic [ref=e85]: SVIP
+                - generic [ref=e86]: 法网男单资格赛第一轮
+                - img [ref=e87]
+                - generic [ref=e88]: 集锦,回放
+              - generic [ref=e89]:
+                - generic [ref=e90]: 今天00:30
+                - generic [ref=e91]: 刘钟鸣
+            - generic [ref=e92]:
+              - generic [ref=e93]:
+                - img [ref=e94]
+                - generic [ref=e96]:
+                  - generic [ref=e97]: 纳瓦
+                  - text: 纳瓦
+              - generic [ref=e98]:
+                - generic [ref=e100]: "2"
+                - generic [ref=e103]: "0"
+              - generic [ref=e104]:
+                - img [ref=e105]
+                - generic [ref=e107]:
+                  - generic [ref=e108]: 布云朝克特
+                  - text: 布云朝克特
+          - link "WTA500斯特拉斯堡站1/8决赛 集锦,回放 今天00:50 姆博科 姆博科 2 0 布瓦松 布瓦松" [ref=e110] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100308:105751
+            - generic [ref=e111]:
+              - generic [ref=e112]:
+                - generic [ref=e113]: WTA500斯特拉斯堡站1/8决赛
+                - img [ref=e114]
+                - generic [ref=e115]: 集锦,回放
+              - generic [ref=e117]: 今天00:50
+            - generic [ref=e118]:
+              - generic [ref=e119]:
+                - img [ref=e120]
+                - generic [ref=e122]:
+                  - generic [ref=e123]: 姆博科
+                  - text: 姆博科
+              - generic [ref=e124]:
+                - generic [ref=e126]: "2"
+                - generic [ref=e129]: "0"
+              - generic [ref=e130]:
+                - img [ref=e131]
+                - generic [ref=e133]:
+                  - generic [ref=e134]: 布瓦松
+                  - text: 布瓦松
+          - link "法网女单资格赛第一轮 集锦,回放 今天02:15 霍尔赫 霍尔赫 2 0 尤晓迪 尤晓迪" [ref=e136] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100308:106891
+            - generic [ref=e137]:
+              - generic [ref=e138]:
+                - generic [ref=e139]: 法网女单资格赛第一轮
+                - img [ref=e140]
+                - generic [ref=e141]: 集锦,回放
+              - generic [ref=e143]: 今天02:15
+            - generic [ref=e144]:
+              - generic [ref=e145]:
+                - img [ref=e146]
+                - generic [ref=e148]:
+                  - generic [ref=e149]: 霍尔赫
+                  - text: 霍尔赫
+              - generic [ref=e150]:
+                - generic [ref=e152]: "2"
+                - generic [ref=e155]: "0"
+              - generic [ref=e156]:
+                - img [ref=e157]
+                - generic [ref=e159]:
+                  - generic [ref=e160]: 尤晓迪
+                  - text: 尤晓迪
+          - link "U17亚洲杯半决赛 已结束 今天02:30 中国U17 中国U17 2 0 澳大利亚U17 澳大利亚U17 澳大利亚U17" [ref=e162] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=1111:31080018
+            - generic [ref=e163]:
+              - generic [ref=e164]:
+                - generic [ref=e165]: U17亚洲杯半决赛
+                - generic [ref=e166]: 已结束
+              - generic [ref=e168]: 今天02:30
+            - generic [ref=e169]:
+              - generic [ref=e170]:
+                - img [ref=e171]
+                - generic [ref=e173]:
+                  - generic [ref=e174]: 中国U17
+                  - text: 中国U17
+              - generic [ref=e175]:
+                - generic [ref=e177]: "2"
+                - generic [ref=e180]: "0"
+              - generic [ref=e181]:
+                - img [ref=e182]
+                - generic [ref=e184]:
+                  - generic [ref=e185]: 澳大利亚U17
+                  - generic [ref=e186]:
+                    - generic:
+                      - generic [ref=e187]: 澳大利亚U17
+                      - generic [ref=e188]: 澳大利亚U17
+          - link "英超第37轮 已结束 今天02:30 伯恩茅斯 伯恩茅斯 1 1 曼城 曼城" [ref=e190] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=8:2562255
+            - generic [ref=e191]:
+              - generic [ref=e192]:
+                - generic [ref=e193]: 英超第37轮
+                - generic [ref=e194]: 已结束
+              - generic [ref=e196]: 今天02:30
+            - generic [ref=e197]:
+              - generic [ref=e198]:
+                - img [ref=e199]
+                - generic [ref=e201]:
+                  - generic [ref=e202]: 伯恩茅斯
+                  - text: 伯恩茅斯
+              - generic [ref=e203]:
+                - generic [ref=e205]: "1"
+                - generic [ref=e208]: "1"
+              - generic [ref=e209]:
+                - img [ref=e210]
+                - generic [ref=e212]:
+                  - generic [ref=e213]: 曼城
+                  - text: 曼城
+          - link "英超第37轮 已结束 今天03:15 切尔西 切尔西 2 1 托特纳姆热刺 托特纳姆热刺 托特纳姆热刺" [ref=e215] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=8:2562259
+            - generic [ref=e216]:
+              - generic [ref=e217]:
+                - generic [ref=e218]: 英超第37轮
+                - generic [ref=e219]: 已结束
+              - generic [ref=e221]: 今天03:15
+            - generic [ref=e222]:
+              - generic [ref=e223]:
+                - img [ref=e224]
+                - generic [ref=e226]:
+                  - generic [ref=e227]: 切尔西
+                  - text: 切尔西
+              - generic [ref=e228]:
+                - generic [ref=e230]: "2"
+                - generic [ref=e233]: "1"
+              - generic [ref=e234]:
+                - img [ref=e235]
+                - generic [ref=e237]:
+                  - generic [ref=e238]: 托特纳姆热刺
+                  - generic [ref=e239]:
+                    - generic:
+                      - generic [ref=e240]: 托特纳姆热刺
+                      - generic [ref=e241]: 托特纳姆热刺
+          - link "篮球直播节目 集锦,回放 今天07:30 王嘉琦 孙悦 泱泱 《早安Tip-Off》第196期：八年之后——哈登、骑士均再进分区决赛" [ref=e243] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259144
+            - generic [ref=e244]:
+              - generic [ref=e245]:
+                - generic [ref=e246]: 篮球直播节目
+                - img [ref=e247]
+                - generic [ref=e248]: 集锦,回放
+              - generic [ref=e249]:
+                - generic [ref=e250]: 今天07:30
+                - generic [ref=e251]: 王嘉琦 孙悦 泱泱
+            - generic [ref=e253]: 《早安Tip-Off》第196期：八年之后——哈登、骑士均再进分区决赛
+          - link "用券 NBA季后赛 集锦,回放 今天08:00 王嘉琦 孙悦 泱泱 骑士 骑士 104 115 尼克斯 尼克斯" [ref=e255] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100000:10042500301
+            - generic [ref=e256]:
+              - generic [ref=e257]:
+                - generic [ref=e258]: 用券
+                - generic [ref=e259]: NBA季后赛
+                - img [ref=e260]
+                - generic [ref=e261]: 集锦,回放
+              - generic [ref=e262]:
+                - generic [ref=e263]: 今天08:00
+                - generic [ref=e264]: 王嘉琦 孙悦 泱泱
+            - generic [ref=e265]:
+              - generic [ref=e266]:
+                - img [ref=e267]
+                - generic [ref=e269]:
+                  - generic [ref=e270]: 骑士
+                  - text: 骑士
+              - generic [ref=e271]:
+                - generic [ref=e273]: "104"
+                - generic [ref=e276]: "115"
+              - generic [ref=e277]:
+                - img [ref=e278]
+                - generic [ref=e280]:
+                  - generic [ref=e281]: 尼克斯
+                  - text: 尼克斯
+          - link "棒球 回放 今天09:00 中国棒球联赛平潭站：广东猎豹vs福建海鲨" [ref=e283] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259047
+            - generic [ref=e284]:
+              - generic [ref=e285]:
+                - generic [ref=e286]: 棒球
+                - img [ref=e287]
+                - generic [ref=e288]: 回放
+              - generic [ref=e290]: 今天09:00
+            - generic [ref=e292]: 中国棒球联赛平潭站：广东猎豹vs福建海鲨
+          - link "棒球 回放 今天09:00 中国棒球联赛平潭站：山东蓝鲸vs江苏钜马" [ref=e294] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259048
+            - generic [ref=e295]:
+              - generic [ref=e296]:
+                - generic [ref=e297]: 棒球
+                - img [ref=e298]
+                - generic [ref=e299]: 回放
+              - generic [ref=e301]: 今天09:00
+            - generic [ref=e303]: 中国棒球联赛平潭站：山东蓝鲸vs江苏钜马
+          - link "CHBL全国赛5-8名排位赛 集锦,回放 今天09:00 石家庄二中 石家庄二中 86 78 日照一中 日照一中" [ref=e305] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100080:3387666
+            - generic [ref=e306]:
+              - generic [ref=e307]:
+                - generic [ref=e308]: CHBL全国赛5-8名排位赛
+                - img [ref=e309]
+                - generic [ref=e310]: 集锦,回放
+              - generic [ref=e312]: 今天09:00
+            - generic [ref=e313]:
+              - generic [ref=e314]:
+                - img [ref=e315]
+                - generic [ref=e317]:
+                  - generic [ref=e318]: 石家庄二中
+                  - text: 石家庄二中
+              - generic [ref=e319]:
+                - generic [ref=e321]: "86"
+                - generic [ref=e324]: "78"
+              - generic [ref=e325]:
+                - img [ref=e326]
+                - generic [ref=e328]:
+                  - generic [ref=e329]: 日照一中
+                  - text: 日照一中
+          - link "CHBL全国赛1-4名排位赛 集锦,回放 今天09:00 济源一中 济源一中 69 68 雅礼中学 雅礼中学" [ref=e331] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100080:3387667
+            - generic [ref=e332]:
+              - generic [ref=e333]:
+                - generic [ref=e334]: CHBL全国赛1-4名排位赛
+                - img [ref=e335]
+                - generic [ref=e336]: 集锦,回放
+              - generic [ref=e338]: 今天09:00
+            - generic [ref=e339]:
+              - generic [ref=e340]:
+                - img [ref=e341]
+                - generic [ref=e343]:
+                  - generic [ref=e344]: 济源一中
+                  - text: 济源一中
+              - generic [ref=e345]:
+                - generic [ref=e347]: "69"
+                - generic [ref=e350]: "68"
+              - generic [ref=e351]:
+                - img [ref=e352]
+                - generic [ref=e354]:
+                  - generic [ref=e355]: 雅礼中学
+                  - text: 雅礼中学
+          - link "用券 WNBA常规赛 集锦,回放 今天10:00 多伦多节奏 多伦多节奏 98 90 菲尼克斯水星 菲尼克斯水星 菲尼克斯水星" [ref=e357] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100020:11022600031
+            - generic [ref=e358]:
+              - generic [ref=e359]:
+                - generic [ref=e360]: 用券
+                - generic [ref=e361]: WNBA常规赛
+                - img [ref=e362]
+                - generic [ref=e363]: 集锦,回放
+              - generic [ref=e365]: 今天10:00
+            - generic [ref=e366]:
+              - generic [ref=e367]:
+                - img [ref=e368]
+                - generic [ref=e370]:
+                  - generic [ref=e371]: 多伦多节奏
+                  - text: 多伦多节奏
+              - generic [ref=e372]:
+                - generic [ref=e374]: "98"
+                - generic [ref=e377]: "90"
+              - generic [ref=e378]:
+                - img [ref=e379]
+                - generic [ref=e381]:
+                  - generic [ref=e382]: 菲尼克斯水星
+                  - generic [ref=e383]:
+                    - generic:
+                      - generic [ref=e384]: 菲尼克斯水星
+                      - generic [ref=e385]: 菲尼克斯水星
+          - link "VIP NBA发布会 回放 今天10:50 骑士vs尼克斯赛后新闻发布会" [ref=e387] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259162
+            - generic [ref=e388]:
+              - generic [ref=e389]:
+                - generic [ref=e390]: VIP
+                - generic [ref=e391]: NBA发布会
+                - img [ref=e392]
+                - generic [ref=e393]: 回放
+              - generic [ref=e395]: 今天10:50
+            - generic [ref=e397]: 骑士vs尼克斯赛后新闻发布会
+          - link "CHBL全国赛5-8名排位赛 集锦,回放 今天11:00 重庆南开中学 重庆南开中学 重庆南开中学 102 94 西安铁一中陆港中学 西安铁一中陆港中学 西安铁一中陆港中学" [ref=e399] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100080:3387668
+            - generic [ref=e400]:
+              - generic [ref=e401]:
+                - generic [ref=e402]: CHBL全国赛5-8名排位赛
+                - img [ref=e403]
+                - generic [ref=e404]: 集锦,回放
+              - generic [ref=e406]: 今天11:00
+            - generic [ref=e407]:
+              - generic [ref=e408]:
+                - img [ref=e409]
+                - generic [ref=e411]:
+                  - generic [ref=e412]: 重庆南开中学
+                  - generic [ref=e413]:
+                    - generic:
+                      - generic [ref=e414]: 重庆南开中学
+                      - generic [ref=e415]: 重庆南开中学
+              - generic [ref=e416]:
+                - generic [ref=e418]: "102"
+                - generic [ref=e421]: "94"
+              - generic [ref=e422]:
+                - img [ref=e423]
+                - generic [ref=e425]:
+                  - generic [ref=e426]: 西安铁一中陆港中学
+                  - generic [ref=e427]:
+                    - generic:
+                      - generic [ref=e428]: 西安铁一中陆港中学
+                      - generic [ref=e429]: 西安铁一中陆港中学
+          - link "CHBL全国赛1-4名排位赛 集锦,回放 今天11:00 清华附中 清华附中 62 76 东北师大附中 东北师大附中 东北师大附中" [ref=e431] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100080:3387669
+            - generic [ref=e432]:
+              - generic [ref=e433]:
+                - generic [ref=e434]: CHBL全国赛1-4名排位赛
+                - img [ref=e435]
+                - generic [ref=e436]: 集锦,回放
+              - generic [ref=e438]: 今天11:00
+            - generic [ref=e439]:
+              - generic [ref=e440]:
+                - img [ref=e441]
+                - generic [ref=e443]:
+                  - generic [ref=e444]: 清华附中
+                  - text: 清华附中
+              - generic [ref=e445]:
+                - generic [ref=e447]: "62"
+                - generic [ref=e450]: "76"
+              - generic [ref=e451]:
+                - img [ref=e452]
+                - generic [ref=e454]:
+                  - generic [ref=e455]: 东北师大附中
+                  - generic [ref=e456]:
+                    - generic:
+                      - generic [ref=e457]: 东北师大附中
+                      - generic [ref=e458]: 东北师大附中
+          - link "棒球 回放 今天14:00 中国棒球联赛平潭站：上海华信vs天津雄狮" [ref=e460] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259049
+            - generic [ref=e461]:
+              - generic [ref=e462]:
+                - generic [ref=e463]: 棒球
+                - img [ref=e464]
+                - generic [ref=e465]: 回放
+              - generic [ref=e467]: 今天14:00
+            - generic [ref=e469]: 中国棒球联赛平潭站：上海华信vs天津雄狮
+          - link "棒球 回放 今天14:00 中国棒球联赛平潭站：四川蛟龙vs北京猛虎" [ref=e471] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259050
+            - generic [ref=e472]:
+              - generic [ref=e473]:
+                - generic [ref=e474]: 棒球
+                - img [ref=e475]
+                - generic [ref=e476]: 回放
+              - generic [ref=e478]: 今天14:00
+            - generic [ref=e480]: 中国棒球联赛平潭站：四川蛟龙vs北京猛虎
+          - link "CHBL全国赛5-8名排位赛 集锦,回放 今天14:30 吉林省实验 吉林省实验 73 63 重庆巴蜀常春藤 重庆巴蜀常春藤 重庆巴蜀常春藤" [ref=e482] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100080:3387670
+            - generic [ref=e483]:
+              - generic [ref=e484]:
+                - generic [ref=e485]: CHBL全国赛5-8名排位赛
+                - img [ref=e486]
+                - generic [ref=e487]: 集锦,回放
+              - generic [ref=e489]: 今天14:30
+            - generic [ref=e490]:
+              - generic [ref=e491]:
+                - img [ref=e492]
+                - generic [ref=e494]:
+                  - generic [ref=e495]: 吉林省实验
+                  - text: 吉林省实验
+              - generic [ref=e496]:
+                - generic [ref=e498]: "73"
+                - generic [ref=e501]: "63"
+              - generic [ref=e502]:
+                - img [ref=e503]
+                - generic [ref=e505]:
+                  - generic [ref=e506]: 重庆巴蜀常春藤
+                  - generic [ref=e507]:
+                    - generic:
+                      - generic [ref=e508]: 重庆巴蜀常春藤
+                      - generic [ref=e509]: 重庆巴蜀常春藤
+          - link "CHBL全国赛1-4名排位赛 集锦,回放 今天14:30 回浦中学 回浦中学 87 72 首师大附中 首师大附中" [ref=e511] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100080:3387671
+            - generic [ref=e512]:
+              - generic [ref=e513]:
+                - generic [ref=e514]: CHBL全国赛1-4名排位赛
+                - img [ref=e515]
+                - generic [ref=e516]: 集锦,回放
+              - generic [ref=e518]: 今天14:30
+            - generic [ref=e519]:
+              - generic [ref=e520]:
+                - img [ref=e521]
+                - generic [ref=e523]:
+                  - generic [ref=e524]: 回浦中学
+                  - text: 回浦中学
+              - generic [ref=e525]:
+                - generic [ref=e527]: "87"
+                - generic [ref=e530]: "72"
+              - generic [ref=e531]:
+                - img [ref=e532]
+                - generic [ref=e534]:
+                  - generic [ref=e535]: 首师大附中
+                  - text: 首师大附中
+          - link "VIP NBA经典赛 已结束 今天16:00 NBA季后赛精彩回顾：骑士vs尼克斯" [ref=e537] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259180
+            - generic [ref=e538]:
+              - generic [ref=e539]:
+                - generic [ref=e540]: VIP
+                - generic [ref=e541]: NBA经典赛
+                - generic [ref=e542]: 已结束
+              - generic [ref=e544]: 今天16:00
+            - generic [ref=e546]: NBA季后赛精彩回顾：骑士vs尼克斯
+          - link "法网女单资格赛第二轮 集锦,回放 今天16:05 帕帕米哈伊尔 帕帕米哈伊尔 帕帕米哈伊尔 0 2 郭涵煜 郭涵煜" [ref=e548] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100308:106880
+            - generic [ref=e549]:
+              - generic [ref=e550]:
+                - generic [ref=e551]: 法网女单资格赛第二轮
+                - img [ref=e552]
+                - generic [ref=e553]: 集锦,回放
+              - generic [ref=e555]: 今天16:05
+            - generic [ref=e556]:
+              - generic [ref=e557]:
+                - img [ref=e558]
+                - generic [ref=e560]:
+                  - generic [ref=e561]: 帕帕米哈伊尔
+                  - generic [ref=e562]:
+                    - generic:
+                      - generic [ref=e563]: 帕帕米哈伊尔
+                      - generic [ref=e564]: 帕帕米哈伊尔
+              - generic [ref=e565]:
+                - generic [ref=e567]: "0"
+                - generic [ref=e570]: "2"
+              - generic [ref=e571]:
+                - img [ref=e572]
+                - generic [ref=e574]:
+                  - generic [ref=e575]: 郭涵煜
+                  - text: 郭涵煜
+          - link "CHBL全国赛5-8名排位赛 集锦,回放 今天16:30 广东实验 广东实验 107 80 深圳二实验 深圳二实验" [ref=e577] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100080:3387672
+            - generic [ref=e578]:
+              - generic [ref=e579]:
+                - generic [ref=e580]: CHBL全国赛5-8名排位赛
+                - img [ref=e581]
+                - generic [ref=e582]: 集锦,回放
+              - generic [ref=e584]: 今天16:30
+            - generic [ref=e585]:
+              - generic [ref=e586]:
+                - img [ref=e587]
+                - generic [ref=e589]:
+                  - generic [ref=e590]: 广东实验
+                  - text: 广东实验
+              - generic [ref=e591]:
+                - generic [ref=e593]: "107"
+                - generic [ref=e596]: "80"
+              - generic [ref=e597]:
+                - img [ref=e598]
+                - generic [ref=e600]:
+                  - generic [ref=e601]: 深圳二实验
+                  - text: 深圳二实验
+          - link "CHBL全国赛1-4名排位赛 集锦,回放 今天16:30 临平二高 临平二高 54 67 清华附中 清华附中" [ref=e603] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100080:3387673
+            - generic [ref=e604]:
+              - generic [ref=e605]:
+                - generic [ref=e606]: CHBL全国赛1-4名排位赛
+                - img [ref=e607]
+                - generic [ref=e608]: 集锦,回放
+              - generic [ref=e610]: 今天16:30
+            - generic [ref=e611]:
+              - generic [ref=e612]:
+                - img [ref=e613]
+                - generic [ref=e615]:
+                  - generic [ref=e616]: 临平二高
+                  - text: 临平二高
+              - generic [ref=e617]:
+                - generic [ref=e619]: "54"
+                - generic [ref=e622]: "67"
+              - generic [ref=e623]:
+                - img [ref=e624]
+                - generic [ref=e626]:
+                  - generic [ref=e627]: 清华附中
+                  - text: 清华附中
+          - link "穿越火线CFML夏季赛常规赛第五轮 已结束 今天17:35 LGD LGD 0 2 KZ.斗鱼 KZ.斗鱼" [ref=e629] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100720:1777363335
+            - generic [ref=e630]:
+              - generic [ref=e631]:
+                - generic [ref=e632]: 穿越火线CFML夏季赛常规赛第五轮
+                - generic [ref=e633]: 已结束
+              - generic [ref=e635]: 今天17:35
+            - generic [ref=e636]:
+              - generic [ref=e637]:
+                - img [ref=e638]
+                - generic [ref=e640]:
+                  - generic [ref=e641]: LGD
+                  - text: LGD
+              - generic [ref=e642]:
+                - generic [ref=e644]: "0"
+                - generic [ref=e647]: "2"
+              - generic [ref=e648]:
+                - img [ref=e649]
+                - generic [ref=e651]:
+                  - generic [ref=e652]: KZ.斗鱼
+                  - text: KZ.斗鱼
+          - link "法网资格赛 进行中 今天16:00 法网资格赛 第3日 苏珊·朗格伦球场：正直播塞缪尔 VS 戈芬" [ref=e654] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259104
+            - generic [ref=e655]:
+              - generic [ref=e656]:
+                - generic [ref=e657]: 法网资格赛
+                - img [ref=e658]
+                - generic [ref=e659]: 进行中
+              - generic [ref=e661]: 今天16:00
+            - generic [ref=e663]: 法网资格赛 第3日 苏珊·朗格伦球场：正直播塞缪尔 VS 戈芬
+          - link "SVIP 法网资格赛 进行中 今天16:00 法网资格赛 第3日 14号球场：正直播赫伦查科娃 VS 安德莱斯库" [ref=e665] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259105
+            - generic [ref=e666]:
+              - generic [ref=e667]:
+                - generic [ref=e668]: SVIP
+                - generic [ref=e669]: 法网资格赛
+                - img [ref=e670]
+                - generic [ref=e671]: 进行中
+              - generic [ref=e673]: 今天16:00
+            - generic [ref=e675]: 法网资格赛 第3日 14号球场：正直播赫伦查科娃 VS 安德莱斯库
+          - link "SVIP 法网资格赛 进行中 今天16:00 法网资格赛 第3日 7号球场：即将直播里贝拉 VS 普利斯科娃" [ref=e677] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259106
+            - generic [ref=e678]:
+              - generic [ref=e679]:
+                - generic [ref=e680]: SVIP
+                - generic [ref=e681]: 法网资格赛
+                - img [ref=e682]
+                - generic [ref=e683]: 进行中
+              - generic [ref=e685]: 今天16:00
+            - generic [ref=e687]: 法网资格赛 第3日 7号球场：即将直播里贝拉 VS 普利斯科娃
+          - link "SVIP 法网资格赛 进行中 今天16:00 法网资格赛 第3日 6号球场：正直播卡尼亚斯 VS 诺伊迈尔" [ref=e689] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259107
+            - generic [ref=e690]:
+              - generic [ref=e691]:
+                - generic [ref=e692]: SVIP
+                - generic [ref=e693]: 法网资格赛
+                - img [ref=e694]
+                - generic [ref=e695]: 进行中
+              - generic [ref=e697]: 今天16:00
+            - generic [ref=e699]: 法网资格赛 第3日 6号球场：正直播卡尼亚斯 VS 诺伊迈尔
+          - link "SVIP 法网资格赛 进行中 今天16:00 法网资格赛 第3日 2号球场：正直播里埃拉 VS 蒙哥马利" [ref=e701] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259108
+            - generic [ref=e702]:
+              - generic [ref=e703]:
+                - generic [ref=e704]: SVIP
+                - generic [ref=e705]: 法网资格赛
+                - img [ref=e706]
+                - generic [ref=e707]: 进行中
+              - generic [ref=e709]: 今天16:00
+            - generic [ref=e711]: 法网资格赛 第3日 2号球场：正直播里埃拉 VS 蒙哥马利
+          - link "SVIP 法网资格赛 进行中 今天16:00 法网资格赛 第3日 3号球场：即将直播海德 VS 罗迪奥诺夫" [ref=e713] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259109
+            - generic [ref=e714]:
+              - generic [ref=e715]:
+                - generic [ref=e716]: SVIP
+                - generic [ref=e717]: 法网资格赛
+                - img [ref=e718]
+                - generic [ref=e719]: 进行中
+              - generic [ref=e721]: 今天16:00
+            - generic [ref=e723]: 法网资格赛 第3日 3号球场：即将直播海德 VS 罗迪奥诺夫
+          - link "SVIP 法网资格赛 进行中 今天16:00 法网资格赛 第3日 4号球场：正直播科尔涅娃 VS 奥尔滕齐" [ref=e725] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259110
+            - generic [ref=e726]:
+              - generic [ref=e727]:
+                - generic [ref=e728]: SVIP
+                - generic [ref=e729]: 法网资格赛
+                - img [ref=e730]
+                - generic [ref=e731]: 进行中
+              - generic [ref=e733]: 今天16:00
+            - generic [ref=e735]: 法网资格赛 第3日 4号球场：正直播科尔涅娃 VS 奥尔滕齐
+          - link "SVIP 法网资格赛 进行中 今天16:00 法网资格赛 第3日 5号球场：正直播迪亚斯 VS 加拉尔诺" [ref=e737] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259111
+            - generic [ref=e738]:
+              - generic [ref=e739]:
+                - generic [ref=e740]: SVIP
+                - generic [ref=e741]: 法网资格赛
+                - img [ref=e742]
+                - generic [ref=e743]: 进行中
+              - generic [ref=e745]: 今天16:00
+            - generic [ref=e747]: 法网资格赛 第3日 5号球场：正直播迪亚斯 VS 加拉尔诺
+          - link "SVIP 法网资格赛 进行中 今天16:00 法网资格赛 第3日 8号球场：正直播谢里芙 VS 特雷维桑" [ref=e749] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259112
+            - generic [ref=e750]:
+              - generic [ref=e751]:
+                - generic [ref=e752]: SVIP
+                - generic [ref=e753]: 法网资格赛
+                - img [ref=e754]
+                - generic [ref=e755]: 进行中
+              - generic [ref=e757]: 今天16:00
+            - generic [ref=e759]: 法网资格赛 第3日 8号球场：正直播谢里芙 VS 特雷维桑
+          - link "SVIP 法网资格赛 进行中 今天16:00 法网资格赛 第3日 9号球场：正直播格林卡 VS 普拉多·安杰洛" [ref=e761] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259113
+            - generic [ref=e762]:
+              - generic [ref=e763]:
+                - generic [ref=e764]: SVIP
+                - generic [ref=e765]: 法网资格赛
+                - img [ref=e766]
+                - generic [ref=e767]: 进行中
+              - generic [ref=e769]: 今天16:00
+            - generic [ref=e771]: 法网资格赛 第3日 9号球场：正直播格林卡 VS 普拉多·安杰洛
+          - link "SVIP 法网资格赛 进行中 今天16:00 法网资格赛 第3日 10号球场：正直播斯托亚娜 VS 若热" [ref=e773] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259114
+            - generic [ref=e774]:
+              - generic [ref=e775]:
+                - generic [ref=e776]: SVIP
+                - generic [ref=e777]: 法网资格赛
+                - img [ref=e778]
+                - generic [ref=e779]: 进行中
+              - generic [ref=e781]: 今天16:00
+            - generic [ref=e783]: 法网资格赛 第3日 10号球场：正直播斯托亚娜 VS 若热
+          - link "SVIP 法网资格赛 进行中 今天16:00 法网资格赛 第3日 11号球场：正直播科斯托维奇 VS 克韦多" [ref=e785] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259115
+            - generic [ref=e786]:
+              - generic [ref=e787]:
+                - generic [ref=e788]: SVIP
+                - generic [ref=e789]: 法网资格赛
+                - img [ref=e790]
+                - generic [ref=e791]: 进行中
+              - generic [ref=e793]: 今天16:00
+            - generic [ref=e795]: 法网资格赛 第3日 11号球场：正直播科斯托维奇 VS 克韦多
+          - link "SVIP 法网资格赛 进行中 今天16:00 法网资格赛 第3日 12号球场：即将直播克鲁格 VS 乔万尼尼" [ref=e797] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259116
+            - generic [ref=e798]:
+              - generic [ref=e799]:
+                - generic [ref=e800]: SVIP
+                - generic [ref=e801]: 法网资格赛
+                - img [ref=e802]
+                - generic [ref=e803]: 进行中
+              - generic [ref=e805]: 今天16:00
+            - generic [ref=e807]: 法网资格赛 第3日 12号球场：即将直播克鲁格 VS 乔万尼尼
+          - link "SVIP 法网资格赛 进行中 今天16:00 法网资格赛 第3日 13号球场：正直播尤万 VS 雷亚雷斯" [ref=e809] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259117
+            - generic [ref=e810]:
+              - generic [ref=e811]:
+                - generic [ref=e812]: SVIP
+                - generic [ref=e813]: 法网资格赛
+                - img [ref=e814]
+                - generic [ref=e815]: 进行中
+              - generic [ref=e817]: 今天16:00
+            - generic [ref=e819]: 法网资格赛 第3日 13号球场：正直播尤万 VS 雷亚雷斯
+          - link "2026火影忍者手游春季赛 进行中 今天16:00 2026火影手游春季赛 无差别资格赛Day1" [ref=e821] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259290
+            - generic [ref=e822]:
+              - generic [ref=e823]:
+                - generic [ref=e824]: 2026火影忍者手游春季赛
+                - img [ref=e825]
+                - generic [ref=e826]: 进行中
+              - generic [ref=e828]: 今天16:00
+            - generic [ref=e830]: 2026火影手游春季赛 无差别资格赛Day1
+          - link "SVIP WTA500斯特拉斯堡站 进行中 今天16:30 WTA500斯特拉斯堡站 第4日：正直播张帅 VS 帕里" [ref=e832] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259016
+            - generic [ref=e833]:
+              - generic [ref=e834]:
+                - generic [ref=e835]: SVIP
+                - generic [ref=e836]: WTA500斯特拉斯堡站
+                - img [ref=e837]
+                - generic [ref=e838]: 进行中
+              - generic [ref=e840]: 今天16:30
+            - generic [ref=e842]: WTA500斯特拉斯堡站 第4日：正直播张帅 VS 帕里
+          - link "VIP NBA经典赛 进行中 今天18:00 NBA季后赛精彩回顾：马刺vs雷霆" [ref=e844] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259179
+            - generic [ref=e845]:
+              - generic [ref=e846]:
+                - generic [ref=e847]: VIP
+                - generic [ref=e848]: NBA经典赛
+                - img [ref=e849]
+                - generic [ref=e850]: 进行中
+              - generic [ref=e852]: 今天18:00
+            - generic [ref=e854]: NBA季后赛精彩回顾：马刺vs雷霆
+          - link "穿越火线CFPL夏季赛常规赛第1轮 第1局 今天19:00 TLG TLG 1 0 eStar eStar" [ref=e856] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100729:1778571158
+            - generic [ref=e857]:
+              - generic [ref=e858]:
+                - generic [ref=e859]: 穿越火线CFPL夏季赛常规赛第1轮
+                - img [ref=e860]
+                - generic [ref=e861]: 第1局
+              - generic [ref=e863]: 今天19:00
+            - generic [ref=e864]:
+              - generic [ref=e865]:
+                - img [ref=e866]
+                - generic [ref=e868]:
+                  - generic [ref=e869]: TLG
+                  - text: TLG
+              - generic [ref=e870]:
+                - generic [ref=e872]: "1"
+                - generic [ref=e875]: "0"
+              - generic [ref=e876]:
+                - img [ref=e877]
+                - generic [ref=e879]:
+                  - generic [ref=e880]: eStar
+                  - text: eStar
+          - link "中超第13轮 中场 今天19:00 辽宁铁人 辽宁铁人 1 0 青岛海牛 青岛海牛" [ref=e882] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=208:31075535
+            - generic [ref=e883]:
+              - generic [ref=e884]:
+                - generic [ref=e885]: 中超第13轮
+                - img [ref=e886]
+                - generic [ref=e887]: 中场
+              - generic [ref=e889]: 今天19:00
+            - generic [ref=e890]:
+              - generic [ref=e891]:
+                - img [ref=e892]
+                - generic [ref=e894]:
+                  - generic [ref=e895]: 辽宁铁人
+                  - text: 辽宁铁人
+              - generic [ref=e896]:
+                - generic [ref=e898]: "1"
+                - generic [ref=e901]: "0"
+              - generic [ref=e902]:
+                - img [ref=e903]
+                - generic [ref=e905]:
+                  - generic [ref=e906]: 青岛海牛
+                  - text: 青岛海牛
+          - link "穿越火线CFML夏季赛常规赛第五轮 第1局 今天19:30 XROCK.快手 XROCK.快手 XROCK.快手 1 0 TLG TLG" [ref=e908] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100720:1777363354
+            - generic [ref=e909]:
+              - generic [ref=e910]:
+                - generic [ref=e911]: 穿越火线CFML夏季赛常规赛第五轮
+                - img [ref=e912]
+                - generic [ref=e913]: 第1局
+              - generic [ref=e915]: 今天19:30
+            - generic [ref=e916]:
+              - generic [ref=e917]:
+                - img [ref=e918]
+                - generic [ref=e920]:
+                  - generic [ref=e921]: XROCK.快手
+                  - generic [ref=e922]:
+                    - generic:
+                      - generic [ref=e923]: XROCK.快手
+                      - generic [ref=e924]: XROCK.快手
+              - generic [ref=e925]:
+                - generic [ref=e927]: "1"
+                - generic [ref=e930]: "0"
+              - generic [ref=e931]:
+                - img [ref=e932]
+                - generic [ref=e934]:
+                  - generic [ref=e935]: TLG
+                  - text: TLG
+          - link "CBA季后赛 第2节 08:46 今天19:35 北京北汽 北京北汽 17 30 上海久事 上海久事" [ref=e937] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100008:100109759
+            - generic [ref=e938]:
+              - generic [ref=e939]:
+                - generic [ref=e940]: CBA季后赛
+                - img [ref=e941]
+                - generic [ref=e942]: 第2节 08:46
+              - generic [ref=e944]: 今天19:35
+            - generic [ref=e945]:
+              - generic [ref=e946]:
+                - img [ref=e947]
+                - generic [ref=e949]:
+                  - generic [ref=e950]: 北京北汽
+                  - text: 北京北汽
+              - generic [ref=e951]:
+                - generic [ref=e953]: "17"
+                - generic [ref=e956]: "30"
+              - generic [ref=e957]:
+                - img [ref=e958]
+                - generic [ref=e960]:
+                  - generic [ref=e961]: 上海久事
+                  - text: 上海久事
+          - link "中超第13轮 上半场 23' 今天19:35 上海申花 上海申花 1 0 武汉三镇 武汉三镇" [ref=e963] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=208:31075534
+            - generic [ref=e964]:
+              - generic [ref=e965]:
+                - generic [ref=e966]: 中超第13轮
+                - img [ref=e967]
+                - generic [ref=e968]: 上半场 23'
+              - generic [ref=e970]: 今天19:35
+            - generic [ref=e971]:
+              - generic [ref=e972]:
+                - img [ref=e973]
+                - generic [ref=e975]:
+                  - generic [ref=e976]: 上海申花
+                  - text: 上海申花
+              - generic [ref=e977]:
+                - generic [ref=e979]: "1"
+                - generic [ref=e982]: "0"
+              - generic [ref=e983]:
+                - img [ref=e984]
+                - generic [ref=e986]:
+                  - generic [ref=e987]: 武汉三镇
+                  - text: 武汉三镇
+          - link "BWF马来西亚大师赛女单1/16决赛 第1局 今天19:50 陈雨菲 陈雨菲 0 0 张文玉 张文玉" [ref=e989] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100506:97713
+            - generic [ref=e990]:
+              - generic [ref=e991]:
+                - generic [ref=e992]: BWF马来西亚大师赛女单1/16决赛
+                - img [ref=e993]
+                - generic [ref=e994]: 第1局
+              - generic [ref=e996]: 今天19:50
+            - generic [ref=e997]:
+              - generic [ref=e998]:
+                - img [ref=e999]
+                - generic [ref=e1001]:
+                  - generic [ref=e1002]: 陈雨菲
+                  - text: 陈雨菲
+              - generic [ref=e1003]:
+                - generic [ref=e1005]: "0"
+                - generic [ref=e1008]: "0"
+              - generic [ref=e1009]:
+                - img [ref=e1010]
+                - generic [ref=e1012]:
+                  - generic [ref=e1013]: 张文玉
+                  - text: 张文玉
+          - link "中超第13轮 未开始 今天20:00 浙江队 浙江队 0 0 山东泰山 山东泰山" [ref=e1015] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=208:31075532
+            - generic [ref=e1016]:
+              - generic [ref=e1017]:
+                - generic [ref=e1018]: 中超第13轮
+                - img [ref=e1019]
+                - generic [ref=e1020]: 未开始
+              - generic [ref=e1022]: 今天20:00
+            - generic [ref=e1023]:
+              - generic [ref=e1024]:
+                - img [ref=e1025]
+                - generic [ref=e1027]:
+                  - generic [ref=e1028]: 浙江队
+                  - text: 浙江队
+              - generic [ref=e1029]:
+                - generic [ref=e1031]: "0"
+                - generic [ref=e1034]: "0"
+              - generic [ref=e1035]:
+                - img [ref=e1036]
+                - generic [ref=e1038]:
+                  - generic [ref=e1039]: 山东泰山
+                  - text: 山东泰山
+          - link "VIP NBA经典赛 视频直播 今天20:00 NBA季后赛精彩回顾：骑士vs尼克斯 预约" [ref=e1041] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259181
+            - generic [ref=e1042]:
+              - generic [ref=e1043]:
+                - generic [ref=e1044]: VIP
+                - generic [ref=e1045]: NBA经典赛
+                - generic [ref=e1046]: 视频直播
+              - generic [ref=e1048]: 今天20:00
+            - generic [ref=e1049]:
+              - generic [ref=e1050]: NBA季后赛精彩回顾：骑士vs尼克斯
+              - generic [ref=e1051]: 预约
+          - link "中超第13轮 图文直播 今天20:00 重庆铜梁龙 重庆铜梁龙 预约 云南玉昆 云南玉昆" [ref=e1053] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=208:31075533
+            - generic [ref=e1054]:
+              - generic [ref=e1055]:
+                - generic [ref=e1056]: 中超第13轮
+                - generic [ref=e1057]: 图文直播
+              - generic [ref=e1059]: 今天20:00
+            - generic [ref=e1060]:
+              - generic [ref=e1061]:
+                - img [ref=e1062]
+                - generic [ref=e1064]:
+                  - generic [ref=e1065]: 重庆铜梁龙
+                  - text: 重庆铜梁龙
+              - generic [ref=e1066]: 预约
+              - generic [ref=e1067]:
+                - img [ref=e1068]
+                - generic [ref=e1070]:
+                  - generic [ref=e1071]: 云南玉昆
+                  - text: 云南玉昆
+          - link "SVIP 法网女单资格赛第二轮 视频直播 今天20:30 邱超 亨特 亨特 预约 王曦雨 王曦雨" [ref=e1073] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100308:106849
+            - generic [ref=e1074]:
+              - generic [ref=e1075]:
+                - generic [ref=e1076]: SVIP
+                - generic [ref=e1077]: 法网女单资格赛第二轮
+                - generic [ref=e1078]: 视频直播
+              - generic [ref=e1079]:
+                - generic [ref=e1080]: 今天20:30
+                - generic [ref=e1081]: 邱超
+            - generic [ref=e1082]:
+              - generic [ref=e1083]:
+                - img [ref=e1084]
+                - generic [ref=e1086]:
+                  - generic [ref=e1087]: 亨特
+                  - text: 亨特
+              - generic [ref=e1088]: 预约
+              - generic [ref=e1089]:
+                - img [ref=e1090]
+                - generic [ref=e1092]:
+                  - generic [ref=e1093]: 王曦雨
+                  - text: 王曦雨
+          - link "穿越火线CFPL夏季赛常规赛第1轮 视频直播 今天21:00 Q9 Q9 预约 XROCK.斗鱼 XROCK.斗鱼 XROCK.斗鱼" [ref=e1095] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100729:1778571172
+            - generic [ref=e1096]:
+              - generic [ref=e1097]:
+                - generic [ref=e1098]: 穿越火线CFPL夏季赛常规赛第1轮
+                - generic [ref=e1099]: 视频直播
+              - generic [ref=e1101]: 今天21:00
+            - generic [ref=e1102]:
+              - generic [ref=e1103]:
+                - img [ref=e1104]
+                - generic [ref=e1106]:
+                  - generic [ref=e1107]: Q9
+                  - text: Q9
+              - generic [ref=e1108]: 预约
+              - generic [ref=e1109]:
+                - img [ref=e1110]
+                - generic [ref=e1112]:
+                  - generic [ref=e1113]: XROCK.斗鱼
+                  - generic [ref=e1114]:
+                    - generic:
+                      - generic [ref=e1115]: XROCK.斗鱼
+                      - generic [ref=e1116]: XROCK.斗鱼
+          - link "用券 WNBA常规赛 视频直播 明天07:00 波特兰火焰 波特兰火焰 预约 印第安纳狂热 印第安纳狂热 印第安纳狂热" [ref=e1118] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100020:11022600032
+            - generic [ref=e1119]:
+              - generic [ref=e1120]:
+                - generic [ref=e1121]: 用券
+                - generic [ref=e1122]: WNBA常规赛
+                - generic [ref=e1123]: 视频直播
+              - generic [ref=e1125]: 明天07:00
+            - generic [ref=e1126]:
+              - generic [ref=e1127]:
+                - img [ref=e1128]
+                - generic [ref=e1130]:
+                  - generic [ref=e1131]: 波特兰火焰
+                  - text: 波特兰火焰
+              - generic [ref=e1132]: 预约
+              - generic [ref=e1133]:
+                - img [ref=e1134]
+                - generic [ref=e1136]:
+                  - generic [ref=e1137]: 印第安纳狂热
+                  - generic [ref=e1138]:
+                    - generic:
+                      - generic [ref=e1139]: 印第安纳狂热
+                      - generic [ref=e1140]: 印第安纳狂热
+          - link "篮球直播节目 视频直播 明天08:00 王兆丰 杨毅 果果 《早安Tip-Off》第197期：文班亚马用一场41+24，把西决变成“时代交接现场” 预约" [ref=e1142] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259145
+            - generic [ref=e1143]:
+              - generic [ref=e1144]:
+                - generic [ref=e1145]: 篮球直播节目
+                - generic [ref=e1146]: 视频直播
+              - generic [ref=e1147]:
+                - generic [ref=e1148]: 明天08:00
+                - generic [ref=e1149]: 王兆丰 杨毅 果果
+            - generic [ref=e1150]:
+              - generic [ref=e1151]: 《早安Tip-Off》第197期：文班亚马用一场41+24，把西决变成“时代交接现场”
+              - generic [ref=e1152]: 预约
+          - link "NBA季后赛 视频直播 明天08:30 王兆丰 杨毅 果果 马刺 马刺 预约 雷霆 雷霆" [ref=e1154] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100000:10042500312
+            - generic [ref=e1155]:
+              - generic [ref=e1156]:
+                - generic [ref=e1157]: NBA季后赛
+                - generic [ref=e1158]: 视频直播
+              - generic [ref=e1159]:
+                - generic [ref=e1160]: 明天08:30
+                - generic [ref=e1161]: 王兆丰 杨毅 果果
+            - generic [ref=e1162]:
+              - generic [ref=e1163]:
+                - img [ref=e1164]
+                - generic [ref=e1166]:
+                  - generic [ref=e1167]: 马刺
+                  - text: 马刺
+              - generic [ref=e1168]: 预约
+              - generic [ref=e1169]:
+                - img [ref=e1170]
+                - generic [ref=e1172]:
+                  - generic [ref=e1173]: 雷霆
+                  - text: 雷霆
+          - link "棒球 视频直播 明天09:00 中国棒球联赛平潭站：福建海鲨vs天津雄狮 预约" [ref=e1175] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259051
+            - generic [ref=e1176]:
+              - generic [ref=e1177]:
+                - generic [ref=e1178]: 棒球
+                - generic [ref=e1179]: 视频直播
+              - generic [ref=e1181]: 明天09:00
+            - generic [ref=e1182]:
+              - generic [ref=e1183]: 中国棒球联赛平潭站：福建海鲨vs天津雄狮
+              - generic [ref=e1184]: 预约
+          - link "棒球 视频直播 明天09:00 中国棒球联赛平潭站：江苏钜马vs四川蛟龙 预约" [ref=e1186] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259052
+            - generic [ref=e1187]:
+              - generic [ref=e1188]:
+                - generic [ref=e1189]: 棒球
+                - generic [ref=e1190]: 视频直播
+              - generic [ref=e1192]: 明天09:00
+            - generic [ref=e1193]:
+              - generic [ref=e1194]: 中国棒球联赛平潭站：江苏钜马vs四川蛟龙
+              - generic [ref=e1195]: 预约
+          - link "用券 WNBA常规赛 视频直播 明天09:00 丁楠 达拉斯飞翼 达拉斯飞翼 预约 芝加哥天空 芝加哥天空" [ref=e1197] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100020:11022600033
+            - generic [ref=e1198]:
+              - generic [ref=e1199]:
+                - generic [ref=e1200]: 用券
+                - generic [ref=e1201]: WNBA常规赛
+                - generic [ref=e1202]: 视频直播
+              - generic [ref=e1203]:
+                - generic [ref=e1204]: 明天09:00
+                - generic [ref=e1205]: 丁楠
+            - generic [ref=e1206]:
+              - generic [ref=e1207]:
+                - img [ref=e1208]
+                - generic [ref=e1210]:
+                  - generic [ref=e1211]: 达拉斯飞翼
+                  - text: 达拉斯飞翼
+              - generic [ref=e1212]: 预约
+              - generic [ref=e1213]:
+                - img [ref=e1214]
+                - generic [ref=e1216]:
+                  - generic [ref=e1217]: 芝加哥天空
+                  - text: 芝加哥天空
+          - link "用券 WNBA常规赛 视频直播 明天10:00 康涅狄格阳光 康涅狄格阳光 康涅狄格阳光 预约 西雅图风暴 西雅图风暴" [ref=e1219] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100020:11022600034
+            - generic [ref=e1220]:
+              - generic [ref=e1221]:
+                - generic [ref=e1222]: 用券
+                - generic [ref=e1223]: WNBA常规赛
+                - generic [ref=e1224]: 视频直播
+              - generic [ref=e1226]: 明天10:00
+            - generic [ref=e1227]:
+              - generic [ref=e1228]:
+                - img [ref=e1229]
+                - generic [ref=e1231]:
+                  - generic [ref=e1232]: 康涅狄格阳光
+                  - generic [ref=e1233]:
+                    - generic:
+                      - generic [ref=e1234]: 康涅狄格阳光
+                      - generic [ref=e1235]: 康涅狄格阳光
+              - generic [ref=e1236]: 预约
+              - generic [ref=e1237]:
+                - img [ref=e1238]
+                - generic [ref=e1240]:
+                  - generic [ref=e1241]: 西雅图风暴
+                  - text: 西雅图风暴
+          - link "VIP NBA发布会 视频直播 明天11:20 马刺vs雷霆赛后新闻发布会 预约" [ref=e1243] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259153
+            - generic [ref=e1244]:
+              - generic [ref=e1245]:
+                - generic [ref=e1246]: VIP
+                - generic [ref=e1247]: NBA发布会
+                - generic [ref=e1248]: 视频直播
+              - generic [ref=e1250]: 明天11:20
+            - generic [ref=e1251]:
+              - generic [ref=e1252]: 马刺vs雷霆赛后新闻发布会
+              - generic [ref=e1253]: 预约
+          - link "篮球直播节目 视频直播 明天12:00 有球必应：NBA球员天赋GOAT是文班亚马吗？ 预约" [ref=e1255] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20258785
+            - generic [ref=e1256]:
+              - generic [ref=e1257]:
+                - generic [ref=e1258]: 篮球直播节目
+                - generic [ref=e1259]: 视频直播
+              - generic [ref=e1261]: 明天12:00
+            - generic [ref=e1262]:
+              - generic [ref=e1263]: 有球必应：NBA球员天赋GOAT是文班亚马吗？
+              - generic [ref=e1264]: 预约
+          - link "棒球 视频直播 明天14:00 中国棒球联赛平潭站：北京猛虎vs广东猎豹 预约" [ref=e1266] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259053
+            - generic [ref=e1267]:
+              - generic [ref=e1268]:
+                - generic [ref=e1269]: 棒球
+                - generic [ref=e1270]: 视频直播
+              - generic [ref=e1272]: 明天14:00
+            - generic [ref=e1273]:
+              - generic [ref=e1274]: 中国棒球联赛平潭站：北京猛虎vs广东猎豹
+              - generic [ref=e1275]: 预约
+          - link "棒球 视频直播 明天14:00 中国棒球联赛平潭站：上海华信vs山东蓝鲸 预约" [ref=e1277] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259054
+            - generic [ref=e1278]:
+              - generic [ref=e1279]:
+                - generic [ref=e1280]: 棒球
+                - generic [ref=e1281]: 视频直播
+              - generic [ref=e1283]: 明天14:00
+            - generic [ref=e1284]:
+              - generic [ref=e1285]: 中国棒球联赛平潭站：上海华信vs山东蓝鲸
+              - generic [ref=e1286]: 预约
+          - link "NBA经典赛 视频直播 明天14:00 NBA常规赛精彩回顾：马刺vs雷霆 预约" [ref=e1288] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259281
+            - generic [ref=e1289]:
+              - generic [ref=e1290]:
+                - generic [ref=e1291]: NBA经典赛
+                - generic [ref=e1292]: 视频直播
+              - generic [ref=e1294]: 明天14:00
+            - generic [ref=e1295]:
+              - generic [ref=e1296]: NBA常规赛精彩回顾：马刺vs雷霆
+              - generic [ref=e1297]: 预约
+          - link "VIP NBA经典赛 视频直播 明天16:00 NBA季后赛精彩回顾：马刺vs雷霆 预约" [ref=e1299] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259283
+            - generic [ref=e1300]:
+              - generic [ref=e1301]:
+                - generic [ref=e1302]: VIP
+                - generic [ref=e1303]: NBA经典赛
+                - generic [ref=e1304]: 视频直播
+              - generic [ref=e1306]: 明天16:00
+            - generic [ref=e1307]:
+              - generic [ref=e1308]: NBA季后赛精彩回顾：马刺vs雷霆
+              - generic [ref=e1309]: 预约
+          - link "2026火影忍者手游春季赛 视频直播 明天16:00 2026火影忍者手游春季赛 无差别资格赛Day2 预约" [ref=e1311] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259291
+            - generic [ref=e1312]:
+              - generic [ref=e1313]:
+                - generic [ref=e1314]: 2026火影忍者手游春季赛
+                - generic [ref=e1315]: 视频直播
+              - generic [ref=e1317]: 明天16:00
+            - generic [ref=e1318]:
+              - generic [ref=e1319]: 2026火影忍者手游春季赛 无差别资格赛Day2
+              - generic [ref=e1320]: 预约
+          - link "SVIP WTA500斯特拉斯堡站 视频直播 明天16:30 WTA500斯特拉斯堡站 1/4决赛：姆博科出战 预约" [ref=e1322] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259017
+            - generic [ref=e1323]:
+              - generic [ref=e1324]:
+                - generic [ref=e1325]: SVIP
+                - generic [ref=e1326]: WTA500斯特拉斯堡站
+                - generic [ref=e1327]: 视频直播
+              - generic [ref=e1329]: 明天16:30
+            - generic [ref=e1330]:
+              - generic [ref=e1331]: WTA500斯特拉斯堡站 1/4决赛：姆博科出战
+              - generic [ref=e1332]: 预约
+          - link "SVIP 法网资格赛 视频直播 明天17:00 法网资格赛 第4日 苏珊·朗格伦球场 预约" [ref=e1334] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259118
+            - generic [ref=e1335]:
+              - generic [ref=e1336]:
+                - generic [ref=e1337]: SVIP
+                - generic [ref=e1338]: 法网资格赛
+                - generic [ref=e1339]: 视频直播
+              - generic [ref=e1341]: 明天17:00
+            - generic [ref=e1342]:
+              - generic [ref=e1343]: 法网资格赛 第4日 苏珊·朗格伦球场
+              - generic [ref=e1344]: 预约
+          - link "SVIP 法网资格赛 视频直播 明天17:00 法网资格赛 第4日 14号球场 预约" [ref=e1346] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259119
+            - generic [ref=e1347]:
+              - generic [ref=e1348]:
+                - generic [ref=e1349]: SVIP
+                - generic [ref=e1350]: 法网资格赛
+                - generic [ref=e1351]: 视频直播
+              - generic [ref=e1353]: 明天17:00
+            - generic [ref=e1354]:
+              - generic [ref=e1355]: 法网资格赛 第4日 14号球场
+              - generic [ref=e1356]: 预约
+          - link "SVIP 法网资格赛 视频直播 明天17:00 法网资格赛 第4日 7号球场 预约" [ref=e1358] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259120
+            - generic [ref=e1359]:
+              - generic [ref=e1360]:
+                - generic [ref=e1361]: SVIP
+                - generic [ref=e1362]: 法网资格赛
+                - generic [ref=e1363]: 视频直播
+              - generic [ref=e1365]: 明天17:00
+            - generic [ref=e1366]:
+              - generic [ref=e1367]: 法网资格赛 第4日 7号球场
+              - generic [ref=e1368]: 预约
+          - link "SVIP 法网资格赛 视频直播 明天17:00 法网资格赛 第4日 6号球场 预约" [ref=e1370] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259121
+            - generic [ref=e1371]:
+              - generic [ref=e1372]:
+                - generic [ref=e1373]: SVIP
+                - generic [ref=e1374]: 法网资格赛
+                - generic [ref=e1375]: 视频直播
+              - generic [ref=e1377]: 明天17:00
+            - generic [ref=e1378]:
+              - generic [ref=e1379]: 法网资格赛 第4日 6号球场
+              - generic [ref=e1380]: 预约
+          - link "SVIP 法网资格赛 视频直播 明天17:00 法网资格赛 第4日 2号球场 预约" [ref=e1382] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259122
+            - generic [ref=e1383]:
+              - generic [ref=e1384]:
+                - generic [ref=e1385]: SVIP
+                - generic [ref=e1386]: 法网资格赛
+                - generic [ref=e1387]: 视频直播
+              - generic [ref=e1389]: 明天17:00
+            - generic [ref=e1390]:
+              - generic [ref=e1391]: 法网资格赛 第4日 2号球场
+              - generic [ref=e1392]: 预约
+          - link "SVIP 法网资格赛 视频直播 明天17:00 法网资格赛 第4日 3号球场 预约" [ref=e1394] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259123
+            - generic [ref=e1395]:
+              - generic [ref=e1396]:
+                - generic [ref=e1397]: SVIP
+                - generic [ref=e1398]: 法网资格赛
+                - generic [ref=e1399]: 视频直播
+              - generic [ref=e1401]: 明天17:00
+            - generic [ref=e1402]:
+              - generic [ref=e1403]: 法网资格赛 第4日 3号球场
+              - generic [ref=e1404]: 预约
+          - link "SVIP 法网资格赛 视频直播 明天17:00 法网资格赛 第4日 4号球场 预约" [ref=e1406] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259124
+            - generic [ref=e1407]:
+              - generic [ref=e1408]:
+                - generic [ref=e1409]: SVIP
+                - generic [ref=e1410]: 法网资格赛
+                - generic [ref=e1411]: 视频直播
+              - generic [ref=e1413]: 明天17:00
+            - generic [ref=e1414]:
+              - generic [ref=e1415]: 法网资格赛 第4日 4号球场
+              - generic [ref=e1416]: 预约
+          - link "法网资格赛 视频直播 明天17:00 法网资格赛 第4日 5号球场 预约" [ref=e1418] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259125
+            - generic [ref=e1419]:
+              - generic [ref=e1420]:
+                - generic [ref=e1421]: 法网资格赛
+                - generic [ref=e1422]: 视频直播
+              - generic [ref=e1424]: 明天17:00
+            - generic [ref=e1425]:
+              - generic [ref=e1426]: 法网资格赛 第4日 5号球场
+              - generic [ref=e1427]: 预约
+          - link "SVIP 法网资格赛 视频直播 明天17:00 法网资格赛 第4日 8号球场 预约" [ref=e1429] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259126
+            - generic [ref=e1430]:
+              - generic [ref=e1431]:
+                - generic [ref=e1432]: SVIP
+                - generic [ref=e1433]: 法网资格赛
+                - generic [ref=e1434]: 视频直播
+              - generic [ref=e1436]: 明天17:00
+            - generic [ref=e1437]:
+              - generic [ref=e1438]: 法网资格赛 第4日 8号球场
+              - generic [ref=e1439]: 预约
+          - link "法网资格赛 视频直播 明天17:00 法网资格赛 第4日 9号球场 预约" [ref=e1441] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259127
+            - generic [ref=e1442]:
+              - generic [ref=e1443]:
+                - generic [ref=e1444]: 法网资格赛
+                - generic [ref=e1445]: 视频直播
+              - generic [ref=e1447]: 明天17:00
+            - generic [ref=e1448]:
+              - generic [ref=e1449]: 法网资格赛 第4日 9号球场
+              - generic [ref=e1450]: 预约
+          - link "SVIP 法网资格赛 视频直播 明天17:00 法网资格赛 第4日 10号球场 预约" [ref=e1452] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259128
+            - generic [ref=e1453]:
+              - generic [ref=e1454]:
+                - generic [ref=e1455]: SVIP
+                - generic [ref=e1456]: 法网资格赛
+                - generic [ref=e1457]: 视频直播
+              - generic [ref=e1459]: 明天17:00
+            - generic [ref=e1460]:
+              - generic [ref=e1461]: 法网资格赛 第4日 10号球场
+              - generic [ref=e1462]: 预约
+          - link "SVIP 法网资格赛 视频直播 明天17:00 法网资格赛 第4日 11号球场 预约" [ref=e1464] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259129
+            - generic [ref=e1465]:
+              - generic [ref=e1466]:
+                - generic [ref=e1467]: SVIP
+                - generic [ref=e1468]: 法网资格赛
+                - generic [ref=e1469]: 视频直播
+              - generic [ref=e1471]: 明天17:00
+            - generic [ref=e1472]:
+              - generic [ref=e1473]: 法网资格赛 第4日 11号球场
+              - generic [ref=e1474]: 预约
+          - link "SVIP 法网资格赛 视频直播 明天17:00 法网资格赛 第4日 12号球场 预约" [ref=e1476] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259130
+            - generic [ref=e1477]:
+              - generic [ref=e1478]:
+                - generic [ref=e1479]: SVIP
+                - generic [ref=e1480]: 法网资格赛
+                - generic [ref=e1481]: 视频直播
+              - generic [ref=e1483]: 明天17:00
+            - generic [ref=e1484]:
+              - generic [ref=e1485]: 法网资格赛 第4日 12号球场
+              - generic [ref=e1486]: 预约
+          - link "SVIP 法网资格赛 视频直播 明天17:00 法网资格赛 第4日 13号球场 预约" [ref=e1488] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259131
+            - generic [ref=e1489]:
+              - generic [ref=e1490]:
+                - generic [ref=e1491]: SVIP
+                - generic [ref=e1492]: 法网资格赛
+                - generic [ref=e1493]: 视频直播
+              - generic [ref=e1495]: 明天17:00
+            - generic [ref=e1496]:
+              - generic [ref=e1497]: 法网资格赛 第4日 13号球场
+              - generic [ref=e1498]: 预约
+          - link "穿越火线CFML夏季赛常规赛第五轮 视频直播 明天17:30 eStar eStar 预约 EP.快手 EP.快手" [ref=e1500] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100720:1777363396
+            - generic [ref=e1501]:
+              - generic [ref=e1502]:
+                - generic [ref=e1503]: 穿越火线CFML夏季赛常规赛第五轮
+                - generic [ref=e1504]: 视频直播
+              - generic [ref=e1506]: 明天17:30
+            - generic [ref=e1507]:
+              - generic [ref=e1508]:
+                - img [ref=e1509]
+                - generic [ref=e1511]:
+                  - generic [ref=e1512]: eStar
+                  - text: eStar
+              - generic [ref=e1513]: 预约
+              - generic [ref=e1514]:
+                - img [ref=e1515]
+                - generic [ref=e1517]:
+                  - generic [ref=e1518]: EP.快手
+                  - text: EP.快手
+          - link "SVIP WTA250拉巴特站 视频直播 明天18:00 WTA250拉巴特站 1/4决赛 预约" [ref=e1520] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259018
+            - generic [ref=e1521]:
+              - generic [ref=e1522]:
+                - generic [ref=e1523]: SVIP
+                - generic [ref=e1524]: WTA250拉巴特站
+                - generic [ref=e1525]: 视频直播
+              - generic [ref=e1527]: 明天18:00
+            - generic [ref=e1528]:
+              - generic [ref=e1529]: WTA250拉巴特站 1/4决赛
+              - generic [ref=e1530]: 预约
+          - link "VIP NBA经典赛 视频直播 明天18:00 NBA季后赛精彩回顾：骑士vs尼克斯 预约" [ref=e1532] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259282
+            - generic [ref=e1533]:
+              - generic [ref=e1534]:
+                - generic [ref=e1535]: VIP
+                - generic [ref=e1536]: NBA经典赛
+                - generic [ref=e1537]: 视频直播
+              - generic [ref=e1539]: 明天18:00
+            - generic [ref=e1540]:
+              - generic [ref=e1541]: NBA季后赛精彩回顾：骑士vs尼克斯
+              - generic [ref=e1542]: 预约
+          - link "篮球直播节目 视频直播 明天19:00 有球必应精彩回顾： 预约" [ref=e1544] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259285
+            - generic [ref=e1545]:
+              - generic [ref=e1546]:
+                - generic [ref=e1547]: 篮球直播节目
+                - generic [ref=e1548]: 视频直播
+              - generic [ref=e1550]: 明天19:00
+            - generic [ref=e1551]:
+              - generic [ref=e1552]: 有球必应精彩回顾：
+              - generic [ref=e1553]: 预约
+          - link "穿越火线CFPL夏季赛常规赛第1轮 视频直播 明天19:00 EDG EDG 预约 LGD LGD" [ref=e1555] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100729:1778571187
+            - generic [ref=e1556]:
+              - generic [ref=e1557]:
+                - generic [ref=e1558]: 穿越火线CFPL夏季赛常规赛第1轮
+                - generic [ref=e1559]: 视频直播
+              - generic [ref=e1561]: 明天19:00
+            - generic [ref=e1562]:
+              - generic [ref=e1563]:
+                - img [ref=e1564]
+                - generic [ref=e1566]:
+                  - generic [ref=e1567]: EDG
+                  - text: EDG
+              - generic [ref=e1568]: 预约
+              - generic [ref=e1569]:
+                - img [ref=e1570]
+                - generic [ref=e1572]:
+                  - generic [ref=e1573]: LGD
+                  - text: LGD
+          - link "穿越火线CFML夏季赛常规赛第五轮 视频直播 明天19:30 成都AG 成都AG 预约 EDG EDG" [ref=e1575] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100720:1777363425
+            - generic [ref=e1576]:
+              - generic [ref=e1577]:
+                - generic [ref=e1578]: 穿越火线CFML夏季赛常规赛第五轮
+                - generic [ref=e1579]: 视频直播
+              - generic [ref=e1581]: 明天19:30
+            - generic [ref=e1582]:
+              - generic [ref=e1583]:
+                - img [ref=e1584]
+                - generic [ref=e1586]:
+                  - generic [ref=e1587]: 成都AG
+                  - text: 成都AG
+              - generic [ref=e1588]: 预约
+              - generic [ref=e1589]:
+                - img [ref=e1590]
+                - generic [ref=e1592]:
+                  - generic [ref=e1593]: EDG
+                  - text: EDG
+          - link "CBA季后赛 图文直播 明天19:35 深圳马可波罗 深圳马可波罗 深圳马可波罗 预约 浙江浙商证券 浙江浙商证券 浙江浙商证券" [ref=e1595] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100008:100109766
+            - generic [ref=e1596]:
+              - generic [ref=e1597]:
+                - generic [ref=e1598]: CBA季后赛
+                - generic [ref=e1599]: 图文直播
+              - generic [ref=e1601]: 明天19:35
+            - generic [ref=e1602]:
+              - generic [ref=e1603]:
+                - img [ref=e1604]
+                - generic [ref=e1606]:
+                  - generic [ref=e1607]: 深圳马可波罗
+                  - generic [ref=e1608]:
+                    - generic:
+                      - generic [ref=e1609]: 深圳马可波罗
+                      - generic [ref=e1610]: 深圳马可波罗
+              - generic [ref=e1611]: 预约
+              - generic [ref=e1612]:
+                - img [ref=e1613]
+                - generic [ref=e1615]:
+                  - generic [ref=e1616]: 浙江浙商证券
+                  - generic [ref=e1617]:
+                    - generic:
+                      - generic [ref=e1618]: 浙江浙商证券
+                      - generic [ref=e1619]: 浙江浙商证券
+          - link "2026法网抽签仪式 视频直播 明天20:00 2026法网抽签仪式 预约" [ref=e1621] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259193
+            - generic [ref=e1622]:
+              - generic [ref=e1623]:
+                - generic [ref=e1624]: 2026法网抽签仪式
+                - generic [ref=e1625]: 视频直播
+              - generic [ref=e1627]: 明天20:00
+            - generic [ref=e1628]:
+              - generic [ref=e1629]: 2026法网抽签仪式
+              - generic [ref=e1630]: 预约
+          - link "VIP NBA经典赛 视频直播 明天20:00 NBA季后赛精彩回顾：马刺vs雷霆 预约" [ref=e1632] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100002:20259284
+            - generic [ref=e1633]:
+              - generic [ref=e1634]:
+                - generic [ref=e1635]: VIP
+                - generic [ref=e1636]: NBA经典赛
+                - generic [ref=e1637]: 视频直播
+              - generic [ref=e1639]: 明天20:00
+            - generic [ref=e1640]:
+              - generic [ref=e1641]: NBA季后赛精彩回顾：马刺vs雷霆
+              - generic [ref=e1642]: 预约
+          - link "穿越火线CFPL夏季赛常规赛第2轮 视频直播 明天21:00 KZ KZ 预约 EP.快手 EP.快手" [ref=e1644] [cursor=pointer]:
+            - /url: //sports.qq.com/kbsweb/game.htm?mid=100729:1778571272
+            - generic [ref=e1645]:
+              - generic [ref=e1646]:
+                - generic [ref=e1647]: 穿越火线CFPL夏季赛常规赛第2轮
+                - generic [ref=e1648]: 视频直播
+              - generic [ref=e1650]: 明天21:00
+            - generic [ref=e1651]:
+              - generic [ref=e1652]:
+                - img [ref=e1653]
+                - generic [ref=e1655]:
+                  - generic [ref=e1656]: KZ
+                  - text: KZ
+              - generic [ref=e1657]: 预约
+              - generic [ref=e1658]:
+                - img [ref=e1659]
+                - generic [ref=e1661]:
+                  - generic [ref=e1662]: EP.快手
+                  - text: EP.快手
+        - generic [ref=e1664]: 全部
+    - generic [ref=e1666]:
+      - generic [ref=e1667]:
+        - generic [ref=e1668]:
+          - generic [ref=e1669]:
+            - generic [ref=e1674]:
+              - generic [ref=e1675]:
+                - generic "暂停/播放" [ref=e1676] [cursor=pointer]:
+                  - img [ref=e1677]
+                - generic [ref=e1679]:
+                  - generic [ref=e1680]: 00:00
+                  - generic [ref=e1681]: /
+                  - generic [ref=e1682]: 01:12
+              - generic [ref=e1684]:
+                - generic "音量" [ref=e1686] [cursor=pointer]:
+                  - img [ref=e1687]
+                - generic "画中画" [ref=e1689] [cursor=pointer]:
+                  - img [ref=e1690]
+            - text: ": : : : : : : : : : : : : : : : :"
+            - img [ref=e1693]
+            - generic: "?"
+          - text: ": : : : : : : : : : : : : : : : :"
+        - generic [ref=e1695]: NBA季后赛 骑士 vs 尼克斯
+      - generic [ref=e1697]:
+        - generic [ref=e1699] [cursor=pointer]:
+          - img [ref=e1700]
+          - generic [ref=e1703]: NBA季后赛 骑士 vs 尼克斯
+        - generic [ref=e1706] [cursor=pointer]:
+          - img [ref=e1707]
+          - generic [ref=e1710]: CBA季后赛 北京北汽 vs 上海久事
+        - generic [ref=e1713] [cursor=pointer]:
+          - img [ref=e1714]
+          - generic [ref=e1717]: 张云龙戳破范志毅小心思 范将军“恼羞成怒”红牌警告
+        - generic [ref=e1720] [cursor=pointer]:
+          - img [ref=e1721]
+          - generic [ref=e1724]: 法网资格赛 第3日 13号球场：正直播尤万 VS 雷亚雷斯
+        - generic [ref=e1727] [cursor=pointer]:
+          - img [ref=e1728]
+          - generic [ref=e1731]: WTA500斯特拉斯堡站 第4日：正直播张帅 VS 帕里
+        - generic [ref=e1734] [cursor=pointer]:
+          - img [ref=e1735]
+          - generic [ref=e1738]: 穿越火线CFML夏季赛常规赛第五轮 XROCK.快手 vs TLG
+        - generic [ref=e1741] [cursor=pointer]:
+          - img [ref=e1742]
+          - generic [ref=e1745]: 穿越火线CFPL夏季赛常规赛第1轮 TLG vs eStar
+        - generic [ref=e1748] [cursor=pointer]:
+          - img [ref=e1749]
+          - generic [ref=e1752]: 2026火影手游春季赛 无差别资格赛Day1
+        - generic [ref=e1755] [cursor=pointer]:
+          - img [ref=e1756]
+          - generic [ref=e1759]: 法网资格赛 第3日 苏珊·朗格伦球场：正直播塞缪尔 VS 戈芬
+        - generic [ref=e1762] [cursor=pointer]:
+          - img [ref=e1763]
+          - generic [ref=e1766]: 法网资格赛 第3日 6号球场：正直播卡尼亚斯 VS 诺伊迈尔
+    - generic [ref=e1768]:
+      - generic [ref=e1769]: 热点资讯
+      - generic [ref=e1771]:
+        - generic [ref=e1773] [cursor=pointer]: 全部
+        - generic [ref=e1775]: NBA
+        - generic [ref=e1777]: 中国篮球
+        - generic [ref=e1779]: 赛车
+        - generic [ref=e1781]: 中国足球
+        - generic [ref=e1783]: 国际足球
+        - generic [ref=e1785]: 网球
+        - generic [ref=e1787]: 乒乓球
+        - generic [ref=e1789]: 电竞
+        - generic [ref=e1791]: 更多
+      - generic [ref=e1793]: 换一换
+    - generic [ref=e1794]:
+      - generic [ref=e1795] [cursor=pointer]:
+        - img [ref=e1796]
+        - generic [ref=e1797]:
+          - generic [ref=e1798]: 半场战报-两队3将伤退、姆本扎破僵，辽宁暂1-0海牛
+          - generic [ref=e1799]:
+            - generic [ref=e1800]: 今天 19:51
+            - generic [ref=e1801]:
+              - img [ref=e1802]
+              - generic [ref=e1803]: "0"
+      - generic [ref=e1804]:
+        - generic [ref=e1805]:
+          - generic [ref=e1807]: 中超半场：姆本扎破门，牟鹏飞屡献神扑，铁人暂1-0海牛
+          - generic [ref=e1808]: 今天 19:51
+        - generic [ref=e1809]:
+          - generic [ref=e1811]: 骑士惊天大崩盘该怪谁？美媒列出五大责任人：哈登第三阿特金森第四
+          - generic [ref=e1812]: 今天 19:32
+        - generic [ref=e1813]:
+          - generic [ref=e1815]: 数据帝：16中5+6失误！哈登创最差纪录 4胜747负！尼克斯演神奇逆转
+          - generic [ref=e1816]: 今天 19:29
+        - generic [ref=e1817]:
+          - generic [ref=e1819]: 天空体育：南安普顿“间谍门”事件处罚结果不会改变
+          - generic [ref=e1820]: 今天 19:27
+        - generic [ref=e1821]:
+          - generic [ref=e1823]: 英超官方分析塔帅成功原因：深谙管理之道+知人善任行事果决
+          - generic [ref=e1824]: 今天 19:26
+        - generic [ref=e1825]:
+          - generic [ref=e1827]: 英超末轮裁判选派：奥利弗执法热刺vs埃弗顿的保级生死战
+          - generic [ref=e1828]: 今天 19:26
+    - generic [ref=e1829]:
+      - generic [ref=e1830]: 精彩视频
+      - generic [ref=e1831]: 换一换
+    - generic [ref=e1832]:
+      - generic [ref=e1833]:
+        - img [ref=e1834]
+        - generic [ref=e1836]:
+          - generic [ref=e1837]: 00:56
+          - generic [ref=e1838]: 139.0万
+        - generic [ref=e1839]: 文班和切特的梁子，早在U19就结下了
+        - generic [ref=e1840]:
+          - img [ref=e1841]
+          - generic [ref=e1842]: 风暴篮球
+      - generic [ref=e1843]:
+        - img [ref=e1844]
+        - generic [ref=e1846]:
+          - generic [ref=e1847]: 00:17
+          - generic [ref=e1848]: 138.5万
+        - generic [ref=e1849]: 诺维斯基职业生涯最后一球，波波维奇一直在场边叫队友不要去协
+        - generic [ref=e1850]:
+          - img [ref=e1851]
+          - generic [ref=e1852]: 米ml兰足球小将
+      - generic [ref=e1853]:
+        - img [ref=e1854]
+        - generic [ref=e1856]:
+          - generic [ref=e1857]: 00:21
+          - generic [ref=e1858]: 138.9万
+        - generic [ref=e1859]: 罗德曼毁了21世纪最伟大的合影#篮球
+        - generic [ref=e1860]:
+          - img [ref=e1861]
+          - generic [ref=e1862]: 米ml兰足球小将
+      - generic [ref=e1863]:
+        - img [ref=e1864]
+        - generic [ref=e1866]:
+          - generic [ref=e1867]: 00:10
+          - generic [ref=e1868]: 126.6万
+        - generic [ref=e1869]: 世界杯海报C位离谱了，姆巴佩亚马尔全靠站#足球
+        - generic [ref=e1870]:
+          - img [ref=e1871]
+          - generic [ref=e1872]: 米ml兰足球小将
+      - generic [ref=e1873]:
+        - img [ref=e1874]
+        - generic [ref=e1876]:
+          - generic [ref=e1877]: 00:13
+          - generic [ref=e1878]: 124.4万
+        - generic [ref=e1879]: 杰德-马森-王称重出战 MVP 格斗赛
+        - generic [ref=e1880]:
+          - img [ref=e1881]
+          - generic [ref=e1882]: 篮球小姐姐
+    - generic [ref=e1883]:
+      - generic [ref=e1884]: 重磅节目
+      - generic [ref=e1885]: 换一换
+    - generic [ref=e1886]:
+      - generic [ref=e1887] [cursor=pointer]:
+        - img [ref=e1888]
+        - generic [ref=e1889]: 更新
+        - generic [ref=e1890]:
+          - generic [ref=e1891]: TOP时刻
+          - generic [ref=e1892]: 每日NBA最佳瞬间！
+      - generic [ref=e1894] [cursor=pointer]:
+        - img [ref=e1895]
+        - generic [ref=e1896]: 更新
+        - generic [ref=e1897]:
+          - generic [ref=e1898]: 有球必应
+          - generic [ref=e1899]: 《有球必应》是腾讯视频出品的一档谈话类直播节目，内容以NBA赛事为主进行话题观点交锋，主持人王子星，常驻嘉宾杨毅，王猛。
+      - generic [ref=e1901] [cursor=pointer]:
+        - img [ref=e1902]
+        - generic [ref=e1903]: 更新
+        - generic [ref=e1904]:
+          - generic [ref=e1905]: 跃向浩瀚·新秀季
+          - generic [ref=e1906]: 杨瀚森征战NBA之旅官方纪录片，全景记录杨瀚森的新秀赛季，呈现他作为新秀所遭遇的困难和挑战，以及如何一步步升级打怪，最终成长为一名合格的NBA球员的故事。
+      - generic [ref=e1908] [cursor=pointer]:
+        - img [ref=e1909]
+        - generic [ref=e1910]: 更新
+        - generic [ref=e1911]:
+          - generic [ref=e1912]: 早安NBA
+          - generic [ref=e1913]: 头版头条、早安红黑榜、今日速递、战术笔记等等，你想看想知道的都在这里，每天更新，一起追NBA最新番！
+      - generic [ref=e1915] [cursor=pointer]:
+        - img [ref=e1916]
+        - generic [ref=e1917]: 更新
+        - generic [ref=e1918]:
+          - generic [ref=e1919]: NBA每日重磅
+          - generic [ref=e1920]: 每日NBA重磅资讯，焦点比赛焦点新闻一网打尽。
+      - generic [ref=e1922] [cursor=pointer]:
+        - img [ref=e1923]
+        - generic [ref=e1924]: 更新
+        - generic [ref=e1925]:
+          - generic [ref=e1926]: 创意工坊
+          - generic [ref=e1927]: 篮球创意短片
+    - generic [ref=e1929]:
+      - generic [ref=e1931]:
+        - generic [ref=e1932]:
+          - generic [ref=e1933]:
+            - generic [ref=e1934]: 骑士客场惨遭22分大逆转！比输球更气人的是主教练的赛后发言 骑士没戏
+            - text: 骑士客场惨遭22分大逆转！比输球更气人的是主教练的赛后发言 骑士没戏
+          - generic [ref=e1935]:
+            - generic [ref=e1936]: 北京时间5月20日，骑士队客场104:115不敌尼克斯。值得一提的是，第四节最后7分半钟，骑士队仍然领先22分，在这种情况下，最终被尼克斯完成逆转。这7分半钟究竟发生了什么？让我们通过篮球界专家段冉老师的复盘，看看骑士队主教练的抉择对不对！ 段冉：第四节还剩7分52秒，骑士领先22分。第四节还剩45秒，尼克斯填上22分大坑，追平骑士。这期间，骑士被尼克斯打了一波28-6。随后的故事，大伙都知道了，布伦森单打哈登，投中绝平一球。随着骑士绝杀失败，比赛被拖入加时。 在加时赛中，骑士仿佛是断电了一般，整个加时赛仅由斯特鲁斯命中一记三分。米切尔2中0，哈登1中0，莫布利3中0。而尼克斯这边则趁着士气高涨，加时赛一波14-3，直接带走胜利。很难想象，骑士居然能在第四节领先22分的情况下，被拖到加时赛
+            - generic [ref=e1937]:
+              - generic [ref=e1938]: ... 全部
+              - text: 北京时间5月20日，骑士队客场104:115不敌尼克斯。值得一提的是，第四节最后7分半钟，骑士队仍然领先22分，在这种情况下，最终被尼克斯完成逆转。这7分半钟究竟发生了什么？让我们通过篮球界专家段冉老师的复盘，看看骑士队主教练的抉择对不对！ 段冉：第四节还剩7分52秒，骑士领先22分。第四节还剩45秒，尼克斯填上22分大坑，追平骑士。这期间，骑士被尼克斯打了一波28-6。随后的故事，大伙都知道了，布伦森单打哈登，投中绝平一球。随着骑士绝杀失败，比赛被拖入加时。 在加时赛中，骑士仿佛是断电了一般，整个加时赛仅由斯特鲁斯命中一记三分。米切尔2中0，哈登1中0，莫布利3中0。而尼克斯这边则趁着士气高涨，加时赛一波14-3，直接带走胜利。很难想象，骑士居然能在第四节领先22分的情况下，被拖到加时赛
+          - generic [ref=e1939]:
+            - img [ref=e1941]
+            - img [ref=e1943]
+            - img [ref=e1945]
+          - generic [ref=e1946]:
+            - link "追球者" [ref=e1947] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1662850934411100267
+              - img [ref=e1949]
+              - generic [ref=e1950]: 追球者
+            - generic [ref=e1951]:
+              - generic [ref=e1953]: "22"
+              - generic [ref=e1954]: "62"
+              - generic [ref=e1955]: "119"
+        - generic [ref=e1956]:
+          - generic [ref=e1957]:
+            - generic [ref=e1958]: 如果卡斯尔继续成长，将是下一个科比布莱恩特
+            - text: 如果卡斯尔继续成长，将是下一个科比布莱恩特
+          - generic [ref=e1959]:
+            - generic [ref=e1960]: 1、身材骨架几乎一样： 科比：198cm / 98kg 卡斯尔：裸足197cm / 98kg，臂展都在2.08–2.10m区间 2、比赛气质很像： 自信、强硬、不服输、大心脏，西部匿名教练直接说：“看他打球，让我想起年轻时的科比”。 3、早期打法重合：科比刚进联盟也是：靠身体强突、冲筐、防守强硬、中远投一般、不靠罚球吃饭。卡斯尔现在就是这个路子：力量碾压、节奏变化、中距离有科比式急停、背身雏形。 4、21岁数据对比（每36分钟）：- 卡斯尔：21.1分 4.6篮板 7.2助攻 0.9抢断。- 科比（同年龄）：19.5分 4.2篮板 4.1助攻 1.4抢断。 5、二人都是攻防一体属性球员。科比从来都不是只会得分的偏科球星，攻防两端都是历史顶级。- 9次最佳一防，常年领防对方外线核心，缠人、
+            - generic [ref=e1961]:
+              - generic [ref=e1962]: ... 全部
+              - text: 1、身材骨架几乎一样： 科比：198cm / 98kg 卡斯尔：裸足197cm / 98kg，臂展都在2.08–2.10m区间 2、比赛气质很像： 自信、强硬、不服输、大心脏，西部匿名教练直接说：“看他打球，让我想起年轻时的科比”。 3、早期打法重合：科比刚进联盟也是：靠身体强突、冲筐、防守强硬、中远投一般、不靠罚球吃饭。卡斯尔现在就是这个路子：力量碾压、节奏变化、中距离有科比式急停、背身雏形。 4、21岁数据对比（每36分钟）：- 卡斯尔：21.1分 4.6篮板 7.2助攻 0.9抢断。- 科比（同年龄）：19.5分 4.2篮板 4.1助攻 1.4抢断。 5、二人都是攻防一体属性球员。科比从来都不是只会得分的偏科球星，攻防两端都是历史顶级。- 9次最佳一防，常年领防对方外线核心，缠人、
+          - generic [ref=e1963]:
+            - img [ref=e1965]
+            - img [ref=e1967]
+          - generic [ref=e1968]:
+            - link "轻风" [ref=e1969] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1516429271599415299
+              - img [ref=e1971]
+              - generic [ref=e1972]: 轻风
+            - generic [ref=e1973]:
+              - generic [ref=e1975]: "25"
+              - generic [ref=e1976]: "46"
+              - generic [ref=e1977]: "88"
+        - generic [ref=e1978]:
+          - generic [ref=e1979]:
+            - generic [ref=e1980]: 骑士主帅赛后回应为什么尼克斯点哈登时不换哈登，为啥留着暂停
+            - text: 骑士主帅赛后回应为什么尼克斯点哈登时不换哈登，为啥留着暂停
+          - generic [ref=e1981]:
+            - img [ref=e1982]
+            - generic [ref=e1983]: 01:08
+          - generic [ref=e1984]:
+            - link "篮球字幕" [ref=e1985] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1517541686401564678
+              - generic [ref=e1986]:
+                - img [ref=e1987]
+                - img [ref=e1988]
+              - generic [ref=e1989]: 篮球字幕
+            - generic [ref=e1990]:
+              - generic [ref=e1992]: "6"
+              - generic [ref=e1993]: "70"
+              - generic [ref=e1994]: "36"
+        - generic [ref=e1995]:
+          - generic [ref=e1996]:
+            - generic [ref=e1997]: 5年3.03亿只是开始，下一份合同年薪直接破亿！文班的上限到底在哪？
+            - text: 5年3.03亿只是开始，下一份合同年薪直接破亿！文班的上限到底在哪？
+          - generic [ref=e1998]:
+            - generic [ref=e1999]: 兄弟们，先说说今天的比赛，马刺与雷霆的西决G1，在缺少了二当家福克斯的情况下，他们还是以122-115的比分，双加时险胜雷霆，文班亚马更是全场砍下41分24个篮板3助攻1抢断3封盖的历史级数据。随着这场胜利，外界球迷最热议的话题，就变成了马刺能不能在文班的带领下最终夺冠，而与此同时，一条关于文班续约合同的内幕消息，也被联盟薪资专家给曝光了。 按照联盟劳资协议的规定，文班的新秀合同现在只剩下一年，而且他基本已经满足了触发罗斯条款的必备条件，不过有个小细节，他需要在2026-27赛季满足65场常规赛出勤，同时拿到最佳阵容、MVP或最佳防守球员任一荣誉，才能完全触发条款。 只要触发罗斯条款，按照工资帽30%的顶薪标准，再加上每年8%的涨幅来算，文班就有资格拿到一份最高5年3.03亿美元的超级顶薪
+            - generic [ref=e2000]:
+              - generic [ref=e2001]: ... 全部
+              - text: 兄弟们，先说说今天的比赛，马刺与雷霆的西决G1，在缺少了二当家福克斯的情况下，他们还是以122-115的比分，双加时险胜雷霆，文班亚马更是全场砍下41分24个篮板3助攻1抢断3封盖的历史级数据。随着这场胜利，外界球迷最热议的话题，就变成了马刺能不能在文班的带领下最终夺冠，而与此同时，一条关于文班续约合同的内幕消息，也被联盟薪资专家给曝光了。 按照联盟劳资协议的规定，文班的新秀合同现在只剩下一年，而且他基本已经满足了触发罗斯条款的必备条件，不过有个小细节，他需要在2026-27赛季满足65场常规赛出勤，同时拿到最佳阵容、MVP或最佳防守球员任一荣誉，才能完全触发条款。 只要触发罗斯条款，按照工资帽30%的顶薪标准，再加上每年8%的涨幅来算，文班就有资格拿到一份最高5年3.03亿美元的超级顶薪
+          - generic [ref=e2002]:
+            - img [ref=e2004]
+            - img [ref=e2006]
+            - img [ref=e2008]
+            - generic [ref=e2009]:
+              - img [ref=e2010]
+              - generic [ref=e2011]: "7"
+          - generic [ref=e2012]:
+            - link "篮球小布丁" [ref=e2013] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1614728146625495138
+              - generic [ref=e2014]:
+                - img [ref=e2015]
+                - img [ref=e2016]
+              - generic [ref=e2017]: 篮球小布丁
+            - generic [ref=e2018]:
+              - generic [ref=e2020]: "32"
+              - generic [ref=e2021]: "49"
+              - generic [ref=e2022]: "155"
+        - generic [ref=e2023]:
+          - generic [ref=e2024]:
+            - generic [ref=e2025]: 再认识一下天赋异禀的文班亚马！
+            - text: 再认识一下天赋异禀的文班亚马！
+          - generic [ref=e2026]:
+            - img [ref=e2027]
+            - generic [ref=e2028]: 01:51
+          - generic [ref=e2029]:
+            - link "球童纯议" [ref=e2030] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1511015845582602243
+              - generic [ref=e2031]:
+                - img [ref=e2032]
+                - img [ref=e2033]
+              - generic [ref=e2034]: 球童纯议
+            - generic [ref=e2035]:
+              - generic [ref=e2037]: "319"
+              - generic [ref=e2038]: "187"
+              - generic [ref=e2039]: "1095"
+        - generic [ref=e2040]:
+          - generic [ref=e2041]:
+            - generic [ref=e2042]: 22分惊天逆转！0.1%概率成真，哈登创耻辱纪录，骑士56年之耻谁背锅
+            - text: 22分惊天逆转！0.1%概率成真，哈登创耻辱纪录，骑士56年之耻谁背锅
+          - generic [ref=e2043]:
+            - generic [ref=e2044]: 今天这轮东决G1，看得人心情跟坐过山车一样。本来以为骑士稳了，结果最后血压拉满。这场比赛不只是一场简单的输赢，更像是把两队底裤都掀了——骑士的软肋和尼克斯的韧性，全摆在了台面上。 比赛开场，米切尔状态火热，里突外投连拿7分，但骑士随后诡异的轮换让进攻突然断电，布伦森趁机率队轰出一波12-0，首节尼克斯领先7分，而骑士全队单节仅得16分，进攻极其生涩。 次节哈登开始串联，米切尔延续火力，骑士艰难反超2分进入下半场。第三节风云突变，骑士“双枪”联手发力，防守端祭出“砍人”战术，一度将分差拉开到两位数。末节初段，骑士更是万箭齐发，打出一波10-2后，领先优势达到了22分! 正当所有人以为比赛悬念结束时，场上局势突然崩盘。尼克斯在主场山呼海啸的助威声中疯狂撕咬，回敬了一波18-1的进攻狂潮。骑士瞬
+            - generic [ref=e2045]:
+              - generic [ref=e2046]: ... 全部
+              - text: 今天这轮东决G1，看得人心情跟坐过山车一样。本来以为骑士稳了，结果最后血压拉满。这场比赛不只是一场简单的输赢，更像是把两队底裤都掀了——骑士的软肋和尼克斯的韧性，全摆在了台面上。 比赛开场，米切尔状态火热，里突外投连拿7分，但骑士随后诡异的轮换让进攻突然断电，布伦森趁机率队轰出一波12-0，首节尼克斯领先7分，而骑士全队单节仅得16分，进攻极其生涩。 次节哈登开始串联，米切尔延续火力，骑士艰难反超2分进入下半场。第三节风云突变，骑士“双枪”联手发力，防守端祭出“砍人”战术，一度将分差拉开到两位数。末节初段，骑士更是万箭齐发，打出一波10-2后，领先优势达到了22分! 正当所有人以为比赛悬念结束时，场上局势突然崩盘。尼克斯在主场山呼海啸的助威声中疯狂撕咬，回敬了一波18-1的进攻狂潮。骑士瞬
+          - generic [ref=e2047]:
+            - img [ref=e2049]
+            - img [ref=e2051]
+            - img [ref=e2053]
+            - generic [ref=e2054]:
+              - img [ref=e2055]
+              - generic [ref=e2056]: "8"
+          - generic [ref=e2057]:
+            - link "梨花香" [ref=e2058] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1712463906522267873
+              - generic [ref=e2059]:
+                - img [ref=e2060]
+                - img [ref=e2061]
+              - generic [ref=e2062]: 梨花香
+            - generic [ref=e2063]:
+              - generic [ref=e2065]: "28"
+              - generic [ref=e2066]: "83"
+              - generic [ref=e2067]: "123"
+        - generic [ref=e2068]:
+          - generic [ref=e2069]:
+            - generic [ref=e2070]: 伦纳德&乔治快船联手首秀2019年11月21日，快船主场迎战凯尔特人，伦纳德&乔治实现在快船首次联手，伦纳德出战37.6分...
+            - text: 伦纳德&乔治快船联手首秀2019年11月21日，快船主场迎战凯尔特人，伦纳德&乔治实现在快船首次联手，伦纳德出战37.6分...
+          - generic [ref=e2071]:
+            - img [ref=e2072]
+            - generic [ref=e2073]: 02:19
+          - generic [ref=e2074]:
+            - link "NBA" [ref=e2075] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1511734008352866308
+              - generic [ref=e2076]:
+                - img [ref=e2077]
+                - img [ref=e2078]
+              - generic [ref=e2079]: NBA
+            - generic [ref=e2080]:
+              - generic [ref=e2082]: "36"
+              - generic [ref=e2083]: "114"
+              - generic [ref=e2084]: "899"
+        - generic [ref=e2085]:
+          - generic [ref=e2086]:
+            - generic [ref=e2087]: MVP投票结果出炉！文班亚马甚至不是第二....
+            - text: MVP投票结果出炉！文班亚马甚至不是第二....
+          - generic [ref=e2088]:
+            - generic [ref=e2089]: NBA官方刚刚公布了2025-26赛季的MVP最终结果，雷霆球星亚历山大当选！这也是他连续第二年夺得这一奖项，昨晚Shams也已经报道过了。 今天NBA官方公布了具体的投票结果：亚历山大斩获了83张第一选票（总共一百张），13张第二选票、3张第三选票、1张第四选票，总分939分，大幅领先第二名的约基奇，成功蝉联MVP！ 第二的约基奇，10张第一选票，48张第二选票，37张第三选票，4张第四选票，1张第五选票，总分634分；令人意外的是，文班亚马仅仅排在第三，5张第一选票，36张第二选票，47张第三选票，10张第四选票，2张第五选票，总分569分。 亚历山大在100张选票中拿下88张第一名，同时附带9张第二名和3张第三名，总积分958分，领先第二名整整300分。 这根本不是一场势均力敌的竞争
+            - generic [ref=e2090]:
+              - generic [ref=e2091]: ... 全部
+              - text: NBA官方刚刚公布了2025-26赛季的MVP最终结果，雷霆球星亚历山大当选！这也是他连续第二年夺得这一奖项，昨晚Shams也已经报道过了。 今天NBA官方公布了具体的投票结果：亚历山大斩获了83张第一选票（总共一百张），13张第二选票、3张第三选票、1张第四选票，总分939分，大幅领先第二名的约基奇，成功蝉联MVP！ 第二的约基奇，10张第一选票，48张第二选票，37张第三选票，4张第四选票，1张第五选票，总分634分；令人意外的是，文班亚马仅仅排在第三，5张第一选票，36张第二选票，47张第三选票，10张第四选票，2张第五选票，总分569分。 亚历山大在100张选票中拿下88张第一名，同时附带9张第二名和3张第三名，总积分958分，领先第二名整整300分。 这根本不是一场势均力敌的竞争
+          - generic [ref=e2092]:
+            - img [ref=e2094]
+            - img [ref=e2096]
+            - img [ref=e2098]
+            - img [ref=e2100]
+          - generic [ref=e2101]:
+            - link "篮球热点" [ref=e2102] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1591432485758042185
+              - img [ref=e2104]
+              - generic [ref=e2105]: 篮球热点
+            - generic [ref=e2106]:
+              - generic [ref=e2108]: "172"
+              - generic [ref=e2109]: "268"
+              - generic [ref=e2110]: "813"
+        - generic [ref=e2111]:
+          - generic [ref=e2112]:
+            - generic [ref=e2113]: 德国网球明星伊娃·利斯，提醒我们发球时的正确姿势！
+            - text: 德国网球明星伊娃·利斯，提醒我们发球时的正确姿势！
+          - generic [ref=e2114]:
+            - img [ref=e2115]
+            - generic [ref=e2116]: 00:43
+          - generic [ref=e2117]:
+            - link "丹尼欧体育" [ref=e2118] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1581877728897925193
+              - img [ref=e2120]
+              - generic [ref=e2121]: 丹尼欧体育
+            - generic [ref=e2122]:
+              - generic [ref=e2124]: "49"
+              - generic [ref=e2125]: "41"
+              - generic [ref=e2126]: "233"
+        - generic [ref=e2127]:
+          - generic [ref=e2128]:
+            - generic [ref=e2129]: 最新消息：NBA官方刚刚宣布，这是29年来收视率最高的季后赛赛事！！！ 各大转播平台场均观众达450万人次。🤯 来源：美媒体Legion Hoops
+            - text: 最新消息：NBA官方刚刚宣布，这是29年来收视率最高的季后赛赛事！！！ 各大转播平台场均观众达450万人次。🤯 来源：美媒体Legion Hoops
+          - generic [ref=e2130]:
+            - img [ref=e2132]
+            - img [ref=e2134]
+          - generic [ref=e2135]:
+            - link "NBA在线" [ref=e2136] [cursor=pointer]:
+              - /url: //fans.sports.qq.com/#/u/1520997995779194885
+              - img [ref=e2138]
+              - generic [ref=e2139]: NBA在线
+            - generic [ref=e2140]:
+              - generic [ref=e2142]: "28"
+              - generic [ref=e2143]: "172"
+              - generic [ref=e2144]: "375"
+      - generic [ref=e2153]:
+        - generic [ref=e2154]:
+          - generic [ref=e2160]:
+            - generic [ref=e2161]: NBA
+            - generic [ref=e2162]: CBA
+            - generic [ref=e2163]: 英超
+            - generic [ref=e2164]: 欧冠
+            - generic [ref=e2165]: 西甲
+            - generic [ref=e2166]: 意甲
+            - generic [ref=e2167]: 德甲
+            - generic [ref=e2168]: 法甲
+            - generic [ref=e2169]: 中超
+            - generic [ref=e2170]: 亚冠精英
+          - generic [ref=e2173]:
+            - generic [ref=e2174] [cursor=pointer]: 西部联盟
+            - generic [ref=e2175]: 东部联盟
+            - generic [ref=e2176]: 得分榜
+            - generic [ref=e2177]: 助攻榜
+            - generic [ref=e2178]: 篮板榜
+          - table [ref=e2181]:
+            - row "球队 胜 负 胜率" [ref=e2188]:
+              - columnheader "球队" [ref=e2189]:
+                - generic [ref=e2190]: 球队
+              - columnheader [ref=e2191]
+              - columnheader "胜" [ref=e2192]:
+                - generic [ref=e2193]: 胜
+              - columnheader "负" [ref=e2194]:
+                - generic [ref=e2195]: 负
+              - columnheader "胜率" [ref=e2196]:
+                - generic [ref=e2197]: 胜率
+            - row "1 雷霆 64 18 78.0" [ref=e2198]:
+              - cell "1" [ref=e2199]:
+                - generic [ref=e2201]: "1"
+              - cell "雷霆" [ref=e2202]:
+                - generic [ref=e2204]: 雷霆
+              - cell "64" [ref=e2205]:
+                - generic [ref=e2207]: "64"
+              - cell "18" [ref=e2208]:
+                - generic [ref=e2210]: "18"
+              - cell "78.0" [ref=e2211]:
+                - generic [ref=e2213]: "78.0"
+            - row "2 马刺 62 20 75.6" [ref=e2214]:
+              - cell "2" [ref=e2215]:
+                - generic [ref=e2217]: "2"
+              - cell "马刺" [ref=e2218]:
+                - generic [ref=e2220]: 马刺
+              - cell "62" [ref=e2221]:
+                - generic [ref=e2223]: "62"
+              - cell "20" [ref=e2224]:
+                - generic [ref=e2226]: "20"
+              - cell "75.6" [ref=e2227]:
+                - generic [ref=e2229]: "75.6"
+            - row "3 掘金 54 28 65.9" [ref=e2230]:
+              - cell "3" [ref=e2231]:
+                - generic [ref=e2233]: "3"
+              - cell "掘金" [ref=e2234]:
+                - generic [ref=e2236]: 掘金
+              - cell "54" [ref=e2237]:
+                - generic [ref=e2239]: "54"
+              - cell "28" [ref=e2240]:
+                - generic [ref=e2242]: "28"
+              - cell "65.9" [ref=e2243]:
+                - generic [ref=e2245]: "65.9"
+            - row "4 湖人 53 29 64.6" [ref=e2246]:
+              - cell "4" [ref=e2247]:
+                - generic [ref=e2249]: "4"
+              - cell "湖人" [ref=e2250]:
+                - generic [ref=e2252]: 湖人
+              - cell "53" [ref=e2253]:
+                - generic [ref=e2255]: "53"
+              - cell "29" [ref=e2256]:
+                - generic [ref=e2258]: "29"
+              - cell "64.6" [ref=e2259]:
+                - generic [ref=e2261]: "64.6"
+            - row "5 火箭 52 30 63.4" [ref=e2262]:
+              - cell "5" [ref=e2263]:
+                - generic [ref=e2265]: "5"
+              - cell "火箭" [ref=e2266]:
+                - generic [ref=e2268]: 火箭
+              - cell "52" [ref=e2269]:
+                - generic [ref=e2271]: "52"
+              - cell "30" [ref=e2272]:
+                - generic [ref=e2274]: "30"
+              - cell "63.4" [ref=e2275]:
+                - generic [ref=e2277]: "63.4"
+            - row "6 森林狼 49 33 59.8" [ref=e2278]:
+              - cell "6" [ref=e2279]:
+                - generic [ref=e2281]: "6"
+              - cell "森林狼" [ref=e2282]:
+                - generic [ref=e2284]: 森林狼
+              - cell "49" [ref=e2285]:
+                - generic [ref=e2287]: "49"
+              - cell "33" [ref=e2288]:
+                - generic [ref=e2290]: "33"
+              - cell "59.8" [ref=e2291]:
+                - generic [ref=e2293]: "59.8"
+            - row "7 太阳 45 37 54.9" [ref=e2294]:
+              - cell "7" [ref=e2295]:
+                - generic [ref=e2297]: "7"
+              - cell "太阳" [ref=e2298]:
+                - generic [ref=e2300]: 太阳
+              - cell "45" [ref=e2301]:
+                - generic [ref=e2303]: "45"
+              - cell "37" [ref=e2304]:
+                - generic [ref=e2306]: "37"
+              - cell "54.9" [ref=e2307]:
+                - generic [ref=e2309]: "54.9"
+            - row "8 开拓者 42 40 51.2" [ref=e2310]:
+              - cell "8" [ref=e2311]:
+                - generic [ref=e2313]: "8"
+              - cell "开拓者" [ref=e2314]:
+                - generic [ref=e2316]: 开拓者
+              - cell "42" [ref=e2317]:
+                - generic [ref=e2319]: "42"
+              - cell "40" [ref=e2320]:
+                - generic [ref=e2322]: "40"
+              - cell "51.2" [ref=e2323]:
+                - generic [ref=e2325]: "51.2"
+          - link "查看完整榜单" [ref=e2326] [cursor=pointer]:
+            - /url: https://sports.qq.com/nba/stats/teams
+        - generic [ref=e2328]:
+          - generic [ref=e2329]:
+            - link "关于腾讯" [ref=e2330] [cursor=pointer]:
+              - /url: http://www.tencent.com/
+            - text: "|"
+            - link "服务协议" [ref=e2331] [cursor=pointer]:
+              - /url: http://www.qq.com/contract.shtml
+            - text: "|"
+            - link "隐私权保护" [ref=e2332] [cursor=pointer]:
+              - /url: https://www.qq.com/privacy.htm
+            - text: "|"
+            - link "腾讯体育用户服务协议" [ref=e2333] [cursor=pointer]:
+              - /url: https://rule.tencent.com/rule/preview/878a0ecb-6f4a-473c-a168-c1f0420b958f
+            - text: "|"
+            - link "腾讯体育隐私保护指引" [ref=e2334] [cursor=pointer]:
+              - /url: https://privacy.qq.com/document/priview/adba5cb338074e70a0d54cbf777ce2b7
+          - generic [ref=e2335]:
+            - link "开放平台" [ref=e2336] [cursor=pointer]:
+              - /url: http://open.qq.com/
+            - text: "|"
+            - link "广告服务" [ref=e2337] [cursor=pointer]:
+              - /url: http://www.tencentmind.com/
+            - text: "|"
+            - link "腾讯招聘" [ref=e2338] [cursor=pointer]:
+              - /url: http://hr.tencent.com/
+            - text: "|"
+            - link "腾讯公益" [ref=e2339] [cursor=pointer]:
+              - /url: http://gongyi.qq.com/
+            - text: "|"
+            - link "客服中心" [ref=e2340] [cursor=pointer]:
+              - /url: http://service.qq.com/
+            - text: "|"
+            - link "网站导航" [ref=e2341] [cursor=pointer]:
+              - /url: http://www.qq.com/map/
+          - generic [ref=e2343]: Copyright © 1998 - 2026 Tencent. All Rights Reserved
+          - generic [ref=e2344]:
+            - link "腾讯公司" [ref=e2345] [cursor=pointer]:
+              - /url: http://www.tencent.com/
+            - text: "|"
+            - link "版权所有" [ref=e2346] [cursor=pointer]:
+              - /url: http://www.tencent.com/zh-cn/le/copyrightstatement.shtml
+            - text: "|"
+            - link "腾讯网络文化经营许可证" [ref=e2347] [cursor=pointer]:
+              - /url: https://www.tencent.com/zh-cn/statement.html?/law/copyright.htm
+  - iframe

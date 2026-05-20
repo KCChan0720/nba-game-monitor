@@ -12,14 +12,13 @@ import subprocess
 
 import objc
 from Foundation import NSObject, NSURL, NSMakeRect
-from AppKit import NSPopover, NSSize, NSViewController, NSRectEdgeMinY
+from AppKit import NSPopover, NSSize, NSViewController
 from WebKit import WKWebView, WKWebViewConfiguration, WKUserContentController
 
 import config as cfg
 from data.fetcher import fetch_today_games, fetch_play_events, fetch_games_for_date, today_str, MOCK_MODE
 from data.models import GameStatus
-from event_formatter import format_event_zh
-from ui.menu_builder import _fmt_event_clock
+from event_formatter import format_event_zh, fmt_clock
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _HTML_PATH = os.path.join(_HERE, 'ui', 'panel.html')
@@ -59,7 +58,7 @@ def build_panel_data(date_str: str = '') -> dict:
                 if e.score_away and e.score_home:
                     score_str = f'{e.score_away}–{e.score_home}'
                 events.append({
-                    'clock': _fmt_event_clock(e.clock),
+                    'clock': fmt_clock(e.clock),
                     'team': e.team_tricode,
                     'desc': format_event_zh(e.description),  # 完整中文描述
                     'score': score_str,

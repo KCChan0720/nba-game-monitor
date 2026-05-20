@@ -2,7 +2,7 @@ import os
 import subprocess
 import threading
 from datetime import datetime, timezone
-from typing import List, Optional, Set
+from typing import List, Set
 
 import objc
 import rumps
@@ -157,6 +157,9 @@ class NBAMonitorApp(rumps.App):
         except Exception:
             pass
         self._update_title()
+        # 面板打开时自动推送最新数据
+        if self._popover and self._popover.isShown():
+            self._push_data()
 
     def _update_title(self):
         from popover import TEAM_NAMES_ZH
