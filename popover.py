@@ -16,7 +16,7 @@ from AppKit import NSPopover, NSSize, NSViewController
 from WebKit import WKWebView, WKWebViewConfiguration, WKUserContentController
 
 import config as cfg
-from data.fetcher import fetch_today_games, fetch_play_events, fetch_games_for_date, today_str, MOCK_MODE
+from data.fetcher import fetch_today_games, fetch_play_events, fetch_games_for_date, today_str
 from data.models import GameStatus
 from event_formatter import format_event_zh, fmt_clock
 
@@ -40,10 +40,6 @@ TEAM_NAMES_ZH = {
 def build_panel_data(date_str: str = '') -> dict:
     """获取比赛数据，返回可直接序列化为 JSON 的 dict。date_str 为空表示今天。"""
     config = cfg.load_config()
-    if MOCK_MODE:
-        config['highlights_cache'].setdefault(
-            'mock_fin_1', 'https://nba.qq.com/search.html?query=CLE+MIL+highlights'
-        )
     today = today_str()
     if not date_str or date_str == today:
         games = fetch_today_games()

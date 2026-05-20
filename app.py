@@ -9,7 +9,7 @@ import rumps
 from Foundation import NSObject
 
 import config as cfg
-from data.fetcher import fetch_today_games, fetch_play_events, MOCK_MODE
+from data.fetcher import fetch_today_games, fetch_play_events
 from data.models import Game, GameStatus
 from highlights import check_highlights_available, get_highlights_url
 from notifier import notify_score_event, notify_game_starting, notify_game_final
@@ -34,11 +34,6 @@ class NBAMonitorApp(rumps.App):
         super().__init__('🏀', quit_button=None)
 
         self._config = cfg.load_config()
-        if MOCK_MODE:
-            self._config['highlights_cache'].setdefault(
-                'mock_fin_1', 'https://nba.qq.com/search.html?query=CLE+MIL+highlights'
-            )
-
         self._games: List[Game] = []
         self._popover = None
         self._wkwebview = None
