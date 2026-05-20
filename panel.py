@@ -151,9 +151,9 @@ window = webview.create_window(
     height=PANEL_H,
     resizable=False,
     frameless=True,
-    easy_drag=False,
+    easy_drag=True,   # 可拖动，放到屏幕任意位置
     on_top=True,
-    transparent=True,  # 让 CSS border-radius 生效
+    transparent=True,
     x=px,
     y=py,
 )

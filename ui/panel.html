@@ -311,12 +311,7 @@ const ACTION_ZH = {
 // ── Init ─────────────────────────────────────────
 document.getElementById('today-date').textContent = formatDate(new Date());
 
-// 失去焦点自动关闭（macOS 菜单栏面板标准行为）
-window.addEventListener('blur', function() {
-  if (window.pywebview && window.pywebview.api) {
-    window.pywebview.api.close_panel();
-  }
-});
+// 悬浮窗模式：不自动关闭，用户点 ⏻ 手动关
 
 function formatDate(d) {
   return `${d.getMonth()+1}月${d.getDate()}日`;
