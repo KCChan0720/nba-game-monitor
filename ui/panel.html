@@ -408,6 +408,9 @@ function shiftDay(delta) {
   dayOffset += delta;
   expandedId = null;
   updateDateNav();
+  // 立即显示加载态，数据异步回来后再渲染
+  document.getElementById('game-list').innerHTML =
+    '<div class="empty-state"><div class="spinner"></div><br>加载中…</div>';
   loadData();
 }
 

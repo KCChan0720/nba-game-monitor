@@ -113,10 +113,24 @@ class _MessageHandler(NSObject):
             body = dict(message.body())
             action = body.get('action', '')
             cb = body.get('callbackId', '')
-            result = self._dispatch(action, body)
-            if cb:
-                js = f'nbaAPIRespond("{cb}", {json.dumps(result)})'
-                self._webview.evaluateJavaScript_completionHandler_(js, None)
+            if action == 'get_data':
+                # 数据拉取放后台线程，避免阻塞主线程（NSPopover/WKWebView 会卡住）
+                import threading
+                webview = self._webview
+                def fetch():
+                    try:
+                        result = self._dispatch(action, body)
+                        if cb:
+                            js = f'nbaAPIRespond("{cb}", {json.dumps(result)})'
+                            webview.evaluateJavaScript_completionHandler_(js, None)
+                    except Exception:
+                        pass
+                threading.Thread(target=fetch, daemon=True).start()
+            else:
+                result = self._dispatch(action, body)
+                if cb:
+                    js = f'nbaAPIRespond("{cb}", {json.dumps(result)})'
+                    self._webview.evaluateJavaScript_completionHandler_(js, None)
         except Exception:
             pass
 
