@@ -52,10 +52,10 @@ class NBAMonitorApp(rumps.App):
         # 移除下拉菜单，让点击图标直接打开面板（用 PyObjC 劫持点击行为）
         self._click_delegate = _ClickDelegate.alloc().init()
         self._click_delegate.app_ref = self
-        btn = self.nsstatusitem.button()
-        btn.setTarget_(self._click_delegate)
-        btn.setAction_('handleClick:')
-        self.nsstatusitem.setMenu_(None)
+        status_item = self._nsapp.nsstatusitem
+        status_item.button().setTarget_(self._click_delegate)
+        status_item.button().setAction_('handleClick:')
+        status_item.setMenu_(None)
 
         self._refresh_data()
         rumps.Timer(self._on_tick, 1).start()
