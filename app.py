@@ -48,17 +48,15 @@ class NBAMonitorApp(rumps.App):
         self._refresh_countdown = REFRESH_INTERVAL
         self._highlights_timers: dict = {}
         self._panel_process: Optional[subprocess.Popen] = None
+        self._icon_patched = False
 
-        # 移除下拉菜单，让点击图标直接打开面板（用 PyObjC 劫持点击行为）
         self._click_delegate = _ClickDelegate.alloc().init()
         self._click_delegate.app_ref = self
-        status_item = self._nsapp.nsstatusitem
-        status_item.button().setTarget_(self._click_delegate)
-        status_item.button().setAction_('handleClick:')
-        status_item.setMenu_(None)
 
         self._refresh_data()
         rumps.Timer(self._on_tick, 1).start()
+        # _nsapp 在 run() 里创建，用短延迟 Timer 在 run loop 启动后再打补丁
+        rumps.Timer(self._patch_icon_click, 0.2).start()
 
     # ── Menu ─────────────────────────────────────────────────────────────────
 
@@ -72,6 +70,22 @@ class NBAMonitorApp(rumps.App):
             None,
             rumps.MenuItem('退出', callback=lambda _: self._quit()),
         ]
+
+    # ── Icon click patch ──────────────────────────────────────────────────────
+
+    def _patch_icon_click(self, timer):
+        """run loop 启动后执行一次：移除下拉菜单，改为直接点击打开面板。"""
+        timer.stop()
+        if self._icon_patched:
+            return
+        try:
+            si = self._nsapp.nsstatusitem
+            si.button().setTarget_(self._click_delegate)
+            si.button().setAction_('handleClick:')
+            si.setMenu_(None)
+            self._icon_patched = True
+        except Exception as e:
+            pass  # 如果失败保持默认菜单行为
 
     # ── Panel ─────────────────────────────────────────────────────────────────
 
