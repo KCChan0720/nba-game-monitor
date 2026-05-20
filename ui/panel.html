@@ -19,7 +19,6 @@
     font-size: 13px;
     overflow-x: hidden;
     user-select: none;
-    -webkit-app-region: drag;
     box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.12);
   }
 
@@ -311,7 +310,12 @@ const ACTION_ZH = {
 // ── Init ─────────────────────────────────────────
 document.getElementById('today-date').textContent = formatDate(new Date());
 
-// 悬浮窗模式：不自动关闭，用户点 ⏻ 手动关
+// 失去焦点自动关闭（菜单栏面板标准行为）
+window.addEventListener('blur', function() {
+  if (window.pywebview && window.pywebview.api) {
+    window.pywebview.api.close_panel();
+  }
+});
 
 function formatDate(d) {
   return `${d.getMonth()+1}月${d.getDate()}日`;

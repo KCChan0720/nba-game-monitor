@@ -151,7 +151,7 @@ window = webview.create_window(
     height=PANEL_H,
     resizable=False,
     frameless=True,
-    easy_drag=True,   # 可拖动，放到屏幕任意位置
+    easy_drag=False,
     on_top=True,
     transparent=True,
     x=px,
@@ -160,4 +160,10 @@ window = webview.create_window(
 
 # 失去焦点自动关闭通过 HTML 里的 window.blur 事件触发（见 panel.html）
 
-webview.start(debug=False)
+def _on_started():
+    """webview 启动后：激活窗口到前台，并监听失焦自动关闭。"""
+    import AppKit
+    # 让 pywebview 窗口出现在最前面（子进程默认不会抢焦点）
+    AppKit.NSApplication.sharedApplication().activateIgnoringOtherApps_(True)
+
+webview.start(func=_on_started, debug=False)
