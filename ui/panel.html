@@ -110,7 +110,20 @@
     color: #6C6C70;
     margin-bottom: 1px;
     white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
   }
+  .venue-tag {
+    font-size: 9px;
+    font-weight: 500;
+    padding: 0 3px;
+    border-radius: 3px;
+    line-height: 14px;
+  }
+  .venue-away { background: #F2F2F7; color: #8E8E93; }
+  .venue-home { background: rgba(0,122,255,0.12); color: #007AFF; }
   .team-score {
     font-size: 28px;
     font-weight: 800;
@@ -490,12 +503,12 @@ function renderLiveCard(game) {
       </div>
       <div class="score-row">
         <div class="team-block">
-          <div class="team-tricode">${game.away_name}</div>
+          <div class="team-tricode">${game.away_name}<span class="venue-tag venue-away">客</span></div>
           <div class="team-score">${game.away_score}</div>
         </div>
         <div class="score-sep">—</div>
         <div class="team-block">
-          <div class="team-tricode">${game.home_name}</div>
+          <div class="team-tricode">${game.home_name}<span class="venue-tag venue-home">主</span></div>
           <div class="team-score">${game.home_score}</div>
         </div>
       </div>
@@ -510,14 +523,14 @@ function renderUpcomingCard(game) {
     <div class="game-row" style="cursor:default;">
       <div class="score-row" style="align-items:center;">
         <div class="team-block">
-          <div class="team-tricode">${game.away_name}</div>
+          <div class="team-tricode">${game.away_name}<span class="venue-tag venue-away">客</span></div>
           <div class="team-score dim">—</div>
         </div>
         <div style="text-align:center;padding:0 10px;">
           <div class="badge badge-upcoming" style="margin-bottom:4px;">${game.status_label}</div>
         </div>
         <div class="team-block">
-          <div class="team-tricode">${game.home_name}</div>
+          <div class="team-tricode">${game.home_name}<span class="venue-tag venue-home">主</span></div>
           <div class="team-score dim">—</div>
         </div>
       </div>
@@ -539,12 +552,12 @@ function renderFinishedCard(game) {
       </div>
       <div class="score-row">
         <div class="team-block">
-          <div class="team-tricode">${game.away_name}</div>
+          <div class="team-tricode">${game.away_name}<span class="venue-tag venue-away">客</span></div>
           <div class="team-score" style="font-size:22px;">${game.away_score}</div>
         </div>
         <div class="score-sep">—</div>
         <div class="team-block">
-          <div class="team-tricode">${game.home_name}</div>
+          <div class="team-tricode">${game.home_name}<span class="venue-tag venue-home">主</span></div>
           <div class="team-score" style="font-size:22px;">${game.home_score}</div>
         </div>
       </div>
