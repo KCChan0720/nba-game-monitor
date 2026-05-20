@@ -5,7 +5,9 @@ import threading
 from datetime import datetime, timezone
 from typing import List, Optional, Set
 
+import objc
 import rumps
+from Foundation import NSObject
 
 import config as cfg
 from data.fetcher import fetch_today_games, fetch_play_events, MOCK_MODE
@@ -17,6 +19,16 @@ REFRESH_INTERVAL = 10
 HIGHLIGHTS_CHECK_INTERVAL = 300
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+class _ClickDelegate(NSObject):
+    """PyObjC delegate：把状态栏图标的点击直接转发给 App，不显示下拉菜单。"""
+    app_ref = None
+
+    @objc.signature(b'v@:@')
+    def handleClick_(self, sender):
+        if self.app_ref:
+            self.app_ref._open_panel()
 
 
 class NBAMonitorApp(rumps.App):
@@ -37,7 +49,14 @@ class NBAMonitorApp(rumps.App):
         self._highlights_timers: dict = {}
         self._panel_process: Optional[subprocess.Popen] = None
 
-        self._rebuild_menu()
+        # 移除下拉菜单，让点击图标直接打开面板（用 PyObjC 劫持点击行为）
+        self._click_delegate = _ClickDelegate.alloc().init()
+        self._click_delegate.app_ref = self
+        btn = self.nsstatusitem.button()
+        btn.setTarget_(self._click_delegate)
+        btn.setAction_('handleClick:')
+        self.nsstatusitem.setMenu_(None)
+
         self._refresh_data()
         rumps.Timer(self._on_tick, 1).start()
 

@@ -100,7 +100,10 @@ class GameAPI:
         cfg.save_config(config)
 
     def close_panel(self):
+        import signal
         window.destroy()
+        # 同时退出父进程（rumps app）
+        os.kill(os.getppid(), signal.SIGTERM)
 
 
 # ── HTML 路径 ─────────────────────────────────────────────────────────────────
