@@ -96,6 +96,17 @@ class NBAMonitorApp(rumps.App):
         env = os.environ.copy()
         if MOCK_MODE:
             env['NBA_MOCK'] = '1'
+        # 获取图标在屏幕上的坐标，传给 panel.py 做精确定位
+        try:
+            si = self._nsapp.nsstatusitem
+            btn = si.button()
+            win = btn.window()
+            if win:
+                rect = win.convertRectToScreen_(btn.frame())
+                env['NBA_ICON_X'] = str(int(rect.origin.x))
+                env['NBA_ICON_Y'] = str(int(rect.origin.y))  # Cocoa 坐标（y=0 在屏幕底部）
+        except Exception:
+            pass
         self._panel_process = subprocess.Popen(
             [sys.executable, os.path.join(_HERE, 'panel.py')],
             env=env,

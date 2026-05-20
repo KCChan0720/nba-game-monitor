@@ -106,25 +106,62 @@ class GameAPI:
         os.kill(os.getppid(), signal.SIGTERM)
 
 
-# ── HTML 路径 ─────────────────────────────────────────────────────────────────
+# ── 位置计算 ──────────────────────────────────────────────────────────────────
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _HTML_PATH = os.path.join(_HERE, 'ui', 'panel.html')
 
+PANEL_W, PANEL_H = 340, 560
+
+def _calc_position():
+    """
+    计算面板位置：出现在菜单栏图标正下方。
+    macOS Cocoa 坐标系：y=0 在屏幕底部，y 向上增大。
+    pywebview 的 x/y 同样使用 Cocoa 坐标。
+    """
+    try:
+        import AppKit
+        icon_x = int(os.environ.get('NBA_ICON_X', 0))
+        icon_y = int(os.environ.get('NBA_ICON_Y', 0))  # icon 底部 y（Cocoa）
+
+        # 屏幕宽度，防止面板超出右边界
+        screen_w = int(AppKit.NSScreen.mainScreen().frame().size.width)
+
+        # x：让面板右边对齐图标右侧，不超出屏幕
+        px = min(icon_x, screen_w - PANEL_W - 8)
+        px = max(px, 8)
+
+        # y：面板顶部贴着菜单栏底部 = icon_y - panel_height
+        # (在 Cocoa 坐标中，icon_y 是 icon 的底部，即菜单栏底部)
+        py = icon_y - PANEL_H
+
+        return px, py
+    except Exception:
+        return None, None
+
+px, py = _calc_position()
+
+# ── 创建窗口 ───────────────────────────────────────────────────────────────────
 api = GameAPI()
 
 window = webview.create_window(
     title='NBA Monitor',
     url=f'file://{_HTML_PATH}',
     js_api=api,
-    width=340,
-    height=560,
+    width=PANEL_W,
+    height=PANEL_H,
     resizable=False,
     frameless=True,
-    easy_drag=True,
+    easy_drag=False,
     on_top=True,
-    background_color='#EBEBEB',
-    x=None,   # 居中或上次位置
-    y=None,
+    transparent=True,  # 让 CSS border-radius 生效
+    x=px,
+    y=py,
 )
+
+# 失去焦点自动关闭（标准菜单栏面板行为）
+def _on_blur():
+    window.destroy()
+
+window.events.lost_focus += _on_blur
 
 webview.start(debug=False)
