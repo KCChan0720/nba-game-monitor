@@ -61,46 +61,74 @@ def fetch_play_events(game_id: str) -> List[PlayEvent]:
 
 
 def fetch_games_for_date(date_str: str) -> List[Game]:
-    """通过 NBA stats API 获取指定日期的比赛。date_str 格式：'YYYY-MM-DD'"""
+    """
+    通过腾讯体育 API 获取指定日期的 NBA 比赛。
+    date_str 格式：'YYYY-MM-DD'
+    """
+    _TQ_HEADERS = {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
+        'Referer': 'https://sports.qq.com/nba/',
+    }
+    _STATUS_MAP = {'0': GameStatus.UPCOMING, '1': GameStatus.LIVE, '2': GameStatus.FINISHED}
+    # 腾讯球队缩写 → NBA tricode
+    _TQ_TRICODE = {
+        '老鹰': 'ATL', '凯尔特人': 'BOS', '篮网': 'BKN', '黄蜂': 'CHA',
+        '公牛': 'CHI', '骑士': 'CLE', '独行侠': 'DAL', '掘金': 'DEN',
+        '活塞': 'DET', '勇士': 'GSW', '火箭': 'HOU', '步行者': 'IND',
+        '快船': 'LAC', '湖人': 'LAL', '灰熊': 'MEM', '热火': 'MIA',
+        '雄鹿': 'MIL', '森林狼': 'MIN', '鹈鹕': 'NOP', '尼克斯': 'NYK',
+        '雷霆': 'OKC', '魔术': 'ORL', '76人': 'PHI', '太阳': 'PHX',
+        '开拓者': 'POR', '国王': 'SAC', '马刺': 'SAS', '猛龙': 'TOR',
+        '爵士': 'UTA', '奇才': 'WAS',
+    }
     try:
-        from datetime import datetime as _dt
-        dt = _dt.strptime(date_str, '%Y-%m-%d')
-        game_date = dt.strftime('%m/%d/%Y')
-        from nba_api.stats.endpoints import scoreboardv2
-        board = scoreboardv2.ScoreboardV2(game_date=game_date)
-        dfs = board.get_data_frames()
-        headers_df = dfs[0]
-        line_df = dfs[1]
+        url = (
+            f'https://matchweb.sports.qq.com/feeds/type/list'
+            f'?indexID={date_str}&preLimit=0&limit=30&type=1500&indexKey=100000&qimei=nbamonitor'
+        )
+        resp = requests.get(url, headers=_TQ_HEADERS, timeout=_TIMEOUT)
+        resp.raise_for_status()
+        items = resp.json()['data']['info']['type1500']['list']
     except Exception:
         return []
 
     games = []
-    for _, row in headers_df.iterrows():
-        game_id = str(row['GAME_ID'])
-        status_id = int(row['GAME_STATUS_ID'])
-        status = {1: GameStatus.UPCOMING, 2: GameStatus.LIVE, 3: GameStatus.FINISHED}.get(
-            status_id, GameStatus.FINISHED
-        )
-        g_lines = line_df[line_df['GAME_ID'] == row['GAME_ID']]
-        away_tricode = home_tricode = ''
-        away_score = home_score = 0
-        for _, ls in g_lines.iterrows():
-            pts = int(ls['PTS'] or 0) if ls['PTS'] is not None else 0
-            abbr = str(ls['TEAM_ABBREVIATION'])
-            if ls['TEAM_ID'] == row['VISITOR_TEAM_ID']:
-                away_tricode, away_score = abbr, pts
-            else:
-                home_tricode, home_score = abbr, pts
+    seen_matchups: set = set()
+    for item in items:
+        m = item.get('matchInfo', {})
+        if m.get('matchType') != '2':
+            continue
+        left  = _TQ_TRICODE.get(m.get('leftName', ''),  '')
+        right = _TQ_TRICODE.get(m.get('rightName', ''), '')
+        if not left or not right:
+            continue  # 过滤"待定"场次
+        start_time = m.get('startTime', '')
+        # NBA 比赛日期（美东）对应北京时间是下一天上午
+        # 只保留 startTime 在 date_str 当天或后一天之内的比赛
+        from datetime import datetime as _dt2, timedelta as _td
+        try:
+            st = _dt2.strptime(start_time[:10], '%Y-%m-%d').date()
+            req = _dt2.strptime(date_str, '%Y-%m-%d').date()
+            if not (req <= st <= req + _td(days=1)):
+                continue
+        except Exception:
+            pass
+        # 去重：同一组对决只保留一条
+        matchup_key = tuple(sorted([left, right]))
+        if matchup_key in seen_matchups:
+            continue
+        seen_matchups.add(matchup_key)
+        status = _STATUS_MAP.get(m.get('matchPeriod', '2'), GameStatus.FINISHED)
         games.append(Game(
-            game_id=game_id,
-            home_tricode=home_tricode,
-            away_tricode=away_tricode,
-            home_score=home_score,
-            away_score=away_score,
+            game_id=m.get('mid', ''),
+            home_tricode=right,
+            away_tricode=left,
+            home_score=int(m.get('rightGoal', 0) or 0),
+            away_score=int(m.get('leftGoal', 0) or 0),
             status=status,
             period=0,
             clock='',
-            start_time_utc='',
+            start_time_utc=start_time,
         ))
     return sort_games(games)
 
