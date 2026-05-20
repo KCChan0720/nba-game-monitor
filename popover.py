@@ -51,11 +51,15 @@ def build_panel_data() -> dict:
         events = []
         if g.status == GameStatus.LIVE:
             for e in fetch_play_events(g.game_id):
+                score_str = ''
+                if e.score_away and e.score_home:
+                    score_str = f'{e.score_away}–{e.score_home}'
                 events.append({
                     'clock': _fmt_event_clock(e.clock),
                     'team': e.team_tricode,
                     'player': get_player_name_zh(_full_player_name(e.description)),
                     'action': _ACTION_ZH.get(e.action_type, e.action_type),
+                    'score': score_str,
                 })
         games_json.append({
             'game_id': g.game_id,

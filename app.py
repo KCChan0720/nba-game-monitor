@@ -120,8 +120,8 @@ class NBAMonitorApp(rumps.App):
 
     def _prompt_alan_url(self):
         w = rumps.Window(
-            message='请输入艾伦解说的直播链接：',
-            title='艾伦解说',
+            message='请输入直播网站的直播链接：',
+            title='直播网站',
             default_text='',
             ok='保存并打开',
             cancel='取消',

@@ -19,6 +19,8 @@ class PlayEvent:
     period: int
     clock: str
     action_type: str  # '2pt', '3pt', 'rebound', 'assist', 'freethrow', 'turnover', etc.
+    score_away: str = ''   # 本次事件后的客队比分，如 "102"
+    score_home: str = ''   # 本次事件后的主队比分，如 "98"
 
 
 @dataclass

@@ -269,7 +269,7 @@
 
 <!-- Header -->
 <div class="header">
-  <span class="header-title">🏀 NBA Today</span>
+  <span class="header-title">🏀 NBA直播</span>
   <span class="header-date" id="today-date"></span>
 </div>
 
@@ -288,7 +288,7 @@
       <span class="notif-dot"></span>赛事播报
     </button>
     <div class="ctrl-sep"></div>
-    <button class="ctrl-btn" onclick="openAlan()">🎙 艾伦解说</button>
+    <button class="ctrl-btn" onclick="openAlan()">🎙 直播网站</button>
     <div class="ctrl-sep"></div>
     <button class="ctrl-btn danger" onclick="quitApp()">⏻</button>
   </div>
@@ -430,7 +430,8 @@ function renderLiveCard(game) {
           <div class="event-item">
             <span class="event-clock">${e.clock}</span>
             <span class="event-team" style="${getTeamStyle(e.team)}">${e.team}</span>
-            <span class="event-desc">${e.player}&nbsp;&nbsp;${e.action}</span>
+            <span class="event-desc">${e.player}&nbsp;${e.action}</span>
+            ${e.score ? `<span style="color:#AEAEB2;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap;">${e.score}</span>` : ''}
           </div>`).join('')}
       </div>`
     : `<div class="events-panel" id="ev-${game.game_id}">
