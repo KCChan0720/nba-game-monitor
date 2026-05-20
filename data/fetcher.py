@@ -1,6 +1,40 @@
+import os
 from typing import List
 import requests
 from .models import Game, PlayEvent, GameStatus
+
+# 启动时设置环境变量 NBA_MOCK=1 可使用 mock 数据，方便在无赛程时预览所有 UI 状态
+MOCK_MODE = os.environ.get('NBA_MOCK', '') == '1'
+
+_MOCK_GAMES = [
+    Game('mock_live_1', 'GSW', 'LAL', 102, 98, GameStatus.LIVE, 3, 'PT04M21.00S', ''),
+    Game('mock_live_2', 'BOS', 'MIA', 110, 82, GameStatus.LIVE, 4, 'PT01M05.00S', ''),
+    Game('mock_up_1',   'DEN', 'PHX', 0,   0,  GameStatus.UPCOMING, 0, '', '2099-01-01T11:30:00Z'),
+    Game('mock_up_2',   'NYK', 'BKN', 0,   0,  GameStatus.UPCOMING, 0, '', '2099-01-01T14:00:00Z'),
+    Game('mock_fin_1',  'CLE', 'MIL', 118, 112, GameStatus.FINISHED, 4, '', ''),
+    Game('mock_fin_2',  'OKC', 'SAS', 95,  88,  GameStatus.FINISHED, 4, '', ''),
+    Game('mock_fin_3',  'NOP', 'MEM', 101, 99,  GameStatus.FINISHED, 4, '', ''),
+]
+
+_MOCK_EVENTS = {
+    'mock_live_1': [
+        PlayEvent(1,  'GSW', 'Stephen Curry 3PT Jump Shot (32 PTS)',    3, 'PT04M21.00S', '3pt'),
+        PlayEvent(2,  'LAL', 'LeBron James Driving Layup (28 PTS)',      3, 'PT03M55.00S', '2pt'),
+        PlayEvent(3,  'GSW', 'Draymond Green Defensive Rebound',         3, 'PT03M40.00S', 'rebound'),
+        PlayEvent(4,  'LAL', 'Anthony Davis Block',                      3, 'PT03M20.00S', 'block'),
+        PlayEvent(5,  'GSW', 'Klay Thompson 3PT Jump Shot (18 PTS)',     3, 'PT02M50.00S', '3pt'),
+        PlayEvent(6,  'LAL', 'Austin Reaves Free Throw (8 PTS)',         3, 'PT02M10.00S', 'freethrow'),
+        PlayEvent(7,  'GSW', 'Stephen Curry Assist',                     3, 'PT01M45.00S', 'assist'),
+        PlayEvent(8,  'LAL', 'LeBron James Steal',                       3, 'PT01M20.00S', 'steal'),
+        PlayEvent(9,  'GSW', 'Andrew Wiggins Driving Dunk (14 PTS)',     3, 'PT00M55.00S', '2pt'),
+        PlayEvent(10, 'LAL', 'Anthony Davis Turnaround Jumper (22 PTS)', 3, 'PT00M30.00S', '2pt'),
+    ],
+    'mock_live_2': [
+        PlayEvent(1,  'BOS', 'Jayson Tatum 3PT Jump Shot (28 PTS)',  4, 'PT01M05.00S', '3pt'),
+        PlayEvent(2,  'MIA', 'Jimmy Butler Free Throw (16 PTS)',      4, 'PT00M48.00S', 'freethrow'),
+        PlayEvent(3,  'BOS', 'Jaylen Brown Assist',                   4, 'PT00M30.00S', 'assist'),
+    ],
+}
 
 _NBA_HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
@@ -17,6 +51,8 @@ _NOTABLE_ACTION_TYPES = {'2pt', '3pt', 'freethrow', 'rebound', 'assist', 'turnov
 
 
 def fetch_today_games() -> List[Game]:
+    if MOCK_MODE:
+        return sort_games(list(_MOCK_GAMES))
     resp = requests.get(_SCOREBOARD_URL, headers=_NBA_HEADERS, timeout=_TIMEOUT)
     resp.raise_for_status()
     data = resp.json()
@@ -38,6 +74,8 @@ def fetch_today_games() -> List[Game]:
 
 
 def fetch_play_events(game_id: str) -> List[PlayEvent]:
+    if MOCK_MODE:
+        return list(_MOCK_EVENTS.get(game_id, []))
     url = _PLAYBYPLAY_URL.format(game_id=game_id)
     resp = requests.get(url, headers=_NBA_HEADERS, timeout=_TIMEOUT)
     resp.raise_for_status()
@@ -55,7 +93,7 @@ def fetch_play_events(game_id: str) -> List[PlayEvent]:
             clock=action.get('clock', ''),
             action_type=action_type,
         ))
-    return events[-10:]  # most recent 10 notable events
+    return events[-10:]
 
 
 def sort_games(games: List[Game]) -> List[Game]:

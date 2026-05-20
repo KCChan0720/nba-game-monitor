@@ -8,7 +8,7 @@ from typing import List, Optional, Set
 import rumps
 
 import config as cfg
-from data.fetcher import fetch_today_games, fetch_play_events
+from data.fetcher import fetch_today_games, fetch_play_events, MOCK_MODE
 from data.models import Game, GameStatus
 from highlights import check_highlights_available, get_highlights_url
 from notifier import notify_score_event, notify_game_starting, notify_game_final
@@ -22,6 +22,11 @@ class NBAMonitorApp(rumps.App):
     def __init__(self):
         super().__init__('🏀', quit_button=None)
         self._config = cfg.load_config()
+        if MOCK_MODE:
+            # 预置一条集锦缓存，用于测试「有集锦」按钮激活状态
+            self._config['highlights_cache'].setdefault(
+                'mock_fin_1', 'https://nba.qq.com/search.html?query=CLE+MIL+highlights'
+            )
         self._games: List[Game] = []
         self._expanded_game_id: Optional[str] = None
         self._show_all: bool = False
