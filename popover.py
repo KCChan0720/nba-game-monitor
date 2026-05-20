@@ -19,6 +19,7 @@ import config as cfg
 from data.fetcher import fetch_today_games, fetch_play_events, fetch_games_for_date, today_str
 from data.models import GameStatus
 from event_formatter import format_event_zh, fmt_clock
+from highlights import check_highlights_available
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _HTML_PATH = os.path.join(_HERE, 'ui', 'panel.html')
@@ -36,6 +37,20 @@ TEAM_NAMES_ZH = {
 
 
 # ── 数据构建 ─────────────────────────────────────────────────────────────────
+
+def _get_highlights_url(game_id: str, status, config: dict) -> str:
+    """先查缓存，缓存没有时对已结束比赛直接检测并写入缓存。"""
+    cached = config['highlights_cache'].get(game_id, '')
+    if cached:
+        return cached
+    if status != GameStatus.FINISHED:
+        return ''
+    url = check_highlights_available(game_id)
+    if url:
+        config['highlights_cache'][game_id] = url
+        cfg.save_config(config)
+    return url or ''
+
 
 def build_panel_data(date_str: str = '') -> dict:
     """获取比赛数据，返回可直接序列化为 JSON 的 dict。date_str 为空表示今天。"""
@@ -70,7 +85,7 @@ def build_panel_data(date_str: str = '') -> dict:
             'status': g.status.name,
             'status_label': g.status_label(),
             'events': events,
-            'highlights_url': config['highlights_cache'].get(g.game_id, ''),
+            'highlights_url': _get_highlights_url(g.game_id, g.status, config),
         })
     return {
         'games': games_json,

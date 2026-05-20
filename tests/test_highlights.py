@@ -1,30 +1,50 @@
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock
 import highlights
 
 
-def test_get_highlights_url_returns_tencent_search_url():
-    url = highlights.get_highlights_url('LAL', 'GSW')
-    assert 'nba.qq.com' in url
-    assert 'LAL' in url or 'GSW' in url
+def test_tencent_mid_from_nba_id():
+    assert highlights._tencent_mid('0042500301') == '100000:10042500301'
 
 
-def test_check_highlights_available_returns_true_on_200_with_video(monkeypatch):
+def test_tencent_mid_already_tencent():
+    assert highlights._tencent_mid('100000:10042500301') == '100000:10042500301'
+
+
+def test_check_highlights_returns_url_on_match(monkeypatch):
     mock_resp = MagicMock()
     mock_resp.status_code = 200
-    mock_resp.text = '<html><div class="highlight-video">LAL vs GSW Highlights</div></html>'
+    mock_resp.json.return_value = {
+        'data': {
+            'replay': [{
+                'list': [{
+                    'cateDesc': '集锦',
+                    'playUrl': 'https://v.qq.com/x/page/abc123.html',
+                }]
+            }]
+        }
+    }
     monkeypatch.setattr('highlights.requests.get', lambda *a, **kw: mock_resp)
-    assert highlights.check_highlights_available('LAL', 'GSW') is True
+    result = highlights.check_highlights_available('0042500301')
+    assert result == 'https://v.qq.com/x/page/abc123.html'
 
 
-def test_check_highlights_available_returns_false_on_404(monkeypatch):
+def test_check_highlights_returns_none_on_404(monkeypatch):
     mock_resp = MagicMock()
     mock_resp.status_code = 404
     monkeypatch.setattr('highlights.requests.get', lambda *a, **kw: mock_resp)
-    assert highlights.check_highlights_available('LAL', 'GSW') is False
+    assert highlights.check_highlights_available('0042500301') is None
 
 
-def test_check_highlights_available_returns_false_on_exception(monkeypatch):
+def test_check_highlights_returns_none_on_exception(monkeypatch):
     def raise_exc(*a, **kw):
         raise Exception('network error')
     monkeypatch.setattr('highlights.requests.get', raise_exc)
-    assert highlights.check_highlights_available('LAL', 'GSW') is False
+    assert highlights.check_highlights_available('0042500301') is None
+
+
+def test_check_highlights_returns_none_when_no_replay(monkeypatch):
+    mock_resp = MagicMock()
+    mock_resp.status_code = 200
+    mock_resp.json.return_value = {'data': {'replay': []}}
+    monkeypatch.setattr('highlights.requests.get', lambda *a, **kw: mock_resp)
+    assert highlights.check_highlights_available('0042500301') is None

@@ -11,7 +11,7 @@ from Foundation import NSObject
 import config as cfg
 from data.fetcher import fetch_today_games, fetch_play_events
 from data.models import Game, GameStatus
-from highlights import check_highlights_available, get_highlights_url
+from highlights import check_highlights_available
 from notifier import notify_score_event, notify_game_starting, notify_game_final
 
 REFRESH_INTERVAL = 10
@@ -90,13 +90,13 @@ class NBAMonitorApp(rumps.App):
 
     def _show_panel(self):
         # 推送最新数据到 WKWebView
-        self._push_data()
-        # 从状态栏按钮位置弹出 popover
+        # 先立即弹出面板，再异步推送数据（避免网络请求阻塞弹出动画）
         btn = self._nsapp.nsstatusitem.button()
         from AppKit import NSRectEdgeMinY
         self._popover.showRelativeToRect_ofView_preferredEdge_(
             btn.bounds(), btn, NSRectEdgeMinY
         )
+        threading.Thread(target=self._push_data, daemon=True).start()
 
     def _push_data(self):
         """把最新比赛数据推送到 WKWebView。"""
@@ -211,8 +211,8 @@ class NBAMonitorApp(rumps.App):
     def _poll_highlights(self, game: Game):
         import time
         for _ in range(12):
-            if check_highlights_available(game.home_tricode, game.away_tricode):
-                url = get_highlights_url(game.home_tricode, game.away_tricode)
+            url = check_highlights_available(game.game_id)
+            if url:
                 self._config['highlights_cache'][game.game_id] = url
                 cfg.save_config(self._config)
                 return
