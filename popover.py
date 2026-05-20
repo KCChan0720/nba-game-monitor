@@ -1,0 +1,186 @@
+"""
+popover.py — NSPopover + WKWebView 实现
+
+使用苹果原生组件：
+- NSPopover: 自动定位在图标正下方、自动收起（点外面关闭）
+- WKWebView: 加载 panel.html，显示丰富的卡片 UI
+- WKScriptMessageHandler: JS ↔ Python 双向通信桥
+"""
+import json
+import os
+import subprocess
+
+import objc
+from Foundation import NSObject, NSURL, NSMakeRect
+from AppKit import NSPopover, NSSize, NSViewController, NSRectEdgeMinY
+from WebKit import WKWebView, WKWebViewConfiguration, WKUserContentController
+
+import config as cfg
+from data.fetcher import fetch_today_games, fetch_play_events, MOCK_MODE
+from data.models import GameStatus
+from player_names_zh import get_player_name_zh
+from ui.menu_builder import _ACTION_ZH, _full_player_name, _fmt_event_clock
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_HTML_PATH = os.path.join(_HERE, 'ui', 'panel.html')
+
+
+# ── 数据构建 ─────────────────────────────────────────────────────────────────
+
+def build_panel_data() -> dict:
+    """获取比赛数据，返回可直接序列化为 JSON 的 dict。"""
+    config = cfg.load_config()
+    if MOCK_MODE:
+        config['highlights_cache'].setdefault(
+            'mock_fin_1', 'https://nba.qq.com/search.html?query=CLE+MIL+highlights'
+        )
+    games = fetch_today_games()
+    games_json = []
+    for g in games:
+        events = []
+        if g.status == GameStatus.LIVE:
+            for e in fetch_play_events(g.game_id):
+                events.append({
+                    'clock': _fmt_event_clock(e.clock),
+                    'team': e.team_tricode,
+                    'player': get_player_name_zh(_full_player_name(e.description)),
+                    'action': _ACTION_ZH.get(e.action_type, e.action_type),
+                })
+        games_json.append({
+            'game_id': g.game_id,
+            'home_tricode': g.home_tricode,
+            'away_tricode': g.away_tricode,
+            'home_score': g.home_score,
+            'away_score': g.away_score,
+            'status': g.status.name,
+            'status_label': g.status_label(),
+            'events': events,
+            'highlights_url': config['highlights_cache'].get(g.game_id, ''),
+        })
+    return {
+        'games': games_json,
+        'notifications_enabled': config['notifications_enabled'],
+    }
+
+
+# ── JS ↔ Python 消息桥 ────────────────────────────────────────────────────────
+
+class _MessageHandler(NSObject):
+    """
+    WKScriptMessageHandler。
+    JS 调用：window.webkit.messageHandlers.nba.postMessage({action, callbackId, ...})
+    Python 回调：evaluateJavaScript('nbaAPIRespond("id", result)')
+    """
+
+    @objc.python_method
+    def setup(self, webview, popover, app_ref):
+        self._webview = webview
+        self._popover = popover
+        self._app = app_ref
+
+    def userContentController_didReceiveScriptMessage_(self, ucc, message):
+        try:
+            body = dict(message.body())
+            action = body.get('action', '')
+            cb = body.get('callbackId', '')
+            result = self._dispatch(action, body)
+            if cb:
+                js = f'nbaAPIRespond("{cb}", {json.dumps(result)})'
+                self._webview.evaluateJavaScript_completionHandler_(js, None)
+        except Exception:
+            pass
+
+    @objc.python_method
+    def _dispatch(self, action, body):
+        if action == 'get_data':
+            try:
+                return build_panel_data()
+            except Exception as e:
+                return {'error': str(e), 'games': [], 'notifications_enabled': True}
+
+        elif action == 'toggle_notifications':
+            c = cfg.load_config()
+            c['notifications_enabled'] = not c['notifications_enabled']
+            cfg.save_config(c)
+            return {'notifications_enabled': c['notifications_enabled']}
+
+        elif action == 'open_url':
+            url = body.get('url', '')
+            if url:
+                subprocess.Popen(['open', '-a', 'Google Chrome', url])
+
+        elif action == 'open_alan':
+            c = cfg.load_config()
+            url = c.get('alan_url', '')
+            if url:
+                subprocess.Popen(['open', '-a', 'Google Chrome', url])
+            elif self._app:
+                self._app._prompt_alan_url()
+
+        elif action == 'save_alan_url':
+            c = cfg.load_config()
+            c['alan_url'] = body.get('url', '')
+            cfg.save_config(c)
+
+        elif action == 'close_panel':
+            if self._popover:
+                self._popover.close()
+
+        elif action == 'quit_app':
+            if self._popover:
+                self._popover.close()
+            import rumps
+            rumps.quit_application()
+
+        return {}
+
+
+# ── NSViewController ──────────────────────────────────────────────────────────
+
+class _PanelVC(NSViewController):
+    """NSPopover 需要一个 ViewController 持有 View。"""
+
+    @objc.python_method
+    def setup(self, webview):
+        self._wkview = webview
+
+    def loadView(self):
+        self.setView_(self._wkview)
+
+
+# ── 对外接口 ──────────────────────────────────────────────────────────────────
+
+def create_popover(app_ref):
+    """
+    创建并返回 (NSPopover, WKWebView, _MessageHandler)。
+    在 rumps 的 run loop 启动后调用（需要主线程）。
+    """
+    # WKWebView 配置
+    ucc = WKUserContentController.alloc().init()
+    msg_handler = _MessageHandler.alloc().init()
+    ucc.addScriptMessageHandler_name_(msg_handler, 'nba')
+
+    wk_config = WKWebViewConfiguration.alloc().init()
+    wk_config.setUserContentController_(ucc)
+
+    webview = WKWebView.alloc().initWithFrame_configuration_(
+        NSMakeRect(0, 0, 340, 560), wk_config
+    )
+
+    # 加载 HTML
+    html_url = NSURL.fileURLWithPath_(_HTML_PATH)
+    webview.loadFileURL_allowingReadAccessToURL_(html_url, html_url)
+
+    # ViewController
+    vc = _PanelVC.alloc().initWithNibName_bundle_(None, None)
+    vc.setup(webview)
+    vc.loadView()
+
+    # NSPopover
+    popover = NSPopover.alloc().init()
+    popover.setContentSize_(NSSize(340, 560))
+    popover.setBehavior_(1)   # NSPopoverBehaviorTransient：点外部自动关
+    popover.setContentViewController_(vc)
+
+    msg_handler.setup(webview, popover, app_ref)
+    return popover, webview, msg_handler

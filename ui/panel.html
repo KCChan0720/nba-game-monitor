@@ -307,40 +307,62 @@ const ACTION_ZH = {
   'steal': '抢断', 'turnover': '失误'
 };
 
+// ── WKWebView JS Bridge ───────────────────────────
+// Python 通过 evaluateJavaScript 调用 nbaAPIRespond / updateFromPython
+// JS 通过 window.webkit.messageHandlers.nba.postMessage 调用 Python
+
+const nbaAPI = {
+  _cbs: {}, _n: 0,
+  _call(action, params = {}) {
+    return new Promise(resolve => {
+      const id = 'cb' + (++this._n);
+      this._cbs[id] = resolve;
+      window.webkit.messageHandlers.nba.postMessage({ action, callbackId: id, ...params });
+    });
+  },
+  getData()               { return this._call('get_data'); },
+  toggleNotifications()   { return this._call('toggle_notifications'); },
+  openUrl(url)            { return this._call('open_url', { url }); },
+  openAlan()              { return this._call('open_alan'); },
+  saveAlanUrl(url)        { return this._call('save_alan_url', { url }); },
+  closePanel()            { return this._call('close_panel'); },
+  quitApp()               { return this._call('quit_app'); },
+};
+
+// Python 回调
+function nbaAPIRespond(id, result) {
+  if (nbaAPI._cbs[id]) { nbaAPI._cbs[id](result); delete nbaAPI._cbs[id]; }
+}
+
+// Python 主动推送数据（每次 popover 打开时）
+function updateFromPython(data) {
+  games = data.games || [];
+  notificationsEnabled = data.notifications_enabled;
+  render();
+}
+
 // ── Init ─────────────────────────────────────────
 document.getElementById('today-date').textContent = formatDate(new Date());
-
-// 失去焦点自动关闭 — 延迟 800ms 后才生效，避免窗口刚打开时误触发
-setTimeout(function() {
-  window.addEventListener('blur', function() {
-    if (window.pywebview && window.pywebview.api) {
-      window.pywebview.api.close_panel();
-    }
-  });
-}, 800);
 
 function formatDate(d) {
   return `${d.getMonth()+1}月${d.getDate()}日`;
 }
 
-// Wait for pywebview API to be ready, then start
-window.addEventListener('pywebviewready', function() {
-  loadData();
+// 页面加载完成后显示加载中状态，等待 Python 推送数据
+document.addEventListener('DOMContentLoaded', function() {
   startCountdown();
 });
 
 // ── Data loading ──────────────────────────────────
 async function loadData() {
   try {
-    const raw = await window.pywebview.api.get_data();
-    const result = JSON.parse(raw);
-    if (result.error) {
-      showError(result.error);
-      return;
+    const result = await nbaAPI.getData();
+    if (result && result.error) { showError(result.error); return; }
+    if (result) {
+      games = result.games || [];
+      notificationsEnabled = result.notifications_enabled;
+      render();
     }
-    games = result.games;
-    notificationsEnabled = result.notifications_enabled;
-    render();
   } catch(e) {
     showError(e.toString());
   }
@@ -542,27 +564,25 @@ function toggleShowAll() {
 }
 
 function openHighlights(url) {
-  window.pywebview.api.open_url(url);
+  nbaAPI.openUrl(url);
 }
 
 function openAlan() {
-  window.pywebview.api.open_alan();
+  nbaAPI.openAlan();
 }
 
 function toggleNotifications() {
-  window.pywebview.api.toggle_notifications().then(raw => {
-    const r = JSON.parse(raw);
-    notificationsEnabled = r.notifications_enabled;
-    render();
+  nbaAPI.toggleNotifications().then(r => {
+    if (r) { notificationsEnabled = r.notifications_enabled; render(); }
   });
 }
 
 function closePanel() {
-  window.pywebview.api.close_panel();
+  nbaAPI.closePanel();
 }
 
 function quitApp() {
-  window.pywebview.api.quit_app();
+  nbaAPI.quitApp();
 }
 
 function showError(msg) {
