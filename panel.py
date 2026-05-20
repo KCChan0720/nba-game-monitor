@@ -158,10 +158,6 @@ window = webview.create_window(
     y=py,
 )
 
-# 失去焦点自动关闭（标准菜单栏面板行为）
-def _on_blur():
-    window.destroy()
-
-window.events.lost_focus += _on_blur
+# 失去焦点自动关闭通过 HTML 里的 window.blur 事件触发（见 panel.html）
 
 webview.start(debug=False)
