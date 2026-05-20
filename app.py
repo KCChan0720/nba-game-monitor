@@ -51,8 +51,8 @@ class NBAMonitorApp(rumps.App):
         self._click_delegate = _ClickDelegate.alloc().init()
         self._click_delegate.app_ref = self
 
-        # 0.3s 后初始化 popover + 劫持图标点击（需要 run loop 已启动）
-        rumps.Timer(self._setup, 0.3).start()
+        # 尽快初始化 popover + 劫持图标点击（需要 run loop 已启动）
+        rumps.Timer(self._setup, 0.05).start()
 
         self._refresh_data()
         rumps.Timer(self._on_tick, REFRESH_INTERVAL).start()

@@ -103,11 +103,11 @@
   }
   .team-block { text-align: center; flex: 1; }
   .team-tricode {
-    font-size: 10px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 600;
     color: #6C6C70;
-    letter-spacing: 0.5px;
     margin-bottom: 1px;
+    white-space: nowrap;
   }
   .team-score {
     font-size: 28px;
@@ -383,9 +383,11 @@ function startCountdown() {
 
 // ── Render ────────────────────────────────────────
 function render() {
-  // Update notification button state
   const nb = document.getElementById('notif-btn');
   nb.className = `ctrl-btn ${notificationsEnabled ? 'notif-on' : 'notif-off'}`;
+  // 保存滚动位置，避免展开时页面跳动
+  const sl = document.getElementById('game-list');
+  const savedScroll = sl ? sl.scrollTop : 0;
 
   const live = games.filter(g => g.status === 'LIVE');
   const upcoming = games.filter(g => g.status === 'UPCOMING');
@@ -441,7 +443,9 @@ function render() {
     }
   }
 
-  document.getElementById('game-list').innerHTML = html;
+  const el = document.getElementById('game-list');
+  el.innerHTML = html;
+  el.scrollTop = savedScroll;  // 恢复滚动位置，展开不跳页
 }
 
 function renderGameCard(game, isExpanded) {
@@ -482,12 +486,12 @@ function renderLiveCard(game, expanded) {
       </div>
       <div class="score-row">
         <div class="team-block">
-          <div class="team-tricode">${game.away_tricode}</div>
+          <div class="team-tricode">${game.away_name}</div>
           <div class="team-score">${game.away_score}</div>
         </div>
         <div class="score-sep">—</div>
         <div class="team-block">
-          <div class="team-tricode">${game.home_tricode}</div>
+          <div class="team-tricode">${game.home_name}</div>
           <div class="team-score">${game.home_score}</div>
         </div>
       </div>
@@ -504,14 +508,14 @@ function renderUpcomingCard(game) {
     <div class="game-row" style="cursor:default;">
       <div class="score-row" style="align-items:center;">
         <div class="team-block">
-          <div class="team-tricode">${game.away_tricode}</div>
+          <div class="team-tricode">${game.away_name}</div>
           <div class="team-score dim">—</div>
         </div>
         <div style="text-align:center;padding:0 10px;">
           <div class="badge badge-upcoming" style="margin-bottom:4px;">${game.status_label}</div>
         </div>
         <div class="team-block">
-          <div class="team-tricode">${game.home_tricode}</div>
+          <div class="team-tricode">${game.home_name}</div>
           <div class="team-score dim">—</div>
         </div>
       </div>
@@ -533,12 +537,12 @@ function renderFinishedCard(game) {
       </div>
       <div class="score-row">
         <div class="team-block">
-          <div class="team-tricode">${game.away_tricode}</div>
+          <div class="team-tricode">${game.away_name}</div>
           <div class="team-score" style="font-size:22px;">${game.away_score}</div>
         </div>
         <div class="score-sep">—</div>
         <div class="team-block">
-          <div class="team-tricode">${game.home_tricode}</div>
+          <div class="team-tricode">${game.home_name}</div>
           <div class="team-score" style="font-size:22px;">${game.home_score}</div>
         </div>
       </div>
