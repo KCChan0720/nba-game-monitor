@@ -1,6 +1,9 @@
+import re
 import subprocess
 from typing import List, Optional, Callable, Dict
+
 import rumps
+
 from data.models import Game, GameStatus
 
 VISIBLE_DEFAULT = 5
@@ -118,7 +121,6 @@ def _game_row_title(game: Game) -> str:
 
 
 def _fmt_event_clock(clock: str) -> str:
-    import re
     m = re.match(r'PT(\d+)M([\d.]+)S', clock)
     if m:
         return f'{int(m.group(1))}:{int(float(m.group(2))):02d}'

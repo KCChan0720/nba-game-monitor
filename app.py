@@ -1,6 +1,8 @@
 # app.py
 import subprocess
 import threading
+import time
+from datetime import datetime, timezone
 from typing import List, Optional, Set
 
 import rumps
@@ -81,7 +83,6 @@ class NBAMonitorApp(rumps.App):
             return
         if game.game_id in self._notified_starting:
             return
-        from datetime import datetime, timezone
         try:
             start = datetime.fromisoformat(game.start_time_utc.replace('Z', '+00:00'))
             now = datetime.now(timezone.utc)
@@ -113,7 +114,6 @@ class NBAMonitorApp(rumps.App):
         ).start()
 
     def _poll_highlights(self, game: Game):
-        import time
         for _ in range(12):  # try for up to 1 hour (12 × 5 min)
             if check_highlights_available(game.home_tricode, game.away_tricode):
                 url = get_highlights_url(game.home_tricode, game.away_tricode)
