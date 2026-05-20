@@ -17,18 +17,17 @@ from notifier import notify_score_event, notify_game_starting, notify_game_final
 
 REFRESH_INTERVAL = 10
 HIGHLIGHTS_CHECK_INTERVAL = 300
-
+PANEL_W, PANEL_H = 340, 560
 _HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 class _ClickDelegate(NSObject):
-    """PyObjC delegate：把状态栏图标的点击直接转发给 App，不显示下拉菜单。"""
     app_ref = None
 
     @objc.signature(b'v@:@')
     def handleClick_(self, sender):
         if self.app_ref:
-            self.app_ref._open_panel()
+            self.app_ref._toggle_panel()
 
 
 class NBAMonitorApp(rumps.App):
@@ -42,39 +41,23 @@ class NBAMonitorApp(rumps.App):
             )
 
         self._games: List[Game] = []
+        self._panel_process: Optional[subprocess.Popen] = None
+        self._icon_patched = False
         self._seen_event_ids: Set[int] = set()
         self._notified_starting: Set[str] = set()
         self._notified_final: Set[str] = set()
-        self._refresh_countdown = REFRESH_INTERVAL
         self._highlights_timers: dict = {}
-        self._panel_process: Optional[subprocess.Popen] = None
-        self._icon_patched = False
 
         self._click_delegate = _ClickDelegate.alloc().init()
         self._click_delegate.app_ref = self
 
+        rumps.Timer(self._patch_icon_click, 0.3).start()
         self._refresh_data()
-        rumps.Timer(self._on_tick, 1).start()
-        # _nsapp 在 run() 里创建，用短延迟 Timer 在 run loop 启动后再打补丁
-        rumps.Timer(self._patch_icon_click, 0.2).start()
+        rumps.Timer(self._on_tick, REFRESH_INTERVAL).start()
 
-    # ── Menu ─────────────────────────────────────────────────────────────────
-
-    def _rebuild_menu(self):
-        notif_icon = '🔔' if self._config['notifications_enabled'] else '🔕'
-        self.menu = [
-            rumps.MenuItem('📺 打开比赛面板', callback=self._open_panel),
-            None,
-            rumps.MenuItem(f'{notif_icon} 赛事播报', callback=self._toggle_notifications),
-            rumps.MenuItem('🎙 艾伦解说', callback=self._on_alan),
-            None,
-            rumps.MenuItem('退出', callback=lambda _: self._quit()),
-        ]
-
-    # ── Icon click patch ──────────────────────────────────────────────────────
+    # ── Icon patch ────────────────────────────────────────────────────────────
 
     def _patch_icon_click(self, timer):
-        """run loop 启动后执行一次：移除下拉菜单，改为直接点击打开面板。"""
         timer.stop()
         if self._icon_patched:
             return
@@ -84,27 +67,30 @@ class NBAMonitorApp(rumps.App):
             si.button().setAction_('handleClick:')
             si.setMenu_(None)
             self._icon_patched = True
-        except Exception as e:
-            pass  # 如果失败保持默认菜单行为
+        except Exception:
+            pass
 
     # ── Panel ─────────────────────────────────────────────────────────────────
 
-    def _open_panel(self, _=None):
-        # 如果面板已在运行就不重复打开
+    def _toggle_panel(self):
+        # 面板已在运行就忽略（用户点外面关了面板后进程会退出）
         if self._panel_process and self._panel_process.poll() is None:
             return
+        self._launch_panel()
+
+    def _launch_panel(self):
         env = os.environ.copy()
         if MOCK_MODE:
             env['NBA_MOCK'] = '1'
-        # 获取图标在屏幕上的坐标，传给 panel.py 做精确定位
+        # 传递图标坐标给 panel.py
         try:
             si = self._nsapp.nsstatusitem
-            btn = si.button()
-            win = btn.window()
+            win = si.button().window()
             if win:
-                rect = win.convertRectToScreen_(btn.frame())
+                import AppKit
+                rect = win.convertRectToScreen_(si.button().frame())
                 env['NBA_ICON_X'] = str(int(rect.origin.x))
-                env['NBA_ICON_Y'] = str(int(rect.origin.y))  # Cocoa 坐标（y=0 在屏幕底部）
+                env['NBA_ICON_Y'] = str(int(rect.origin.y))
         except Exception:
             pass
         self._panel_process = subprocess.Popen(
@@ -115,10 +101,7 @@ class NBAMonitorApp(rumps.App):
     # ── Timer ─────────────────────────────────────────────────────────────────
 
     def _on_tick(self, _):
-        self._refresh_countdown -= 1
-        if self._refresh_countdown <= 0:
-            self._refresh_countdown = REFRESH_INTERVAL
-            threading.Thread(target=self._refresh_data, daemon=True).start()
+        threading.Thread(target=self._refresh_data, daemon=True).start()
 
     # ── Data ──────────────────────────────────────────────────────────────────
 
@@ -197,35 +180,3 @@ class NBAMonitorApp(rumps.App):
                 cfg.save_config(self._config)
                 return
             time.sleep(HIGHLIGHTS_CHECK_INTERVAL)
-
-    # ── Callbacks ─────────────────────────────────────────────────────────────
-
-    def _toggle_notifications(self, _):
-        self._config['notifications_enabled'] = not self._config['notifications_enabled']
-        cfg.save_config(self._config)
-        self._rebuild_menu()
-
-    def _on_alan(self, _):
-        url = self._config.get('alan_url', '')
-        if not url:
-            w = rumps.Window(
-                message='请输入艾伦解说的直播链接：',
-                title='艾伦解说',
-                default_text='',
-                ok='保存并打开',
-                cancel='取消',
-                dimensions=(400, 24),
-            )
-            response = w.run()
-            if response.clicked and response.text.strip():
-                url = response.text.strip()
-                self._config['alan_url'] = url
-                cfg.save_config(self._config)
-            else:
-                return
-        subprocess.Popen(['open', '-a', 'Google Chrome', url])
-
-    def _quit(self):
-        if self._panel_process and self._panel_process.poll() is None:
-            self._panel_process.terminate()
-        rumps.quit_application()
