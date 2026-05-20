@@ -100,10 +100,17 @@ class GameAPI:
         cfg.save_config(config)
 
     def close_panel(self):
+        """仅关闭面板窗口（失焦时调用）。"""
+        window.destroy()
+
+    def quit_app(self):
+        """⏻ 退出按钮：关闭面板并退出父进程（rumps app）。"""
         import signal
         window.destroy()
-        # 同时退出父进程（rumps app）
-        os.kill(os.getppid(), signal.SIGTERM)
+        try:
+            os.kill(os.getppid(), signal.SIGTERM)
+        except Exception:
+            pass
 
 
 # ── 位置计算 ──────────────────────────────────────────────────────────────────

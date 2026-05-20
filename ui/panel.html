@@ -287,7 +287,7 @@
     <div class="ctrl-sep"></div>
     <button class="ctrl-btn" onclick="openAlan()">🎙 艾伦解说</button>
     <div class="ctrl-sep"></div>
-    <button class="ctrl-btn danger" onclick="closePanel()">⏻</button>
+    <button class="ctrl-btn danger" onclick="quitApp()">⏻</button>
   </div>
 </div>
 
@@ -310,12 +310,14 @@ const ACTION_ZH = {
 // ── Init ─────────────────────────────────────────
 document.getElementById('today-date').textContent = formatDate(new Date());
 
-// 失去焦点自动关闭（菜单栏面板标准行为）
-window.addEventListener('blur', function() {
-  if (window.pywebview && window.pywebview.api) {
-    window.pywebview.api.close_panel();
-  }
-});
+// 失去焦点自动关闭 — 延迟 800ms 后才生效，避免窗口刚打开时误触发
+setTimeout(function() {
+  window.addEventListener('blur', function() {
+    if (window.pywebview && window.pywebview.api) {
+      window.pywebview.api.close_panel();
+    }
+  });
+}, 800);
 
 function formatDate(d) {
   return `${d.getMonth()+1}月${d.getDate()}日`;
@@ -557,6 +559,10 @@ function toggleNotifications() {
 
 function closePanel() {
   window.pywebview.api.close_panel();
+}
+
+function quitApp() {
+  window.pywebview.api.quit_app();
 }
 
 function showError(msg) {
