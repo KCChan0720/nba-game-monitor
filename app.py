@@ -159,10 +159,13 @@ class NBAMonitorApp(rumps.App):
         self._update_title()
 
     def _update_title(self):
+        from popover import TEAM_NAMES_ZH
         live = [g for g in self._games if g.status == GameStatus.LIVE]
         if live:
             g = live[0]
-            self.title = f'🏀 {g.away_tricode} {g.away_score}–{g.home_score} {g.home_tricode} {g.status_label()}'
+            away = TEAM_NAMES_ZH.get(g.away_tricode, g.away_tricode)
+            home = TEAM_NAMES_ZH.get(g.home_tricode, g.home_tricode)
+            self.title = f'🏀 {away} {g.away_score}–{g.home_score} {home} {g.status_label()}'
         elif self._games:
             self.title = f'🏀 今日 {len(self._games)} 场'
         else:

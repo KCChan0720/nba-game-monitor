@@ -51,7 +51,7 @@ class Game:
     def status_label(self) -> str:
         if self.status == GameStatus.LIVE:
             clk = self.clock_display()
-            return f'Q{self.period} {clk}' if clk else f'Q{self.period}'
+            return f'第{self.period}节 {clk}' if clk else f'第{self.period}节'
         elif self.status == GameStatus.UPCOMING:
             try:
                 dt = datetime.fromisoformat(self.start_time_utc.replace('Z', '+00:00'))

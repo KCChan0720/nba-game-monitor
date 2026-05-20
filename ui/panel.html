@@ -298,11 +298,9 @@
 // ── State ────────────────────────────────────────
 let games = [];
 let expandedId = null;
-let showAll = false;
 let notificationsEnabled = true;
 let countdown = 10;
 let timerInterval = null;
-const VISIBLE_DEFAULT = 5;
 
 const ACTION_ZH = {
   '2pt': '两分', '3pt': '三分 🔥', 'freethrow': '罚球',
@@ -398,10 +396,8 @@ function render() {
   if (!all.length) {
     html = '<div class="empty-state">今日暂无赛事</div>';
   } else {
-    const visible = showAll ? all : all.slice(0, VISIBLE_DEFAULT);
-    const hidden  = all.length - visible.length;
     let prevStatus = null;
-    visible.forEach(g => {
+    all.forEach(g => {
       if (g.status !== prevStatus) {
         const labels = { LIVE: '直播中', UPCOMING: '即将开始', FINISHED: '已结束' };
         html += `<div class="section-label">${labels[g.status] || ''}</div>`;
@@ -409,12 +405,6 @@ function render() {
       }
       html += renderGameCard(g);
     });
-    if (hidden > 0) {
-      html += `<div class="card" style="margin:0 8px 6px">
-        <div class="game-row" onclick="toggleShowAll()" style="text-align:center;">
-          <span style="color:#007AFF;font-size:12px;">▼ 查看更多（还有 ${hidden} 场）</span>
-        </div></div>`;
-    }
   }
 
   document.getElementById('game-list').innerHTML = html;
@@ -537,12 +527,6 @@ function toggleExpand(gameId) {
 
 function collapseAll() {
   expandedId = null;
-  showAll = false;
-  render();
-}
-
-function toggleShowAll() {
-  showAll = !showAll;
   render();
 }
 
