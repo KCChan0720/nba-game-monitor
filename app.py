@@ -1,7 +1,7 @@
-# app.py
+import os
 import subprocess
+import sys
 import threading
-import time
 from datetime import datetime, timezone
 from typing import List, Optional, Set
 
@@ -12,47 +12,71 @@ from data.fetcher import fetch_today_games, fetch_play_events, MOCK_MODE
 from data.models import Game, GameStatus
 from highlights import check_highlights_available, get_highlights_url
 from notifier import notify_score_event, notify_game_starting, notify_game_final
-from ui.menu_builder import build_menu_items
 
-REFRESH_INTERVAL = 10          # seconds between data fetches
-HIGHLIGHTS_CHECK_INTERVAL = 300  # 5 minutes
+REFRESH_INTERVAL = 10
+HIGHLIGHTS_CHECK_INTERVAL = 300
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 class NBAMonitorApp(rumps.App):
     def __init__(self):
         super().__init__('🏀', quit_button=None)
+
         self._config = cfg.load_config()
         if MOCK_MODE:
-            # 预置一条集锦缓存，用于测试「有集锦」按钮激活状态
             self._config['highlights_cache'].setdefault(
                 'mock_fin_1', 'https://nba.qq.com/search.html?query=CLE+MIL+highlights'
             )
+
         self._games: List[Game] = []
-        self._expanded_game_id: Optional[str] = None
-        self._show_all: bool = False
         self._seen_event_ids: Set[int] = set()
         self._notified_starting: Set[str] = set()
         self._notified_final: Set[str] = set()
         self._refresh_countdown = REFRESH_INTERVAL
         self._highlights_timers: dict = {}
+        self._panel_process: Optional[subprocess.Popen] = None
 
-        self._refresh_data()
         self._rebuild_menu()
-
-        # Tick every 1 second for the countdown; fetch data every REFRESH_INTERVAL
+        self._refresh_data()
         rumps.Timer(self._on_tick, 1).start()
 
-    # ── Timer ────────────────────────────────────────────────────────────────
+    # ── Menu ─────────────────────────────────────────────────────────────────
 
-    def _on_tick(self, _timer):
+    def _rebuild_menu(self):
+        notif_icon = '🔔' if self._config['notifications_enabled'] else '🔕'
+        self.menu = [
+            rumps.MenuItem('📺 打开比赛面板', callback=self._open_panel),
+            None,
+            rumps.MenuItem(f'{notif_icon} 赛事播报', callback=self._toggle_notifications),
+            rumps.MenuItem('🎙 艾伦解说', callback=self._on_alan),
+            None,
+            rumps.MenuItem('退出', callback=lambda _: self._quit()),
+        ]
+
+    # ── Panel ─────────────────────────────────────────────────────────────────
+
+    def _open_panel(self, _=None):
+        # 如果面板已在运行就不重复打开
+        if self._panel_process and self._panel_process.poll() is None:
+            return
+        env = os.environ.copy()
+        if MOCK_MODE:
+            env['NBA_MOCK'] = '1'
+        self._panel_process = subprocess.Popen(
+            [sys.executable, os.path.join(_HERE, 'panel.py')],
+            env=env,
+        )
+
+    # ── Timer ─────────────────────────────────────────────────────────────────
+
+    def _on_tick(self, _):
         self._refresh_countdown -= 1
         if self._refresh_countdown <= 0:
             self._refresh_countdown = REFRESH_INTERVAL
             threading.Thread(target=self._refresh_data, daemon=True).start()
-        else:
-            self._update_title_and_countdown()
 
-    # ── Data ─────────────────────────────────────────────────────────────────
+    # ── Data ──────────────────────────────────────────────────────────────────
 
     def _refresh_data(self):
         try:
@@ -68,9 +92,18 @@ class NBAMonitorApp(rumps.App):
                     self._schedule_highlights_check(game)
             self._games = games
         except Exception:
-            pass  # keep stale data on network error
-        self._update_title_and_countdown()
-        self._rebuild_menu()
+            pass
+        self._update_title()
+
+    def _update_title(self):
+        live = [g for g in self._games if g.status == GameStatus.LIVE]
+        if live:
+            g = live[0]
+            self.title = f'🏀 {g.away_tricode} {g.away_score}–{g.home_score} {g.home_tricode} {g.status_label()}'
+        elif self._games:
+            self.title = f'🏀 今日 {len(self._games)} 场'
+        else:
+            self.title = '🏀'
 
     # ── Notifications ─────────────────────────────────────────────────────────
 
@@ -84,14 +117,11 @@ class NBAMonitorApp(rumps.App):
                     notify_score_event(event, game)
 
     def _check_starting_soon_notification(self, game: Game):
-        if not self._config['notifications_enabled']:
-            return
-        if game.game_id in self._notified_starting:
+        if not self._config['notifications_enabled'] or game.game_id in self._notified_starting:
             return
         try:
             start = datetime.fromisoformat(game.start_time_utc.replace('Z', '+00:00'))
-            now = datetime.now(timezone.utc)
-            minutes_until = (start - now).total_seconds() / 60
+            minutes_until = (start - datetime.now(timezone.utc)).total_seconds() / 60
             if 0 < minutes_until <= 10:
                 notify_game_starting(game, int(minutes_until))
                 self._notified_starting.add(game.game_id)
@@ -99,9 +129,7 @@ class NBAMonitorApp(rumps.App):
             pass
 
     def _check_final_notification(self, game: Game):
-        if not self._config['notifications_enabled']:
-            return
-        if game.game_id in self._notified_final:
+        if not self._config['notifications_enabled'] or game.game_id in self._notified_final:
             return
         notify_game_final(game)
         self._notified_final.add(game.game_id)
@@ -114,70 +142,21 @@ class NBAMonitorApp(rumps.App):
         if game.game_id in self._highlights_timers:
             return
         self._highlights_timers[game.game_id] = True
-        threading.Thread(
-            target=self._poll_highlights, args=(game,), daemon=True
-        ).start()
+        threading.Thread(target=self._poll_highlights, args=(game,), daemon=True).start()
 
     def _poll_highlights(self, game: Game):
-        for _ in range(12):  # try for up to 1 hour (12 × 5 min)
+        import time
+        for _ in range(12):
             if check_highlights_available(game.home_tricode, game.away_tricode):
                 url = get_highlights_url(game.home_tricode, game.away_tricode)
                 self._config['highlights_cache'][game.game_id] = url
                 cfg.save_config(self._config)
-                self._rebuild_menu()
                 return
             time.sleep(HIGHLIGHTS_CHECK_INTERVAL)
 
-    # ── Menu ─────────────────────────────────────────────────────────────────
+    # ── Callbacks ─────────────────────────────────────────────────────────────
 
-    def _rebuild_menu(self):
-        items = build_menu_items(
-            games=self._games,
-            expanded_game_id=self._expanded_game_id,
-            show_all=self._show_all,
-            notifications_enabled=self._config['notifications_enabled'],
-            refresh_countdown=self._refresh_countdown,
-            highlights_cache=self._config['highlights_cache'],
-            on_game_click=self._on_game_click,
-            on_show_all=self._on_show_all,
-            on_toggle_notifications=self._on_toggle_notifications,
-            on_alan=self._on_alan,
-        )
-        self.menu.clear()
-        for item in items:
-            if hasattr(item, 'IS_SEPARATOR'):
-                self.menu.add(rumps.separator)
-            else:
-                self.menu.add(item)
-
-    def _update_title_and_countdown(self):
-        live = [g for g in self._games if g.status == GameStatus.LIVE]
-        if live:
-            g = live[0]
-            self.title = (
-                f'🏀 {g.away_tricode} {g.away_score}–{g.home_score} {g.home_tricode}'
-                f' {g.status_label()}'
-            )
-        elif self._games:
-            self.title = f'🏀 今日 {len(self._games)} 场比赛'
-        else:
-            self.title = '🏀'
-
-    # ── Callbacks ────────────────────────────────────────────────────────────
-
-    def _on_game_click(self, game_id: str):
-        self._expanded_game_id = None if self._expanded_game_id == game_id else game_id
-        self._show_all = False
-        self._rebuild_menu()
-
-    def _on_show_all(self, _):
-        if self._expanded_game_id:
-            self._expanded_game_id = None
-        else:
-            self._show_all = not self._show_all
-        self._rebuild_menu()
-
-    def _on_toggle_notifications(self, _):
+    def _toggle_notifications(self, _):
         self._config['notifications_enabled'] = not self._config['notifications_enabled']
         cfg.save_config(self._config)
         self._rebuild_menu()
@@ -185,7 +164,7 @@ class NBAMonitorApp(rumps.App):
     def _on_alan(self, _):
         url = self._config.get('alan_url', '')
         if not url:
-            window = rumps.Window(
+            w = rumps.Window(
                 message='请输入艾伦解说的直播链接：',
                 title='艾伦解说',
                 default_text='',
@@ -193,7 +172,7 @@ class NBAMonitorApp(rumps.App):
                 cancel='取消',
                 dimensions=(400, 24),
             )
-            response = window.run()
+            response = w.run()
             if response.clicked and response.text.strip():
                 url = response.text.strip()
                 self._config['alan_url'] = url
@@ -201,3 +180,8 @@ class NBAMonitorApp(rumps.App):
             else:
                 return
         subprocess.Popen(['open', '-a', 'Google Chrome', url])
+
+    def _quit(self):
+        if self._panel_process and self._panel_process.poll() is None:
+            self._panel_process.terminate()
+        rumps.quit_application()

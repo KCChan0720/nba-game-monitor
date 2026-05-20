@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA Monitor</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    background: #EBEBEB;
+    color: #1C1C1E;
+    font-size: 13px;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-app-region: drag;
+  }
+
+  a, button, .clickable { -webkit-app-region: no-drag; }
+
+  /* ── Header ─────────────────────────────────── */
+  .header {
+    padding: 12px 14px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1C1C1E;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .header-date {
+    font-size: 11px;
+    color: #8E8E93;
+  }
+
+  /* ── Section label ───────────────────────────── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #8E8E93;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 6px 14px 3px;
+  }
+
+  /* ── Card ────────────────────────────────────── */
+  .card {
+    background: #FFFFFF;
+    border-radius: 10px;
+    margin: 0 8px 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  /* ── Live game card ──────────────────────────── */
+  .game-row {
+    padding: 10px 12px;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+    transition: background 0.12s;
+  }
+  .game-row:hover { background: #F5F5F5; }
+  .game-row:active { background: #EEEEEE; }
+
+  .game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+  }
+  .game-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+  }
+  .badge-live { background: #FF3B30; color: #fff; }
+  .badge-upcoming { background: #E5E5EA; color: #6C6C70; }
+  .badge-done { background: #E5E5EA; color: #8E8E93; }
+
+  .score-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .team-block { text-align: center; flex: 1; }
+  .team-tricode {
+    font-size: 10px;
+    font-weight: 700;
+    color: #6C6C70;
+    letter-spacing: 0.5px;
+    margin-bottom: 1px;
+  }
+  .team-score {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1C1C1E;
+    line-height: 1;
+  }
+  .team-score.dim { color: #C7C7CC; }
+  .score-sep {
+    color: #D1D1D6;
+    font-size: 16px;
+    font-weight: 300;
+    padding: 0 6px;
+  }
+  .score-sep.upcoming { font-size: 13px; color: #AEAEB2; }
+
+  /* score progress bar */
+  .score-bar {
+    height: 3px;
+    background: #E5E5EA;
+    border-radius: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #FF6B35, #F7931E);
+    transition: width 0.4s ease;
+  }
+
+  /* chevron */
+  .chevron {
+    color: #C7C7CC;
+    font-size: 11px;
+    transition: transform 0.2s;
+  }
+  .chevron.open { transform: rotate(180deg); }
+
+  /* ── Events panel ────────────────────────────── */
+  .events-panel {
+    border-top: 0.5px solid #F2F2F7;
+    padding: 6px 12px 8px;
+    display: none;
+  }
+  .events-panel.visible { display: block; }
+  .events-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: #AEAEB2;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 5px;
+  }
+  .event-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: 11px;
+  }
+  .event-clock { color: #AEAEB2; min-width: 28px; font-variant-numeric: tabular-nums; }
+  .event-team {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 3px;
+    min-width: 30px;
+    text-align: center;
+  }
+  .event-desc { color: #3C3C43; flex: 1; }
+
+  /* ── Upcoming time ───────────────────────────── */
+  .upcoming-time {
+    font-size: 11px;
+    color: #6C6C70;
+  }
+
+  /* ── Highlights button ───────────────────────── */
+  .hl-btn {
+    -webkit-app-region: no-drag;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.15s;
+  }
+  .hl-btn.active { background: rgba(0,122,255,0.1); color: #007AFF; }
+  .hl-btn.active:hover { background: rgba(0,122,255,0.18); }
+  .hl-btn.inactive { background: transparent; color: #C7C7CC; cursor: default; }
+
+  /* ── Divider within card ─────────────────────── */
+  .card-divider { height: 0.5px; background: #F2F2F7; margin: 0 12px; }
+
+  /* ── Bottom bar ──────────────────────────────── */
+  .bottom-bar {
+    padding: 7px 14px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .refresh-hint { font-size: 10px; color: #AEAEB2; }
+  .bottom-controls { display: flex; align-items: center; gap: 4px; }
+
+  .ctrl-btn {
+    -webkit-app-region: no-drag;
+    display: flex; align-items: center; gap: 4px;
+    background: rgba(0,0,0,0.06);
+    border: none; border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 10px; color: #555;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.1s;
+    white-space: nowrap;
+  }
+  .ctrl-btn:hover { background: rgba(0,0,0,0.1); }
+  .ctrl-btn.danger:hover { background: rgba(255,59,48,0.12); color: #FF3B30; }
+  .ctrl-btn.notif-on .notif-dot { background: #34C759; }
+  .ctrl-btn.notif-off .notif-dot { background: #C7C7CC; }
+  .notif-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .ctrl-sep { width: 0.5px; height: 14px; background: #D1D1D6; margin: 0 1px; }
+
+  /* ── Loading / empty ─────────────────────────── */
+  .empty-state {
+    text-align: center;
+    padding: 20px;
+    color: #AEAEB2;
+    font-size: 12px;
+  }
+  .spinner {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid #E5E5EA;
+    border-top-color: #F47921;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 6px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Scrollable content ──────────────────────── */
+  .scroll-area {
+    max-height: 460px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .scroll-area::-webkit-scrollbar { width: 4px; }
+  .scroll-area::-webkit-scrollbar-track { background: transparent; }
+  .scroll-area::-webkit-scrollbar-thumb { background: #C7C7CC; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <span class="header-title">🏀 NBA Today</span>
+  <span class="header-date" id="today-date"></span>
+</div>
+
+<!-- Scrollable game list -->
+<div class="scroll-area" id="game-list">
+  <div class="empty-state">
+    <div class="spinner"></div><br>正在加载…
+  </div>
+</div>
+
+<!-- Bottom bar -->
+<div class="bottom-bar">
+  <span class="refresh-hint" id="refresh-hint">↺ 10s 后刷新</span>
+  <div class="bottom-controls">
+    <button class="ctrl-btn notif-on" id="notif-btn" onclick="toggleNotifications()">
+      <span class="notif-dot"></span>赛事播报
+    </button>
+    <div class="ctrl-sep"></div>
+    <button class="ctrl-btn" onclick="openAlan()">🎙 艾伦解说</button>
+    <div class="ctrl-sep"></div>
+    <button class="ctrl-btn danger" onclick="closePanel()">⏻</button>
+  </div>
+</div>
+
+<script>
+// ── State ────────────────────────────────────────
+let games = [];
+let expandedId = null;
+let showAll = false;
+let notificationsEnabled = true;
+let countdown = 10;
+let timerInterval = null;
+const VISIBLE_DEFAULT = 5;
+
+const ACTION_ZH = {
+  '2pt': '两分', '3pt': '三分 🔥', 'freethrow': '罚球',
+  'rebound': '篮板', 'assist': '助攻', 'block': '盖帽',
+  'steal': '抢断', 'turnover': '失误'
+};
+
+// ── Init ─────────────────────────────────────────
+document.getElementById('today-date').textContent = formatDate(new Date());
+
+function formatDate(d) {
+  return `${d.getMonth()+1}月${d.getDate()}日`;
+}
+
+// Wait for pywebview API to be ready, then start
+window.addEventListener('pywebviewready', function() {
+  loadData();
+  startCountdown();
+});
+
+// ── Data loading ──────────────────────────────────
+async function loadData() {
+  try {
+    const raw = await window.pywebview.api.get_data();
+    const result = JSON.parse(raw);
+    if (result.error) {
+      showError(result.error);
+      return;
+    }
+    games = result.games;
+    notificationsEnabled = result.notifications_enabled;
+    render();
+  } catch(e) {
+    showError(e.toString());
+  }
+}
+
+function startCountdown() {
+  if (timerInterval) clearInterval(timerInterval);
+  countdown = 10;
+  timerInterval = setInterval(() => {
+    countdown--;
+    document.getElementById('refresh-hint').textContent = `↺ ${countdown}s 后刷新`;
+    if (countdown <= 0) {
+      countdown = 10;
+      loadData();
+    }
+  }, 1000);
+}
+
+// ── Render ────────────────────────────────────────
+function render() {
+  // Update notification button state
+  const nb = document.getElementById('notif-btn');
+  nb.className = `ctrl-btn ${notificationsEnabled ? 'notif-on' : 'notif-off'}`;
+
+  const live = games.filter(g => g.status === 'LIVE');
+  const upcoming = games.filter(g => g.status === 'UPCOMING');
+  const finished = games.filter(g => g.status === 'FINISHED');
+
+  let html = '';
+
+  if (expandedId) {
+    const game = games.find(g => g.game_id === expandedId);
+    if (game) {
+      html += renderGameCard(game, true);
+      const others = games.filter(g => g.game_id !== expandedId);
+      if (others.length) {
+        html += `<div class="card" style="margin:0 8px 6px">
+          <div class="game-row clickable" onclick="collapseAll()" style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:#6C6C70;font-size:12px;">其他 ${others.length} 场比赛</span>
+            <span style="color:#007AFF;font-size:11px;">查看全部 ▼</span>
+          </div></div>`;
+      }
+    }
+  } else {
+    const allVisible = live.concat(upcoming).concat(finished);
+    const visible = showAll ? allVisible : allVisible.slice(0, VISIBLE_DEFAULT);
+    const hidden = allVisible.length - visible.length;
+
+    if (!allVisible.length) {
+      html = '<div class="empty-state">今日暂无赛事</div>';
+    }
+
+    if (live.length && visible.some(g => g.status === 'LIVE')) {
+      html += `<div class="section-label">直播中</div>`;
+    }
+    if (upcoming.length && visible.some(g => g.status === 'UPCOMING')) {
+      // section label added inline
+    }
+
+    visible.forEach(g => {
+      // Insert section labels
+      if (g.status === 'UPCOMING' && visible.indexOf(g) === live.filter(x => visible.includes(x)).length) {
+        html += `<div class="section-label">即将开始</div>`;
+      }
+      if (g.status === 'FINISHED' && visible.indexOf(g) === live.filter(x => visible.includes(x)).length + upcoming.filter(x => visible.includes(x)).length) {
+        html += `<div class="section-label">已结束</div>`;
+      }
+      html += renderGameCard(g, false);
+    });
+
+    if (hidden > 0) {
+      html += `<div class="card" style="margin:0 8px 6px">
+        <div class="game-row clickable" onclick="toggleShowAll()" style="display:flex;justify-content:center;align-items:center;gap:6px;">
+          <span style="color:#007AFF;font-size:12px;">▼ 查看更多（还有 ${hidden} 场）</span>
+        </div></div>`;
+    }
+  }
+
+  document.getElementById('game-list').innerHTML = html;
+}
+
+function renderGameCard(game, isExpanded) {
+  if (game.status === 'LIVE') return renderLiveCard(game, isExpanded);
+  if (game.status === 'UPCOMING') return renderUpcomingCard(game);
+  return renderFinishedCard(game);
+}
+
+function renderLiveCard(game, expanded) {
+  const totalScore = game.home_score + game.away_score;
+  const ratio = totalScore > 0 ? (game.away_score / totalScore * 100) : 50;
+  const chevronClass = expanded ? 'chevron open' : 'chevron';
+
+  let eventsHtml = '';
+  if (expanded && game.events.length) {
+    eventsHtml = `<div class="events-panel visible">
+      <div class="events-label">最新事件</div>`;
+    game.events.forEach(e => {
+      const teamStyle = getTeamStyle(e.team);
+      eventsHtml += `<div class="event-item">
+        <span class="event-clock">${e.clock}</span>
+        <span class="event-team" style="${teamStyle}">${e.team}</span>
+        <span class="event-desc">${e.player}&nbsp;&nbsp;${e.action}</span>
+      </div>`;
+    });
+    eventsHtml += `</div>`;
+  } else if (expanded) {
+    eventsHtml = `<div class="events-panel visible"><div class="events-label">暂无事件数据</div></div>`;
+  }
+
+  return `<div class="card">
+    <div class="game-row clickable" onclick="toggleExpand('${game.game_id}')">
+      <div class="game-header">
+        <div class="game-meta">
+          <span class="badge badge-live">● ${game.status_label}</span>
+        </div>
+        <span class="${chevronClass}">▾</span>
+      </div>
+      <div class="score-row">
+        <div class="team-block">
+          <div class="team-tricode">${game.away_tricode}</div>
+          <div class="team-score">${game.away_score}</div>
+        </div>
+        <div class="score-sep">—</div>
+        <div class="team-block">
+          <div class="team-tricode">${game.home_tricode}</div>
+          <div class="team-score">${game.home_score}</div>
+        </div>
+      </div>
+      <div class="score-bar">
+        <div class="score-bar-fill" style="width:${ratio}%"></div>
+      </div>
+    </div>
+    ${eventsHtml}
+  </div>`;
+}
+
+function renderUpcomingCard(game) {
+  return `<div class="card">
+    <div class="game-row" style="cursor:default;">
+      <div class="score-row" style="align-items:center;">
+        <div class="team-block">
+          <div class="team-tricode">${game.away_tricode}</div>
+          <div class="team-score dim">—</div>
+        </div>
+        <div style="text-align:center;padding:0 10px;">
+          <div class="badge badge-upcoming" style="margin-bottom:4px;">${game.status_label}</div>
+        </div>
+        <div class="team-block">
+          <div class="team-tricode">${game.home_tricode}</div>
+          <div class="team-score dim">—</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderFinishedCard(game) {
+  const hasHl = !!game.highlights_url;
+  const hlBtn = hasHl
+    ? `<button class="hl-btn active" onclick="openHighlights('${game.highlights_url}')">🎬 集锦</button>`
+    : `<button class="hl-btn inactive">🎬 集锦</button>`;
+
+  return `<div class="card">
+    <div class="game-row" style="cursor:default;">
+      <div class="game-header">
+        <span class="badge badge-done">已结束</span>
+        ${hlBtn}
+      </div>
+      <div class="score-row">
+        <div class="team-block">
+          <div class="team-tricode">${game.away_tricode}</div>
+          <div class="team-score" style="font-size:22px;">${game.away_score}</div>
+        </div>
+        <div class="score-sep">—</div>
+        <div class="team-block">
+          <div class="team-tricode">${game.home_tricode}</div>
+          <div class="team-score" style="font-size:22px;">${game.home_score}</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── Interactions ──────────────────────────────────
+function toggleExpand(gameId) {
+  expandedId = (expandedId === gameId) ? null : gameId;
+  render();
+}
+
+function collapseAll() {
+  expandedId = null;
+  showAll = false;
+  render();
+}
+
+function toggleShowAll() {
+  showAll = !showAll;
+  render();
+}
+
+function openHighlights(url) {
+  window.pywebview.api.open_url(url);
+}
+
+function openAlan() {
+  window.pywebview.api.open_alan();
+}
+
+function toggleNotifications() {
+  window.pywebview.api.toggle_notifications().then(raw => {
+    const r = JSON.parse(raw);
+    notificationsEnabled = r.notifications_enabled;
+    render();
+  });
+}
+
+function closePanel() {
+  window.pywebview.api.close_panel();
+}
+
+function showError(msg) {
+  document.getElementById('game-list').innerHTML =
+    `<div class="empty-state">⚠ 数据加载失败<br><span style="font-size:10px;color:#C7C7CC;">${msg}</span></div>`;
+}
+
+// ── Team colors ────────────────────────────────────
+const TEAM_COLORS = {
+  LAL:'#FDB927,#1D428A', GSW:'#1D428A,#FFC72C', BOS:'#007A33,#BA9653',
+  MIA:'#98002E,#F9A01B', NYK:'#006BB6,#F58426', BKN:'#000000,#FFFFFF',
+  CLE:'#860038,#FDBB30', MIL:'#00471B,#EEE1C6', PHI:'#006BB6,#ED174C',
+  CHI:'#CE1141,#000000', TOR:'#CE1141,#B4975A', ATL:'#E03A3E,#C1D32F',
+  DEN:'#0E2240,#FEC524', PHX:'#1D1160,#E56020', LAC:'#C8102E,#1D428A',
+  POR:'#E03A3E,#000000', UTA:'#002B5C,#F9A01B', SAC:'#5A2D81,#63727A',
+  MEM:'#5D76A9,#12173F', NOP:'#0C2340,#C8102E', DAL:'#00538C,#002B5C',
+  HOU:'#CE1141,#000000', MIN:'#0C2340,#236192', OKC:'#007AC1,#EF3B24',
+  SAS:'#C4CED4,#000000', IND:'#002D62,#FDBB30', DET:'#C8102E,#1D428A',
+  ORL:'#0077C0,#C4CED4', WAS:'#002B5C,#E31837', CHA:'#1D1160,#00788C',
+  GSW:'#1D428A,#FFC72C',
+};
+
+function getTeamStyle(tricode) {
+  const colors = TEAM_COLORS[tricode];
+  if (!colors) return 'background:#E5E5EA;color:#6C6C70;';
+  const [bg, fg] = colors.split(',');
+  return `background:${bg};color:${fg};`;
+}
+</script>
+</body>
+</html>
