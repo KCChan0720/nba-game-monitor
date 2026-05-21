@@ -35,6 +35,12 @@ class NBAMonitorApp(rumps.App):
         super().__init__('🏀', quit_button=None)
 
         self._config = cfg.load_config()
+        # 注入百度翻译配置（若已配置则自动翻译未识别的事件描述）
+        from event_formatter import set_baidu_config
+        set_baidu_config(
+            self._config.get('baidu_appid', ''),
+            self._config.get('baidu_key', ''),
+        )
         self._games: List[Game] = []
         self._popover = None
         self._wkwebview = None

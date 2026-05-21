@@ -1,8 +1,26 @@
 """
 event_formatter.py — NBA 事件格式化工具
+
+如果配置了百度翻译 API，会对本地翻译表无法识别的描述自动翻译。
+配置方式：在 ~/.nba_monitor_config.json 添加 baidu_appid 和 baidu_key。
 """
 import re
 from player_names_zh import get_player_name_zh
+
+# 百度翻译配置（由 app.py 启动时注入）
+_BAIDU_APPID = ''
+_BAIDU_KEY   = ''
+
+
+def set_baidu_config(appid: str, key: str):
+    global _BAIDU_APPID, _BAIDU_KEY
+    _BAIDU_APPID = appid
+    _BAIDU_KEY = key
+
+
+def _has_english(text: str) -> bool:
+    """判断结果是否还有明显残留英文（连续3+字母）"""
+    return bool(re.search(r'[A-Za-z]{3,}', text))
 
 
 def fmt_clock(clock: str) -> str:
@@ -173,35 +191,130 @@ def _translate_assist(text: str) -> str:
     return text
 
 
+# 缩写格式动作词映射（用于 MISS D.Harper 这类格式）
+_ABBREV_ACTIONS = {
+    r"3-point\s+Shot"        : "三分出手",
+    r"pullup\s+3-point\s+Shot": "急停三分",
+    r"pullup\s+Shot"         : "急停跳投",
+    r"layup\s+Shot"          : "上篮",
+    r"dunk\s+Shot"           : "扣篮",
+    r"Hook\s+Shot"           : "勾手",
+    r"Jump\s+Shot"           : "跳投",
+    r"REBOUND"               : "篮板",
+    r"TURNOVER"              : "失误",
+    r"STEAL"                 : "抢断",
+    r"BLOCK"                 : "盖帽",
+    r"foul\s+FOUL"           : "犯规",
+    r"offensive\s+foul"      : "进攻犯规",
+    r"personal\s+foul"       : "个人犯规",
+    r"shooting\s+foul"       : "投篮犯规",
+    r"free\s+throw"          : "罚球",
+    r"MISS"                  : "未中",
+}
+
+
+def _is_abbrev_format(description: str) -> bool:
+    """判断是否为 NBA 缩写格式（如 MISS D. Harper 15' pullup Shot）"""
+    return bool(re.match(r'^(MISS\s+)?[A-Z][a-z]?\.\s+\w', description))
+
+
+def _get_player_by_lastname(lastname: str) -> str:
+    """按姓氏查中文名（用于缩写格式 D. Harper → Harper → 哈珀）"""
+    from player_names_zh import PLAYER_NAMES_ZH
+    for full_name, zh in PLAYER_NAMES_ZH.items():
+        if full_name.split()[-1].lower() == lastname.lower():
+            return zh
+    return lastname  # 找不到则返回原姓氏
+
+
+def _format_abbrev(description: str) -> str:
+    """处理 NBA 缩写格式事件"""
+    text = description.strip()
+    missed = text.startswith('MISS ')
+    if missed:
+        text = text[5:].strip()
+
+    # 提取球员名（如 D. Harper 或 H. Barnes）
+    m = re.match(r'^([A-Z][a-z]?\.\s+[\w-]+)\s*(.*)', text)
+    if m:
+        abbrev_name = m.group(1).strip()
+        rest = m.group(2).strip()
+        # 取姓氏查中文名
+        lastname = abbrev_name.split()[-1]
+        player_zh = _get_player_by_lastname(lastname)
+    else:
+        player_zh = ''
+        rest = text
+
+    # 提取得分
+    pts_m = re.search(r'\((\d+)\s+PTS\)', rest, re.IGNORECASE)
+    pts = f'（{pts_m.group(1)}分）' if pts_m else ''
+
+    # 特殊组合：foul + TURNOVER
+    if re.search(r'foul.*TURNOVER|TURNOVER.*foul', rest, re.IGNORECASE):
+        foul_type = '进攻犯规' if re.search(r'offensive', rest, re.IGNORECASE) else '犯规'
+        action_zh = foul_type + '失误'
+    else:
+        action_zh = ''
+        for pattern, zh in _ABBREV_ACTIONS.items():
+            if re.search(pattern, rest, re.IGNORECASE):
+                action_zh = zh
+                break
+
+    # 判断命中/未中
+    if re.search(r'Shot|Dunk|layup|Hook', rest, re.IGNORECASE) and action_zh:
+        if missed:
+            action_zh = action_zh + '未中'
+        else:
+            action_zh = action_zh + '命中'
+
+    # 清理括号内容
+    rest_clean = re.sub(r'\(.*?\)', '', rest).strip()
+    dist_m = re.search(r"(\d+)'", rest_clean)
+    dist = f"{dist_m.group(1)}尺" if dist_m else ''
+
+    parts = [p for p in [player_zh, dist, action_zh, pts] if p]
+    return ' '.join(parts)
+
+
 def format_event_zh(description: str) -> str:
     """
-    将 NBA API 描述转为中文。
-    例：'Stephen Curry 3PT Jump Shot (32 PTS) (Draymond Green 8 AST)'
-    →  '库里 三分跳投命中（全场32分）丨格林 8助攻'
+    将 NBA API 描述转为中文。支持两种格式：
+    标准格式：'Stephen Curry 3PT Jump Shot (32 PTS)'
+    缩写格式：'MISS D. Harper 15' pullup Shot'
     """
     if not description:
         return ''
 
+    # 缩写格式（如 G2/G3 季后赛部分球队使用）
+    if _is_abbrev_format(description):
+        result = _format_abbrev(description)
+        if result:
+            return result
+
+    # 标准格式翻译
     player_zh, rest = _extract_player(description)
     rest = _translate_assist(rest)
     rest = _translate_action(rest)
     rest = _translate_stats(rest)
 
-    # 清理技术标记 (P3.T9) 等
     rest = re.sub(r'\([A-Z]\d+\.[A-Z]\d+\)', '', rest)
-    # 清理残留英文括号
     rest = re.sub(r'\([A-Za-z0-9 .]+\)', '', rest)
-    # 逐词替换残留英文
     for en_word, zh_word in _RESIDUAL_WORDS.items():
         rest = re.sub(r'\b' + en_word + r'\b', zh_word, rest)
-    # 清理多余空格
     rest = re.sub(r'\s+', ' ', rest).strip()
-    # 删除剩余孤立大写英文单词（无法翻译的）
     rest = re.sub(r'\b[A-Z][a-z]*(?:\s+[A-Z][a-z]*)*\b', '', rest)
     rest = re.sub(r'\s+', ' ', rest).strip()
 
     result = f'{player_zh} {rest}'.strip()
-    # 清理括号周围多余空格
     result = re.sub(r'\s+（', '（', result)
     result = re.sub(r'）\s+丨', '）丨', result)
+
+    # 如果结果还有明显英文且配置了百度翻译，尝试翻译整段描述
+    if _has_english(result) and _BAIDU_APPID and _BAIDU_KEY:
+        from translator import translate_to_zh
+        zh = translate_to_zh(description, _BAIDU_APPID, _BAIDU_KEY)
+        if zh:
+            return zh
+
     return result

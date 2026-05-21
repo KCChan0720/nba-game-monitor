@@ -7,7 +7,9 @@ CONFIG_PATH = os.path.expanduser('~/.nba_monitor_config.json')
 _DEFAULTS: dict = {
     'notifications_enabled': True,
     'highlights_cache': {},
-    'alan_url': '',  # Set this in ~/.nba_monitor_config.json to enable 艾伦解说
+    'alan_url': '',     # 直播网站链接
+    'baidu_appid': '',  # 百度翻译 APP ID（可选，用于自动翻译未识别的事件描述）
+    'baidu_key': '',    # 百度翻译密钥
 }
 
 
