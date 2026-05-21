@@ -1,3 +1,6 @@
 #!/bin/bash
-cd "$(dirname "$0")/../../.."
+# 用 BASH_SOURCE 确保路径在任何调用方式下都正确
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/../../.." && pwd)"
+cd "$PROJECT_DIR"
 /usr/bin/python3 main.py

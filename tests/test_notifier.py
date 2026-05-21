@@ -1,4 +1,3 @@
-from unittest.mock import patch, call
 from data.models import Game, PlayEvent, GameStatus
 import notifier
 
@@ -17,7 +16,9 @@ def test_notify_score_event_calls_rumps(monkeypatch):
     notifier.notify_score_event(_make_score_event(), _make_live_game())
     assert len(calls) == 1
     assert calls[0]['sound'] is False
-    assert 'Curry' in calls[0]['message'] or 'GSW' in calls[0]['message']
+    # 内容应为中文（库里 / 勇士 / 湖人）
+    all_text = ' '.join(str(v) for v in calls[0].values())
+    assert '库里' in all_text or '勇士' in all_text or '湖人' in all_text
 
 
 def test_notify_game_starting_calls_rumps(monkeypatch):
@@ -34,7 +35,8 @@ def test_notify_game_final_calls_rumps(monkeypatch):
     calls = []
     monkeypatch.setattr('notifier.rumps.notification', lambda **kw: calls.append(kw))
     game = Game('003', 'LAL', 'GSW', 112, 118, GameStatus.FINISHED, 4, '', '')
-    notifier.notify_game_final(game, 'LeBron James 32pts 11reb')
+    notifier.notify_game_final(game)
     assert len(calls) == 1
     assert calls[0]['sound'] is False
-    assert 'GSW' in calls[0]['message'] or '118' in calls[0]['message']
+    # 勇士得分更高，应提示勇士获胜
+    assert '勇士' in calls[0]['message'] or '118' in calls[0]['message']
