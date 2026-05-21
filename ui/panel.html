@@ -597,9 +597,10 @@ function renderFinishedCard(game) {
   const seriesHtml = game.series_text
     ? `<span style="font-size:9px;color:#8E8E93;">${seriesZh(game.series_text, game)}</span>` : '';
 
-  // 球员数据
-  const playersHtml = (game.top_players && game.top_players.length)
-    ? `<div class="players-section">
+  // 球员数据放入 events-panel，由 _applyExpanded() 统一控制展开/收起
+  const hasPlayers = game.top_players && game.top_players.length > 0;
+  const playersHtml = hasPlayers
+    ? `<div class="events-panel" id="ev-${game.game_id}">
         <div class="players-label">球员数据</div>
         ${game.top_players.map(p => `
           <div class="player-row">
@@ -609,14 +610,21 @@ function renderFinishedCard(game) {
           </div>`).join('')}
       </div>` : '';
 
+  const clickAttr = hasPlayers ? `onclick="toggleExpand('${game.game_id}')"` : 'style="cursor:default;"';
+  const chevronHtml = hasPlayers
+    ? `<span class="chevron" id="ch-${game.game_id}">▾</span>` : '';
+
   return `<div class="card">
-    <div class="game-row" style="cursor:default;">
+    <div class="game-row" ${clickAttr}>
       <div class="game-header">
         <div style="display:flex;align-items:center;gap:6px;">
           <span class="badge badge-done">已结束</span>
           ${seriesHtml}
         </div>
-        ${hlBtn}
+        <div style="display:flex;align-items:center;gap:8px;">
+          ${hlBtn}
+          ${chevronHtml}
+        </div>
       </div>
       <div class="score-row">
         <div class="team-block">
