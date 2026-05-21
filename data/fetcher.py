@@ -1,3 +1,4 @@
+import time as _time
 from datetime import date as _date
 from typing import List
 import requests
@@ -75,7 +76,6 @@ def fetch_games_for_date(beijing_date_str: str) -> List[Game]:
     原理：NBA 比赛美东晚间开打，北京时间是第二天上午。
     腾讯 startTime 用北京时间，indexID 用 NBA 赛历日期（比北京日期早一天）。
     """
-    import time as _time
     # ── 内存缓存：过去日期缓存 1 小时，未来日期缓存 10 分钟 ──────────────────
     _now = _time.monotonic()
     if beijing_date_str in _DATE_CACHE:

@@ -657,10 +657,7 @@ function toggleExpand(gameId) {
   _applyExpanded();   // 只改 CSS，不重建 DOM
 }
 
-function collapseAll() {
-  expandedId = null;
-  render();
-}
+
 
 function openHighlights(url) {
   nbaAPI.openUrl(url);

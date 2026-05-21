@@ -105,7 +105,6 @@ PLAYER_NAMES_ZH = {
     "Tobias Harris": "哈里斯",
     "Nicolas Batum": "巴图姆",
     "De'Anthony Melton": "梅尔顿",
-    "Kyle Lowry": "洛瑞",
 
     # ── 猛龙 (TOR) ──────────────────────────────────
     "Scottie Barnes": "斯科蒂·巴恩斯",
@@ -122,7 +121,7 @@ PLAYER_NAMES_ZH = {
     "Clint Capela": "卡佩拉",
     "Jalen Johnson": "贾伦·约翰逊",
     "Dyson Daniels": "丹尼尔斯",
-    "De'Andre Hunter": "亨特",
+    
     "Saddiq Bey": "贝伊",
     "Garrison Mathews": "马修斯",
 
@@ -141,7 +140,6 @@ PLAYER_NAMES_ZH = {
     "LaMelo Ball": "拉梅洛",
     "Brandon Miller": "布兰登·米勒",
     "Miles Bridges": "迈尔斯·布里奇斯",
-    "Terry Rozier": "罗齐尔",
     "Gordon Hayward": "海沃德",
     "Nick Richards": "理查兹",
     "Mark Williams": "马克·威廉姆斯",
@@ -189,7 +187,6 @@ PLAYER_NAMES_ZH = {
     "Ousmane Dieng": "迪恩",
     "Aaron Wiggins": "亚伦·威金斯",
     "Aleksej Pokusevski": "波库舍夫斯基",
-    "Isaiah Hartenstein": "哈滕斯坦",
     "Kenrich Williams": "肯里奇·威廉姆斯",
 
     # ── 马刺 (SAS) ──────────────────────────────────
@@ -238,7 +235,6 @@ PLAYER_NAMES_ZH = {
     "Russell Westbrook": "威少",
     "Ivica Zubac": "祖巴茨",
     "Norman Powell": "诺曼·鲍威尔",
-    "Paul George": "保罗·乔治",
     "Terance Mann": "曼恩",
     "Mason Plumlee": "普拉姆利",
     "Bones Hyland": "海兰",
@@ -247,7 +243,6 @@ PLAYER_NAMES_ZH = {
     "De'Aaron Fox": "福克斯",
     "Domantas Sabonis": "萨博尼斯",
     "Kevin Huerter": "休尔特",
-    "Harrison Barnes": "哈里森·巴恩斯",
     "Malik Monk": "蒙克",
     "Alex Len": "连",
     "Trey Lyles": "莱尔斯",
@@ -285,7 +280,7 @@ PLAYER_NAMES_ZH = {
     "Nickeil Alexander-Walker": "亚历山大-沃克",
     "Kyle Anderson": "凯尔·安德森",
     "Naz Reid": "里德",
-    "Monte Morris": "莫里斯",
+    
     "Josh Minott": "米诺特",
 
     # ── 鹈鹕 (NOP) ──────────────────────────────────
@@ -297,7 +292,6 @@ PLAYER_NAMES_ZH = {
     "Herb Jones": "赫伯·琼斯",
     "Trey Murphy III": "特雷·墨菲",
     "Larry Nance Jr.": "小南斯",
-    "Dyson Daniels": "丹尼尔斯",
 
     # ── 灰熊 (MEM) ──────────────────────────────────
     "Ja Morant": "莫兰特",
@@ -327,31 +321,11 @@ PLAYER_NAMES_ZH = {
     "Bojan Bogdanovic": "博格达诺维奇",
     "Ausar Thompson": "奥萨尔·汤普森",
     "Jaden Ivey": "艾维",
-    "James Wiseman": "怀斯曼",
     "Isaiah Stewart": "伊赛亚·斯图尔特",
     "Monte Morris": "蒙特·莫里斯",
     "Killian Hayes": "海斯",
 
     # ── 76人补充 ────────────────────────────────────
-    "Tyrese Maxey": "马克西",
-    "Kelly Oubre Jr.": "乌布雷",
-    "Patrick Beverley": "贝弗利",
-
-    # ── 额外常见球员 ────────────────────────────────────
-    "Chris Paul": "保罗",
-    "LaMelo Ball": "拉梅洛",
-    "Ja Morant": "莫兰特",
-    "Jaylen Brown": "杰伦·布朗",
-    "Jimmy Butler": "巴特勒",
-    "Trae Young": "特雷·杨",
-    "Damian Lillard": "利拉德",
-    "Giannis Antetokounmpo": "字母哥",
-    "Joel Embiid": "恩比德",
-    "Nikola Jokic": "约基奇",
-    "Kevin Durant": "杜兰特",
-    "Stephen Curry": "库里",
-    "LeBron James": "詹姆斯",
-    "Anthony Davis": "戴维斯",
 }
 
 
@@ -364,3 +338,16 @@ def get_player_name_zh(full_name: str) -> str:
     if len(parts) >= 2:
         return f'{parts[0][0]}.{parts[1]}'
     return full_name
+
+
+# NBA 球队中文名（tricode → 中文）
+TEAM_NAMES_ZH = {
+    'ATL': '老鹰',   'BOS': '凯尔特人', 'BKN': '篮网',   'CHA': '黄蜂',
+    'CHI': '公牛',   'CLE': '骑士',     'DAL': '独行侠', 'DEN': '掘金',
+    'DET': '活塞',   'GSW': '勇士',     'HOU': '火箭',   'IND': '步行者',
+    'LAC': '快船',   'LAL': '湖人',     'MEM': '灰熊',   'MIA': '热火',
+    'MIL': '雄鹿',   'MIN': '森林狼',   'NOP': '鹈鹕',   'NYK': '尼克斯',
+    'OKC': '雷霆',   'ORL': '魔术',     'PHI': '76人',   'PHX': '太阳',
+    'POR': '开拓者', 'SAC': '国王',     'SAS': '马刺',   'TOR': '猛龙',
+    'UTA': '爵士',   'WAS': '奇才',
+}

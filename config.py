@@ -1,6 +1,5 @@
 import json
 import os
-from typing import Any
 
 CONFIG_PATH = os.path.expanduser('~/.nba_monitor_config.json')
 
