@@ -9,7 +9,7 @@ import rumps
 from Foundation import NSObject
 
 import config as cfg
-from data.fetcher import fetch_today_games, fetch_play_events
+from data.fetcher import fetch_today_games, fetch_play_events, fetch_player_stats
 from data.models import Game, GameStatus
 from highlights import check_highlights_available
 from notifier import notify_score_event, notify_game_starting, notify_game_final
@@ -111,12 +111,13 @@ class NBAMonitorApp(rumps.App):
         if self._wkwebview is None:
             return
         import json
-        from popover import build_panel_data
+        from popover import build_panel_data_from_games
         try:
             has_live = any(g.status == GameStatus.LIVE for g in self._games)
             interval = REFRESH_LIVE if has_live else REFRESH_IDLE
-            data = build_panel_data()
-            data['refresh_interval'] = interval   # 告诉 JS 当前刷新间隔
+            # 直接用 self._games（已拉好的数据），不再二次请求
+            data = build_panel_data_from_games(self._games)
+            data['refresh_interval'] = interval
             js = f'updateFromPython({json.dumps(data, ensure_ascii=False)})'
             self._wkwebview.evaluateJavaScript_completionHandler_(js, None)
         except Exception:
@@ -163,11 +164,14 @@ class NBAMonitorApp(rumps.App):
                 elif game.status == GameStatus.FINISHED:
                     self._check_final_notification(game)
                     self._schedule_highlights_check(game)
+                    # 预取球员数据，面板和菜单栏共用同一份
+                    if not game.top_players:
+                        game.top_players = fetch_player_stats(game.game_id)
             self._games = games
         except Exception:
             pass
         self._update_title()
-        # 面板打开时自动推送最新数据
+        # 面板打开时同步推送（直接用 self._games，不再重复拉网络）
         if self._popover and self._popover.isShown():
             self._push_data()
 

@@ -57,58 +57,75 @@ def _get_highlights_url(game_id: str, status, config: dict) -> str:
     return ''
 
 
+def _game_to_json(g, config: dict, fetch_events: bool = True) -> dict:
+    """将单个 Game 对象序列化为面板 JSON。"""
+    from player_names_zh import get_player_name_zh
+
+    # 事件流：优先使用已缓存的 g.events，否则实时拉取
+    events = []
+    source_events = g.events if (g.events or not fetch_events) else fetch_play_events(g.game_id)
+    if g.status == GameStatus.LIVE:
+        for e in source_events:
+            score_str = f'{e.score_away}–{e.score_home}' if e.score_away and e.score_home else ''
+            events.append({
+                'clock': fmt_clock(e.clock),
+                'team': e.team_tricode,
+                'desc': format_event_zh(e.description),
+                'score': score_str,
+            })
+
+    # 球员数据：优先用已缓存的 g.top_players
+    players = []
+    if g.status == GameStatus.FINISHED:
+        player_list = g.top_players if g.top_players else fetch_player_stats(g.game_id)
+        for ps in player_list:
+            players.append({
+                'name': get_player_name_zh(ps.name),
+                'tricode': ps.tricode,
+                'pts': ps.points,
+                'reb': ps.rebounds,
+                'ast': ps.assists,
+            })
+
+    return {
+        'game_id': g.game_id,
+        'home_tricode': g.home_tricode,
+        'away_tricode': g.away_tricode,
+        'home_name': TEAM_NAMES_ZH.get(g.home_tricode, g.home_tricode),
+        'away_name': TEAM_NAMES_ZH.get(g.away_tricode, g.away_tricode),
+        'home_score': g.home_score,
+        'away_score': g.away_score,
+        'status': g.status.name,
+        'status_label': g.status_label(),
+        'series_text': g.series_text,
+        'events': events,
+        'top_players': players,
+        'highlights_url': _get_highlights_url(g.game_id, g.status, config),
+    }
+
+
+def build_panel_data_from_games(games: list) -> dict:
+    """
+    直接用已有 Game 对象构建面板数据（不再重复拉网络）。
+    用于 app.py 的 _push_data()，确保面板和菜单栏用同一份数据。
+    """
+    config = cfg.load_config()
+    return {
+        'games': [_game_to_json(g, config, fetch_events=False) for g in games],
+        'notifications_enabled': config['notifications_enabled'],
+    }
+
+
 def build_panel_data(date_str: str = '') -> dict:
-    """获取比赛数据，返回可直接序列化为 JSON 的 dict。date_str 为空表示今天。"""
+    """获取比赛数据（会拉网络）。用于日期切换场景。"""
     config = cfg.load_config()
     today = today_str()
     if not date_str or date_str == today:
         games = fetch_today_games()
     else:
         games = fetch_games_for_date(date_str)
-    games_json = []
-    for g in games:
-        events = []
-        if g.status == GameStatus.LIVE:
-            for e in fetch_play_events(g.game_id):
-                score_str = ''
-                if e.score_away and e.score_home:
-                    score_str = f'{e.score_away}–{e.score_home}'
-                events.append({
-                    'clock': fmt_clock(e.clock),
-                    'team': e.team_tricode,
-                    'desc': format_event_zh(e.description),  # 完整中文描述
-                    'score': score_str,
-                })
-        # 已结束比赛：获取主要球员数据
-        players = []
-        if g.status == GameStatus.FINISHED:
-            from player_names_zh import get_player_name_zh
-            for ps in fetch_player_stats(g.game_id):
-                players.append({
-                    'name': get_player_name_zh(ps.name),
-                    'tricode': ps.tricode,
-                    'pts': ps.points,
-                    'reb': ps.rebounds,
-                    'ast': ps.assists,
-                })
-
-        games_json.append({
-            'game_id': g.game_id,
-            'home_tricode': g.home_tricode,
-            'away_tricode': g.away_tricode,
-            'home_name': TEAM_NAMES_ZH.get(g.home_tricode, g.home_tricode),
-            'away_name': TEAM_NAMES_ZH.get(g.away_tricode, g.away_tricode),
-            'home_score': g.home_score,
-            'away_score': g.away_score,
-            'status': g.status.name,
-            'status_label': g.status_label(),
-            'series_text': g.series_text,
-            'events': events,
-            'top_players': players,
-            'highlights_url': _get_highlights_url(g.game_id, g.status, config),
-        })
     return {
-        'games': games_json,
+        'games': [_game_to_json(g, config, fetch_events=True) for g in games],
         'notifications_enabled': config['notifications_enabled'],
     }
 
