@@ -387,7 +387,7 @@ function nbaAPIRespond(id, result) {
 // Python 主动推送今日数据（每次 popover 打开时）
 function updateFromPython(data) {
   if (dayOffset !== 0) return;
-  startCountdown(data.refresh_interval || 10);  // 用 Python 的实际刷新间隔
+  startCountdown(data.refresh_interval || 10, data.countdown);  // 从当前剩余秒数继续，不重置
   const prevGames = games;
   games = data.games || [];
   notificationsEnabled = data.notifications_enabled;
@@ -461,15 +461,15 @@ async function loadData() {
   }
 }
 
-function startCountdown(intervalSec) {
+function startCountdown(intervalSec, currentVal) {
   if (timerInterval) clearInterval(timerInterval);
-  countdown = intervalSec || 10;
+  // 用 Python 传来的当前剩余秒数，而不是重置到全值
+  countdown = (currentVal && currentVal > 0) ? currentVal : (intervalSec || 10);
   timerInterval = setInterval(() => {
     countdown--;
     const hint = countdown > 0 ? `↺ ${countdown}s 后刷新` : '刷新中…';
     document.getElementById('refresh-hint').textContent = hint;
     if (countdown <= 0) countdown = intervalSec || 10;
-    // 不再自行调用 loadData()，完全由 Python 的 updateFromPython 驱动
   }, 1000);
 }
 
@@ -529,10 +529,7 @@ function renderLiveCard(game) {
   return `<div class="card">
     <div class="game-row" onclick="toggleExpand('${game.game_id}')">
       <div class="game-header">
-        <div style="display:flex;align-items:center;">
-          <span class="badge badge-live">● ${game.status_label}</span>
-          ${seriesHtml}
-        </div>
+        <span class="badge badge-live">● ${game.status_label}</span>
         <span class="chevron" id="ch-${game.game_id}">▾</span>
       </div>
       <div class="score-row">
@@ -546,6 +543,7 @@ function renderLiveCard(game) {
           <div class="team-score" id="sc-h-${game.game_id}">${game.home_score}</div>
         </div>
       </div>
+      ${game.series_text ? `<div style="text-align:center;font-size:9px;color:#8E8E93;margin-top:4px;">${seriesZh(game.series_text,game)}</div>` : ''}
     </div>
     ${evHtml}
   </div>`;
@@ -617,10 +615,7 @@ function renderFinishedCard(game) {
   return `<div class="card">
     <div class="game-row" ${clickAttr}>
       <div class="game-header">
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span class="badge badge-done">已结束</span>
-          ${seriesHtml}
-        </div>
+        <span class="badge badge-done">已结束</span>
         <div style="display:flex;align-items:center;gap:8px;">
           ${hlBtn}
           ${chevronHtml}
@@ -637,6 +632,7 @@ function renderFinishedCard(game) {
           <div class="team-score" style="font-size:22px;">${game.home_score}</div>
         </div>
       </div>
+      ${game.series_text ? `<div style="text-align:center;font-size:9px;color:#8E8E93;margin-top:4px;">${seriesZh(game.series_text,game)}</div>` : ''}
     </div>
     ${playersHtml}
   </div>`;

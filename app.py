@@ -118,6 +118,7 @@ class NBAMonitorApp(rumps.App):
             # 直接用 self._games（已拉好的数据），不再二次请求
             data = build_panel_data_from_games(self._games)
             data['refresh_interval'] = interval
+            data['countdown'] = max(1, self._countdown)  # 当前剩余秒数
             js = f'updateFromPython({json.dumps(data, ensure_ascii=False)})'
             self._wkwebview.evaluateJavaScript_completionHandler_(js, None)
         except Exception:
@@ -183,10 +184,8 @@ class NBAMonitorApp(rumps.App):
             away = TEAM_NAMES_ZH.get(g.away_tricode, g.away_tricode)
             home = TEAM_NAMES_ZH.get(g.home_tricode, g.home_tricode)
             self.title = f'🏀 {away} {g.away_score}–{g.home_score} {home} {g.status_label()}'
-        elif self._games:
-            self.title = f'🏀 今日 {len(self._games)} 场'
         else:
-            self.title = '🏀'
+            self.title = '🏀'  # 无直播时只显示图标，不显示文案
 
     # ── Notifications ─────────────────────────────────────────────────────────
 

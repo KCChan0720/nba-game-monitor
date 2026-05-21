@@ -62,6 +62,11 @@ def fetch_play_events(game_id: str) -> List[PlayEvent]:
     return events[-10:]
 
 
+_DATE_CACHE: dict = {}   # {beijing_date: (fetch_time, games)}
+_CACHE_TTL_PAST   = 3600  # 过去的日期结果不变，缓存 1 小时
+_CACHE_TTL_FUTURE = 600   # 未来日期每 10 分钟刷新一次
+
+
 def fetch_games_for_date(beijing_date_str: str) -> List[Game]:
     """
     通过腾讯体育 API 获取指定北京日期的 NBA 比赛。
@@ -70,6 +75,16 @@ def fetch_games_for_date(beijing_date_str: str) -> List[Game]:
     原理：NBA 比赛美东晚间开打，北京时间是第二天上午。
     腾讯 startTime 用北京时间，indexID 用 NBA 赛历日期（比北京日期早一天）。
     """
+    import time as _time
+    # ── 内存缓存：过去日期缓存 1 小时，未来日期缓存 10 分钟 ──────────────────
+    _now = _time.monotonic()
+    if beijing_date_str in _DATE_CACHE:
+        _ts, _cached = _DATE_CACHE[beijing_date_str]
+        _is_past = beijing_date_str < _date.today().isoformat()
+        _ttl = _CACHE_TTL_PAST if _is_past else _CACHE_TTL_FUTURE
+        if _now - _ts < _ttl:
+            return list(_cached)
+
     _TQ_HEADERS = {
         'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
         'Referer': 'https://sports.qq.com/nba/',
@@ -96,9 +111,13 @@ def fetch_games_for_date(beijing_date_str: str) -> List[Game]:
             f'?indexID={nba_index_date}&preLimit=0&limit=30&type=1500&indexKey=100000&qimei=nbamonitor'
         )
         resp = requests.get(url, headers=_TQ_HEADERS, timeout=_TIMEOUT)
+        if resp.status_code == 403:
+            print(f'[NBA Monitor] 腾讯 API 403：可能今天暂无 {nba_index_date} 的赛程数据')
+            return []
         resp.raise_for_status()
         items = resp.json()['data']['info']['type1500']['list']
-    except Exception:
+    except Exception as e:
+        print(f'[NBA Monitor] 获取 {beijing_date_str} 比赛失败: {e}')
         return []
 
     games = []
@@ -132,7 +151,9 @@ def fetch_games_for_date(beijing_date_str: str) -> List[Game]:
             clock='',
             start_time_utc=start_time,
         ))
-    return sort_games(games)
+    result = sort_games(games)
+    _DATE_CACHE[beijing_date_str] = (_time.monotonic(), result)
+    return list(result)
 
 
 def fetch_player_stats(game_id: str) -> List[PlayerStat]:
