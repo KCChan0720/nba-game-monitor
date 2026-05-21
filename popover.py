@@ -45,12 +45,15 @@ def _get_highlights_url(game_id: str, status, config: dict) -> str:
         return cached
     if status != GameStatus.FINISHED:
         return ''
-    for _ in range(3):
+    import time
+    for attempt in range(3):
         url = check_highlights_available(game_id)
         if url:
             config['highlights_cache'][game_id] = url
             cfg.save_config(config)
             return url
+        if attempt < 2:
+            time.sleep(2)   # 每次重试间隔 2 秒
     return ''
 
 

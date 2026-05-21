@@ -107,7 +107,10 @@ class NBAMonitorApp(rumps.App):
         import json
         from popover import build_panel_data
         try:
+            has_live = any(g.status == GameStatus.LIVE for g in self._games)
+            interval = REFRESH_LIVE if has_live else REFRESH_IDLE
             data = build_panel_data()
+            data['refresh_interval'] = interval   # 告诉 JS 当前刷新间隔
             js = f'updateFromPython({json.dumps(data, ensure_ascii=False)})'
             self._wkwebview.evaluateJavaScript_completionHandler_(js, None)
         except Exception:

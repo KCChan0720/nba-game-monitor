@@ -400,6 +400,7 @@ function nbaAPIRespond(id, result) {
 // Python 主动推送今日数据（每次 popover 打开时）
 function updateFromPython(data) {
   if (dayOffset !== 0) return;
+  startCountdown(data.refresh_interval || 10);  // 用 Python 的实际刷新间隔
   const prevGames = games;
   games = data.games || [];
   notificationsEnabled = data.notifications_enabled;
@@ -473,16 +474,15 @@ async function loadData() {
   }
 }
 
-function startCountdown() {
+function startCountdown(intervalSec) {
   if (timerInterval) clearInterval(timerInterval);
-  countdown = 10;
+  countdown = intervalSec || 10;
   timerInterval = setInterval(() => {
     countdown--;
-    document.getElementById('refresh-hint').textContent = `↺ ${countdown}s 后刷新`;
-    if (countdown <= 0) {
-      countdown = 10;
-      loadData();
-    }
+    const hint = countdown > 0 ? `↺ ${countdown}s 后刷新` : '刷新中…';
+    document.getElementById('refresh-hint').textContent = hint;
+    if (countdown <= 0) countdown = intervalSec || 10;
+    // 不再自行调用 loadData()，完全由 Python 的 updateFromPython 驱动
   }, 1000);
 }
 
@@ -527,7 +527,7 @@ function renderLiveCard(game) {
     ? (game.away_score / (game.home_score + game.away_score) * 100) : 50;
 
   const seriesHtml = game.series_text
-    ? `<span style="font-size:9px;color:#8E8E93;margin-left:6px;">${game.series_text}</span>` : '';
+    ? `<span style="font-size:9px;color:#8E8E93;margin-left:6px;">${seriesZh(game.series_text, game)}</span>` : '';
 
   let evHtml = game.events.length
     ? `<div class="events-panel" id="ev-${game.game_id}">
@@ -568,7 +568,23 @@ function renderLiveCard(game) {
   </div>`;
 }
 
+function seriesZh(text, game) {
+  // "SAS leads 1-0" → "马刺 1-0 领先" / "Tied 1-1" → "1-1 平"
+  if (!text) return '';
+  const tied = text.match(/Tied\s+(\d+-\d+)/i);
+  if (tied) return `${tied[1]} 平`;
+  const m = text.match(/^([A-Z]+)\s+leads\s+(\d+-\d+)/i);
+  if (m) {
+    const tricode = m[1].toUpperCase();
+    const teamName = tricode === game.away_tricode ? game.away_name : game.home_name;
+    return `${teamName} ${m[2]} 领先`;
+  }
+  return text; // 兜底显示原文
+}
+
 function renderUpcomingCard(game) {
+  const seriesHtml = game.series_text
+    ? `<div style="text-align:center;font-size:9px;color:#8E8E93;margin-top:4px;">${seriesZh(game.series_text, game)}</div>` : '';
   return `<div class="card">
     <div class="game-row" style="cursor:default;">
       <div class="score-row" style="align-items:center;">
@@ -578,6 +594,7 @@ function renderUpcomingCard(game) {
         </div>
         <div style="text-align:center;padding:0 10px;">
           <div class="badge badge-upcoming" style="margin-bottom:4px;">${game.status_label}</div>
+          ${seriesHtml}
         </div>
         <div class="team-block">
           <div class="team-tricode">${game.home_name}<span class="venue-tag venue-home">主</span></div>
@@ -595,7 +612,7 @@ function renderFinishedCard(game) {
     : `<button class="hl-btn inactive">🎬 集锦</button>`;
 
   const seriesHtml = game.series_text
-    ? `<span style="font-size:9px;color:#8E8E93;">${game.series_text}</span>` : '';
+    ? `<span style="font-size:9px;color:#8E8E93;">${seriesZh(game.series_text, game)}</span>` : '';
 
   // 球员数据
   const playersHtml = (game.top_players && game.top_players.length)
