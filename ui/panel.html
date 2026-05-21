@@ -139,20 +139,6 @@
   }
   .score-sep.upcoming { font-size: 13px; color: #AEAEB2; }
 
-  /* score progress bar */
-  .score-bar {
-    height: 3px;
-    background: #E5E5EA;
-    border-radius: 2px;
-    margin-top: 8px;
-    overflow: hidden;
-  }
-  .score-bar-fill {
-    height: 100%;
-    border-radius: 2px;
-    background: linear-gradient(90deg, #FF6B35, #F7931E);
-    transition: width 0.6s ease;
-  }
   /* 分数更新时短暂高亮 */
   @keyframes score-flash {
     0%   { color: #F47921; transform: scale(1.08); }
@@ -204,11 +190,12 @@
   .event-clock { color: #AEAEB2; min-width: 28px; font-variant-numeric: tabular-nums; }
   .event-team {
     font-size: 9px;
-    font-weight: 700;
-    padding: 1px 4px;
+    font-weight: 600;
+    padding: 1px 5px;
     border-radius: 3px;
-    min-width: 30px;
+    min-width: 28px;
     text-align: center;
+    flex-shrink: 0;
   }
   .event-desc { color: #3C3C43; flex: 1; }
 
@@ -523,9 +510,6 @@ function renderGameCard(game) {
 }
 
 function renderLiveCard(game) {
-  const ratio = (game.home_score + game.away_score) > 0
-    ? (game.away_score / (game.home_score + game.away_score) * 100) : 50;
-
   const seriesHtml = game.series_text
     ? `<span style="font-size:9px;color:#8E8E93;margin-left:6px;">${seriesZh(game.series_text, game)}</span>` : '';
 
@@ -535,7 +519,7 @@ function renderLiveCard(game) {
         ${game.events.map(e => `
           <div class="event-item">
             <span class="event-clock">${e.clock}</span>
-            <span class="event-team" style="${getTeamStyle(e.team)}">${e.team}</span>
+            <span class="event-team" style="${getTeamStyle(e.team)}">${getTeamBadge(e.team)}</span>
             <span class="event-desc">${e.desc}</span>
             ${e.score ? `<span style="color:#AEAEB2;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap;">${e.score}</span>` : ''}
           </div>`).join('')}
@@ -562,7 +546,6 @@ function renderLiveCard(game) {
           <div class="team-score" id="sc-h-${game.game_id}">${game.home_score}</div>
         </div>
       </div>
-      <div class="score-bar"><div class="score-bar-fill" style="width:${ratio}%"></div></div>
     </div>
     ${evHtml}
   </div>`;
@@ -620,7 +603,7 @@ function renderFinishedCard(game) {
         <div class="players-label">球员数据</div>
         ${game.top_players.map(p => `
           <div class="player-row">
-            <span class="event-team" style="${getTeamStyle(p.tricode)}">${p.tricode}</span>
+            <span class="event-team" style="${getTeamStyle(p.tricode)}">${getTeamBadge(p.tricode)}</span>
             <span class="player-name" style="margin-left:5px;">${p.name}</span>
             <span class="player-stats"><span class="player-pts">${p.pts}分</span>${p.reb}板 ${p.ast}助</span>
           </div>`).join('')}
@@ -703,25 +686,43 @@ function showError(msg) {
 }
 
 // ── Team colors ────────────────────────────────────
-const TEAM_COLORS = {
-  LAL:'#FDB927,#1D428A', GSW:'#1D428A,#FFC72C', BOS:'#007A33,#BA9653',
-  MIA:'#98002E,#F9A01B', NYK:'#006BB6,#F58426', BKN:'#000000,#FFFFFF',
-  CLE:'#860038,#FDBB30', MIL:'#00471B,#EEE1C6', PHI:'#006BB6,#ED174C',
-  CHI:'#CE1141,#000000', TOR:'#CE1141,#B4975A', ATL:'#E03A3E,#C1D32F',
-  DEN:'#0E2240,#FEC524', PHX:'#1D1160,#E56020', LAC:'#C8102E,#1D428A',
-  POR:'#E03A3E,#000000', UTA:'#002B5C,#F9A01B', SAC:'#5A2D81,#63727A',
-  MEM:'#5D76A9,#12173F', NOP:'#0C2340,#C8102E', DAL:'#00538C,#002B5C',
-  HOU:'#CE1141,#000000', MIN:'#0C2340,#236192', OKC:'#007AC1,#EF3B24',
-  SAS:'#C4CED4,#000000', IND:'#002D62,#FDBB30', DET:'#C8102E,#1D428A',
-  ORL:'#0077C0,#C4CED4', WAS:'#002B5C,#E31837', CHA:'#1D1160,#00788C',
-  GSW:'#1D428A,#FFC72C',
+// 每队只用一个主色，文字颜色根据背景亮度自动选黑/白
+const TEAM_PRIMARY = {
+  ATL:'#E03A3E', BOS:'#007A33', BKN:'#1D1160', CHA:'#00788C',
+  CHI:'#CE1141', CLE:'#860038', DAL:'#00538C', DEN:'#0E2240',
+  DET:'#C8102E', GSW:'#1D428A', HOU:'#CE1141', IND:'#002D62',
+  LAC:'#C8102E', LAL:'#552583', MEM:'#5D76A9', MIA:'#98002E',
+  MIL:'#00471B', MIN:'#0C2340', NOP:'#0C2340', NYK:'#006BB6',
+  OKC:'#007AC1', ORL:'#0077C0', PHI:'#006BB6', PHX:'#1D1160',
+  POR:'#E03A3E', SAC:'#5A2D81', SAS:'#1D1160', TOR:'#CE1141',
+  UTA:'#002B5C', WAS:'#002B5C',
 };
 
+// 中文队名（简称，用于事件徽标）
+const TEAM_ZH_BADGE = {
+  ATL:'老鹰', BOS:'凯尔', BKN:'篮网', CHA:'黄蜂', CHI:'公牛',
+  CLE:'骑士', DAL:'独行', DEN:'掘金', DET:'活塞', GSW:'勇士',
+  HOU:'火箭', IND:'步行', LAC:'快船', LAL:'湖人', MEM:'灰熊',
+  MIA:'热火', MIL:'雄鹿', MIN:'森狼', NOP:'鹈鹕', NYK:'尼克',
+  OKC:'雷霆', ORL:'魔术', PHI:'76人', PHX:'太阳', POR:'开拓',
+  SAC:'国王', SAS:'马刺', TOR:'猛龙', UTA:'爵士', WAS:'奇才',
+};
+
+function _brightness(hex) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return (0.299*r + 0.587*g + 0.114*b) / 255;
+}
+
 function getTeamStyle(tricode) {
-  const colors = TEAM_COLORS[tricode];
-  if (!colors) return 'background:#E5E5EA;color:#6C6C70;';
-  const [bg, fg] = colors.split(',');
+  const bg = TEAM_PRIMARY[tricode] || '#6C6C70';
+  const fg = _brightness(bg) > 0.45 ? '#1C1C1E' : '#FFFFFF';
   return `background:${bg};color:${fg};`;
+}
+
+function getTeamBadge(tricode) {
+  return TEAM_ZH_BADGE[tricode] || tricode;
 }
 </script>
 </body>
