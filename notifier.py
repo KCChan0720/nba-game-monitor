@@ -29,7 +29,7 @@ def notify_score_event(event: PlayEvent, game: Game) -> None:
     clk = _clock(event.clock)
     rumps.notification(
         title=f'🏀 {away} vs {home}',
-        subtitle=f'{game.away_score}–{game.home_score}  {period} {clk}',
+        subtitle=f'{period} {clk}  {game.away_score}–{game.home_score}',
         message=desc,
         sound=False,
     )
