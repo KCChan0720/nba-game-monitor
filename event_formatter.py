@@ -70,6 +70,12 @@ _ACTION_DETAIL = [
     ('pullup Shot',                     '急停跳投命中'),
     ('layup Shot',                      '上篮命中'),
     ('dunk Shot',                       '扣篮'),
+    # 特殊动作词
+    ('Two-Handed Dunk',                 '双手扣篮'),
+    ('Euro Step Layup',                 '欧步上篮'),
+    ('Finger Roll',                     '手指拨投'),
+    ('Turnaround Jumper',               '转身跳投'),
+    ('Traveling',                       '走步'),
     # ── 勾手
     ('Running Hook Shot',               '行进间勾手'),
     ('Hook Bank Shot',                  '擦板勾手'),
@@ -310,6 +316,7 @@ def format_event_zh(description: str) -> str:
         rest = re.sub(r'\b' + en_word + r'\b', zh_word, rest)
     rest = re.sub(r'\s+', ' ', rest).strip()
     rest = re.sub(r'\b[A-Z][a-z]*(?:\s+[A-Z][a-z]*)*\b', '', rest)
+    rest = re.sub(r'\s*-\s*', '', rest)   # 清理复合词（Two-Handed等）留下的孤立连字符
     rest = re.sub(r'\s+', ' ', rest).strip()
 
     result = f'{player_zh} {rest}'.strip()
