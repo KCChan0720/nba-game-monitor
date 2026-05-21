@@ -64,6 +64,12 @@ _ACTION_DETAIL = [
     ('3PT Jump Shot',                   '三分跳投命中'),
     ('2PT Jump Shot',                   '两分跳投命中'),
     ('Jump Shot',                       '跳投命中'),
+    # 腾讯/部分 API 使用的格式
+    ('pullup 3-point Shot',             '急停三分命中'),
+    ('3-point Shot',                    '三分命中'),
+    ('pullup Shot',                     '急停跳投命中'),
+    ('layup Shot',                      '上篮命中'),
+    ('dunk Shot',                       '扣篮'),
     # ── 勾手
     ('Running Hook Shot',               '行进间勾手'),
     ('Hook Bank Shot',                  '擦板勾手'),

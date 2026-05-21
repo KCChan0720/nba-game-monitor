@@ -180,7 +180,7 @@ PLAYER_NAMES_ZH = {
     "Zeke Nnaji": "纳吉",
 
     # ── 雷霆 (OKC) ──────────────────────────────────
-    "Shai Gilgeous-Alexander": "SGA",
+    "Shai Gilgeous-Alexander": "沙伊",
     "Chet Holmgren": "霍姆格伦",
     "Luguentz Dort": "多特",
     "Josh Giddey": "吉迪",
