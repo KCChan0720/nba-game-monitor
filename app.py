@@ -20,6 +20,14 @@ HIGHLIGHTS_CHECK_INTERVAL = 300
 _HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+@rumps.notifications
+def _on_notification_click(info):
+    """用户点击通知横幅的「显示」按钮时，打开面板。"""
+    app_ref = getattr(rumps.App, '*app_instance', None)
+    if app_ref and hasattr(app_ref, '_show_panel'):
+        app_ref._show_panel()
+
+
 class _ClickDelegate(NSObject):
     """点击状态栏图标时直接触发 toggle，不显示下拉菜单。"""
     app_ref = None
