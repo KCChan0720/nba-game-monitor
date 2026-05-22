@@ -50,6 +50,7 @@ class NBAMonitorApp(rumps.App):
             self._config.get('baidu_key', ''),
         )
         self._games: List[Game] = []
+        self._focused_game_id: str = ''  # 面板当前展开的比赛，空字符串=全部通知
         self._popover = None
         self._wkwebview = None
         self._icon_patched = False
@@ -199,6 +200,9 @@ class NBAMonitorApp(rumps.App):
 
     def _check_score_notifications(self, game: Game):
         if not self._config['notifications_enabled']:
+            return
+        # 如果用户在面板里展开了某场比赛，只播报那场；没展开则播报全部直播
+        if self._focused_game_id and game.game_id != self._focused_game_id:
             return
         for event in game.events:
             if event.action_number not in self._seen_event_ids:

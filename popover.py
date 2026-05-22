@@ -173,7 +173,17 @@ class _MessageHandler(NSObject):
             c = cfg.load_config()
             c['notifications_enabled'] = not c['notifications_enabled']
             cfg.save_config(c)
+            # 同步更新 app.py 的内存配置，否则通知开关不生效
+            if self._app and hasattr(self._app, '_config'):
+                self._app._config['notifications_enabled'] = c['notifications_enabled']
             return {'notifications_enabled': c['notifications_enabled']}
+
+        elif action == 'set_focused_game':
+            # 面板展开某场比赛时调用，让 app.py 只播报该比赛
+            game_id = body.get('game_id', '')
+            if self._app and hasattr(self._app, '_focused_game_id'):
+                self._app._focused_game_id = game_id
+            return {}
 
         elif action == 'open_url':
             url = body.get('url', '')

@@ -375,6 +375,7 @@ const nbaAPI = {
   openUrl(url)            { return this._call('open_url', { url }); },
   openAlan()              { return this._call('open_alan'); },
   saveAlanUrl(url)        { return this._call('save_alan_url', { url }); },
+  setFocusedGame(id)      { return this._call('set_focused_game', { game_id: id }); },
   closePanel()            { return this._call('close_panel'); },
   quitApp()               { return this._call('quit_app'); },
 };
@@ -654,7 +655,9 @@ function _applyExpanded() {
 
 function toggleExpand(gameId) {
   expandedId = (expandedId === gameId) ? null : gameId;
-  _applyExpanded();   // 只改 CSS，不重建 DOM
+  _applyExpanded();
+  // 同步告诉 Python 当前展开的比赛（用于控制赛事播报范围）
+  nbaAPI.setFocusedGame(expandedId || '');
 }
 
 
