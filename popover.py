@@ -22,8 +22,14 @@ from event_formatter import format_event_zh, fmt_clock
 from highlights import check_highlights_available
 from player_names_zh import TEAM_NAMES_ZH
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-_HTML_PATH = os.path.join(_HERE, 'ui', 'panel.html')
+import sys as _sys
+if getattr(_sys, 'frozen', False):
+    # py2app 打包后：Resources/ 目录在 Contents/Resources/
+    _RESOURCES = os.path.normpath(os.path.join(os.path.dirname(_sys.executable), '..', 'Resources'))
+else:
+    _RESOURCES = os.path.dirname(os.path.abspath(__file__))
+
+_HTML_PATH = os.path.join(_RESOURCES, 'ui', 'panel.html')
 
 # ── 数据构建 ─────────────────────────────────────────────────────────────────
 
