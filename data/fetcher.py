@@ -110,14 +110,17 @@ def fetch_games_for_date(beijing_date_str: str) -> List[Game]:
             f'https://matchweb.sports.qq.com/feeds/type/list'
             f'?indexID={nba_index_date}&preLimit=0&limit=30&type=1500&indexKey=100000&qimei=nbamonitor'
         )
-        resp = requests.get(url, headers=_TQ_HEADERS, timeout=_TIMEOUT)
-        if resp.status_code == 403:
-            print(f'[NBA Monitor] 腾讯 API 403：可能今天暂无 {nba_index_date} 的赛程数据')
-            return []
+        # 403 可能是腾讯频率限制，最多重试 3 次
+        resp = None
+        for attempt in range(3):
+            resp = requests.get(url, headers=_TQ_HEADERS, timeout=_TIMEOUT)
+            if resp.status_code != 403:
+                break
+            if attempt < 2:
+                _time.sleep(2 ** attempt)   # 1s → 2s 退避
         resp.raise_for_status()
         items = resp.json()['data']['info']['type1500']['list']
     except Exception as e:
-        print(f'[NBA Monitor] 获取 {beijing_date_str} 比赛失败: {e}')
         return []
 
     games = []
