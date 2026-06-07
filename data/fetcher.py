@@ -1,4 +1,6 @@
 import time as _time
+import random as _random
+import uuid as _uuid
 from datetime import date as _date
 from typing import List
 import requests
@@ -86,8 +88,20 @@ def fetch_games_for_date(beijing_date_str: str) -> List[Game]:
             return list(_cached)
 
     _TQ_HEADERS = {
-        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
+        'User-Agent': (
+            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) '
+            'AppleWebKit/537.36 (KHTML, like Gecko) '
+            'Chrome/124.0.0.0 Safari/537.36'
+        ),
+        'Accept': 'application/json, text/plain, */*',
+        'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Origin': 'https://sports.qq.com',
         'Referer': 'https://sports.qq.com/nba/',
+        'Connection': 'keep-alive',
+        'Sec-Fetch-Site': 'same-site',
+        'Sec-Fetch-Mode': 'cors',
+        'Sec-Fetch-Dest': 'empty',
     }
     _STATUS_MAP = {'0': GameStatus.UPCOMING, '1': GameStatus.LIVE, '2': GameStatus.FINISHED}
     # 腾讯球队缩写 → NBA tricode
@@ -106,18 +120,20 @@ def fetch_games_for_date(beijing_date_str: str) -> List[Game]:
         # NBA 赛历日期 = 北京日期 - 1天（NBA 比赛美东晚间，北京时间是第二天上午）
         beijing_date = _dt2.strptime(beijing_date_str, '%Y-%m-%d').date()
         nba_index_date = (beijing_date - _td(days=1)).isoformat()
+        qimei = _uuid.uuid4().hex  # 每次随机，避免被识别为重复请求
         url = (
             f'https://matchweb.sports.qq.com/feeds/type/list'
-            f'?indexID={nba_index_date}&preLimit=0&limit=30&type=1500&indexKey=100000&qimei=nbamonitor'
+            f'?indexID={nba_index_date}&preLimit=0&limit=30&type=1500&indexKey=100000&qimei={qimei}'
         )
-        # 403 可能是腾讯频率限制，最多重试 3 次
+        # 403 可能是腾讯反爬限制，最多重试 5 次，指数退避 + 随机 jitter
         resp = None
-        for attempt in range(3):
+        for attempt in range(5):
             resp = requests.get(url, headers=_TQ_HEADERS, timeout=_TIMEOUT)
             if resp.status_code != 403:
                 break
-            if attempt < 2:
-                _time.sleep(2 ** attempt)   # 1s → 2s 退避
+            if attempt < 4:
+                delay = (2 ** attempt) * 0.5 + _random.uniform(0, 0.5)  # 0.5s/1s/2s/4s + jitter
+                _time.sleep(delay)
         resp.raise_for_status()
         items = resp.json()['data']['info']['type1500']['list']
     except Exception as e:

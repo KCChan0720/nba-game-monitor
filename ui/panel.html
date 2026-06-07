@@ -486,7 +486,8 @@ function render() {
 
   let html = '';
   if (!all.length) {
-    html = '<div class="empty-state">今日暂无赛事</div>';
+    const emptyLabel = dayOffset === 0 ? '今日' : dayOffset > 0 ? '明日' : '昨日';
+    html = `<div class="empty-state">${emptyLabel}暂无赛事</div>`;
   } else {
     let prevStatus = null;
     all.forEach(g => {
@@ -511,8 +512,9 @@ function renderGameCard(game) {
 }
 
 function renderLiveCard(game) {
-  const seriesHtml = game.series_text
-    ? `<span style="font-size:9px;color:#8E8E93;margin-left:6px;">${seriesZh(game.series_text, game)}</span>` : '';
+  const sw = parseSeriesWins(game.series_text, game);
+  const seriesAway = sw ? `<div style="font-size:9px;color:#8E8E93;margin-top:2px;">${sw.away}胜</div>` : '';
+  const seriesHome = sw ? `<div style="font-size:9px;color:#8E8E93;margin-top:2px;">${sw.home}胜</div>` : '';
 
   let evHtml = game.events.length
     ? `<div class="events-panel" id="ev-${game.game_id}">
@@ -537,14 +539,15 @@ function renderLiveCard(game) {
         <div class="team-block">
           <div class="team-tricode">${game.away_name}<span class="venue-tag venue-away">客</span></div>
           <div class="team-score" id="sc-a-${game.game_id}">${game.away_score}</div>
+          ${seriesAway}
         </div>
         <div class="score-sep">—</div>
         <div class="team-block">
           <div class="team-tricode">${game.home_name}<span class="venue-tag venue-home">主</span></div>
           <div class="team-score" id="sc-h-${game.game_id}">${game.home_score}</div>
+          ${seriesHome}
         </div>
       </div>
-      ${game.series_text ? `<div style="text-align:center;font-size:9px;color:#8E8E93;margin-top:4px;">${seriesZh(game.series_text,game)}</div>` : ''}
     </div>
     ${evHtml}
   </div>`;
@@ -561,26 +564,42 @@ function seriesZh(text, game) {
     const teamName = tricode === game.away_tricode ? game.away_name : game.home_name;
     return `${teamName} ${m[2]} 领先`;
   }
-  return text; // 兜底显示原文
+  return text;
+}
+
+// 返回 {away: n, home: m} 或 null（正常赛季无系列赛）
+function parseSeriesWins(text, game) {
+  if (!text) return null;
+  const tied = text.match(/Tied\s+(\d+)-(\d+)/i);
+  if (tied) return { away: parseInt(tied[1]), home: parseInt(tied[2]) };
+  const m = text.match(/^([A-Z]+)\s+leads\s+(\d+)-(\d+)/i);
+  if (m) {
+    const leader = m[1].toUpperCase();
+    const a = parseInt(m[2]), b = parseInt(m[3]);
+    return leader === game.away_tricode ? { away: a, home: b } : { away: b, home: a };
+  }
+  return null;
 }
 
 function renderUpcomingCard(game) {
-  const seriesHtml = game.series_text
-    ? `<div style="text-align:center;font-size:9px;color:#8E8E93;margin-top:4px;">${seriesZh(game.series_text, game)}</div>` : '';
+  const sw = parseSeriesWins(game.series_text, game);
+  const seriesAway = sw ? `<div style="font-size:9px;color:#8E8E93;margin-top:2px;">${sw.away}胜</div>` : '';
+  const seriesHome = sw ? `<div style="font-size:9px;color:#8E8E93;margin-top:2px;">${sw.home}胜</div>` : '';
   return `<div class="card">
     <div class="game-row" style="cursor:default;">
       <div class="score-row" style="align-items:center;">
         <div class="team-block">
           <div class="team-tricode">${game.away_name}<span class="venue-tag venue-away">客</span></div>
           <div class="team-score dim">—</div>
+          ${seriesAway}
         </div>
         <div style="text-align:center;padding:0 10px;">
-          <div class="badge badge-upcoming" style="margin-bottom:4px;">${game.status_label}</div>
-          ${seriesHtml}
+          <div class="badge badge-upcoming">${game.status_label}</div>
         </div>
         <div class="team-block">
           <div class="team-tricode">${game.home_name}<span class="venue-tag venue-home">主</span></div>
           <div class="team-score dim">—</div>
+          ${seriesHome}
         </div>
       </div>
     </div>
@@ -593,8 +612,9 @@ function renderFinishedCard(game) {
     ? `<button class="hl-btn active" onclick="openHighlights('${game.highlights_url}')">🎬 集锦</button>`
     : `<button class="hl-btn inactive">🎬 集锦</button>`;
 
-  const seriesHtml = game.series_text
-    ? `<span style="font-size:9px;color:#8E8E93;">${seriesZh(game.series_text, game)}</span>` : '';
+  const sw = parseSeriesWins(game.series_text, game);
+  const seriesAway = sw ? `<div style="font-size:9px;color:#8E8E93;margin-top:2px;">${sw.away}胜</div>` : '';
+  const seriesHome = sw ? `<div style="font-size:9px;color:#8E8E93;margin-top:2px;">${sw.home}胜</div>` : '';
 
   // 球员数据放入 events-panel，由 _applyExpanded() 统一控制展开/收起
   const hasPlayers = game.top_players && game.top_players.length > 0;
@@ -626,14 +646,15 @@ function renderFinishedCard(game) {
         <div class="team-block">
           <div class="team-tricode">${game.away_name}<span class="venue-tag venue-away">客</span></div>
           <div class="team-score" style="font-size:22px;">${game.away_score}</div>
+          ${seriesAway}
         </div>
         <div class="score-sep">—</div>
         <div class="team-block">
           <div class="team-tricode">${game.home_name}<span class="venue-tag venue-home">主</span></div>
           <div class="team-score" style="font-size:22px;">${game.home_score}</div>
+          ${seriesHome}
         </div>
       </div>
-      ${game.series_text ? `<div style="text-align:center;font-size:9px;color:#8E8E93;margin-top:4px;">${seriesZh(game.series_text,game)}</div>` : ''}
     </div>
     ${playersHtml}
   </div>`;

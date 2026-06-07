@@ -14,8 +14,8 @@ macOS 菜单栏 NBA 实时比分监控工具。
 ## 安装
 
 ```bash
-git clone https://github.com/your-username/nba-game-monitoring.git
-cd nba-game-monitoring
+git clone https://github.com/KCChan0720/nba-game-monitor.git
+cd nba-game-monitor
 pip3 install -r requirements.txt
 python3 main.py
 ```
